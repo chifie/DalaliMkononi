@@ -709,21 +709,24 @@ function Footer() {
 
 /* ---------- Shell + Protected Routes ---------- */
 function Shell() {
-  const { view, role } = useApp();
-  // Protect dashboard by role — but every role has its own dashboard, so just render.
+  const { view, currentUser, setView } = useApp();
+  const protectedViews: View[] = ["dashboard"];
+  const effectiveView: View = !currentUser && protectedViews.includes(view) ? "login" : view;
+
   let content: ReactNode;
-  if (view === "home") content = <Landing />;
-  else if (view === "properties") content = <PropertiesPage />;
-  else if (view === "property") content = <PropertyDetails />;
-  else if (view === "dashboard") content = <Dashboard />;
-  // Tenant cannot access landlord/admin dashboards — handled by role-based dispatch in Dashboard.
-  void role;
+  if (effectiveView === "login") content = <LoginPage onSwitch={() => setView("register")} />;
+  else if (effectiveView === "register") content = <RegisterPage onSwitch={() => setView("login")} />;
+  else if (effectiveView === "home") content = <Landing />;
+  else if (effectiveView === "properties") content = <PropertiesPage />;
+  else if (effectiveView === "property") content = <PropertyDetails />;
+  else if (effectiveView === "dashboard") content = <Dashboard />;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
       <Navbar />
       <main className="flex-1">{content}</main>
       <Footer />
+      <Toaster position="top-right" richColors closeButton />
     </div>
   );
 }
