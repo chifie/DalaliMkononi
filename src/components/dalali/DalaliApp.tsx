@@ -1,11 +1,13 @@
 import { useMemo, useState, type ReactNode, type FormEvent } from "react";
+import { toast, Toaster } from "sonner";
 import {
   Home, Building2, LayoutDashboard, Sun, Moon, Globe, Menu, X,
   MapPin, Search, BadgeCheck, Phone, Droplet, Zap, Car, Shield,
   CheckCircle2, AlertCircle, Clock, Plus, ChevronLeft, ChevronRight,
   Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
+  Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
 } from "lucide-react";
-import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role } from "@/lib/app-context";
+import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role, type View } from "@/lib/app-context";
 
 /* ---------- Primitives ---------- */
 function Button({ children, variant = "primary", className = "", ...rest }: {
@@ -64,12 +66,12 @@ function Badge({ children, color }: { children: ReactNode; color: "green" | "red
 
 /* ---------- Navbar ---------- */
 function Navbar() {
-  const { t, lang, setLang, theme, toggleTheme, role, setRole, view, setView } = useApp();
+  const { t, lang, setLang, theme, toggleTheme, view, setView, currentUser, logout } = useApp();
   const [open, setOpen] = useState(false);
   const navItems: { key: typeof view; label: string; icon: any }[] = [
     { key: "home", label: t("home"), icon: Home },
     { key: "properties", label: t("properties"), icon: Building2 },
-    { key: "dashboard", label: t("dashboard"), icon: LayoutDashboard },
+    ...(currentUser ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }] : []),
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
@@ -86,17 +88,28 @@ function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)} className="hidden sm:block !py-1 !text-xs !w-auto">
-            <option value="tenant">{t("tenant")}</option>
-            <option value="landlord">{t("landlord")}</option>
-            <option value="admin">{t("admin")}</option>
-          </Select>
           <button onClick={() => setLang(lang === "en" ? "sw" : "en")} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1 text-xs font-semibold">
             <Globe className="w-4 h-4" />{lang.toUpperCase()}
           </button>
           <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
             {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
+          {currentUser ? (
+            <div className="hidden sm:flex items-center gap-2">
+              <div className="text-right leading-tight">
+                <p className="text-xs font-semibold text-slate-900 dark:text-white">{currentUser.fullName.split(" ")[0]}</p>
+                <p className="text-[10px] uppercase tracking-wide text-indigo-600 dark:text-indigo-400">{t(currentUser.role)}</p>
+              </div>
+              <button onClick={() => { logout(); toast.success(t("loggedOut")); }} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title={t("logout")}>
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="hidden sm:flex items-center gap-1">
+              <Button variant="ghost" onClick={() => setView("login")}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
+              <Button onClick={() => setView("register")}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+            </div>
+          )}
           <button className="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setOpen(!open)}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -109,11 +122,16 @@ function Navbar() {
               <n.icon className="w-4 h-4" />{n.label}
             </button>
           ))}
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="tenant">{t("tenant")}</option>
-            <option value="landlord">{t("landlord")}</option>
-            <option value="admin">{t("admin")}</option>
-          </Select>
+          {currentUser ? (
+            <button onClick={() => { logout(); setOpen(false); toast.success(t("loggedOut")); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+              <LogOut className="w-4 h-4" />{t("logout")} ({currentUser.fullName})
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="outline" onClick={() => { setView("login"); setOpen(false); }}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
+              <Button onClick={() => { setView("register"); setOpen(false); }}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+            </div>
+          )}
         </div>
       )}
     </header>
@@ -690,22 +708,260 @@ function Footer() {
 }
 
 /* ---------- Shell + Protected Routes ---------- */
+function AuthLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle: string }) {
+  return (
+    <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 text-white p-12 flex-col justify-between overflow-hidden">
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+        <div className="relative">
+          <div className="flex items-center gap-2 font-bold text-xl">
+            <div className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center"><Home className="w-5 h-5" /></div>
+            DalaliMkononi
+          </div>
+        </div>
+        <div className="relative space-y-4">
+          <h2 className="text-4xl font-bold leading-tight">{title}</h2>
+          <p className="text-indigo-100 text-lg">{subtitle}</p>
+          <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
+            {[
+              { icon: BadgeCheck, label: "Verified" },
+              { icon: Smartphone, label: "Mobile Money" },
+              { icon: Shield, label: "Secure" },
+              { icon: Wallet, label: "No Fees" },
+            ].map((f, i) => (
+              <div key={i} className="flex items-center gap-2 p-3 rounded-lg bg-white/10 backdrop-blur">
+                <f.icon className="w-5 h-5" /><span className="text-sm">{f.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="relative text-xs text-indigo-200">© 2026 DalaliMkononi</p>
+      </div>
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-950">
+        <div className="w-full max-w-md">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function PasswordInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <input
+        type={show ? "text" : "password"}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+      />
+      <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+        {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+      </button>
+    </div>
+  );
+}
+
+function IconInput({ icon: Icon, ...rest }: { icon: any } & React.InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <div className="relative">
+      <Icon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+      <input {...rest} className={`w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition ${rest.className ?? ""}`} />
+    </div>
+  );
+}
+
+function FieldError({ msg }: { msg?: string }) {
+  if (!msg) return null;
+  return <p className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 animate-[fadeIn_0.2s_ease-out]"><AlertCircle className="w-3 h-3" />{msg}</p>;
+}
+
+function LoginPage({ onSwitch }: { onSwitch: () => void }) {
+  const { t, login } = useApp();
+  const [identifier, setIdentifier] = useState("");
+  const [password, setPassword] = useState("");
+  const [remember, setRemember] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    setErr("");
+    if (!identifier.trim() || !password) { setErr(t("requiredField")); return; }
+    setLoading(true);
+    setTimeout(() => {
+      const res = login(identifier, password, remember);
+      setLoading(false);
+      if (!res.ok) { setErr(t(res.error as any)); toast.error(t(res.error as any)); return; }
+      toast.success(`${t("welcome")}, ${t(res.role)}!`);
+    }, 700);
+  };
+
+  return (
+    <AuthLayout title={t("welcomeBack")} subtitle={t("signInSubtitle")}>
+      <div className="space-y-6 animate-[fadeIn_0.3s_ease-out]">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("signIn")}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t("signInSubtitle")}</p>
+        </div>
+        <form onSubmit={submit} className="space-y-4">
+          <div>
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("emailOrPhone")}</label>
+            <IconInput icon={Mail} value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@email.com or 07XXXXXXXX" autoComplete="username" />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("password")}</label>
+            <PasswordInput value={password} onChange={setPassword} placeholder="••••••••" />
+          </div>
+          <div className="flex items-center justify-between text-sm">
+            <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="rounded accent-indigo-600" />
+              {t("rememberMe")}
+            </label>
+            <button type="button" className="text-indigo-600 hover:underline">{t("forgotPassword")}</button>
+          </div>
+          {err && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2 animate-[fadeIn_0.2s_ease-out]"><AlertCircle className="w-4 h-4" />{err}</div>}
+          <Button type="submit" disabled={loading} className="w-full !py-2.5">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogIn className="w-4 h-4" />}
+            {loading ? "..." : t("signIn")}
+          </Button>
+        </form>
+        <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+          {t("noAccount")}{" "}
+          <button onClick={onSwitch} className="text-indigo-600 hover:underline font-medium">{t("signUp")}</button>
+        </div>
+        <div className="text-xs text-slate-500 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+          <p className="font-semibold mb-1">Demo accounts:</p>
+          <p>Tenant: asha@dalali.tz / tenant123</p>
+          <p>Landlord: juma@dalali.tz / landlord123</p>
+          <p>Admin: admin@dalali.tz / admin123</p>
+        </div>
+      </div>
+    </AuthLayout>
+  );
+}
+
+function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
+  const { t, register } = useApp();
+  const [form, setForm] = useState({ fullName: "", email: "", phone: "", password: "", confirm: "", role: "tenant" as Role });
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState("");
+
+  const errors = useMemo(() => {
+    const e: Record<string, string> = {};
+    if (!form.fullName.trim()) e.fullName = t("requiredField");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t("invalidEmail");
+    if (!/^0[67]\d{8}$/.test(form.phone)) e.phone = t("invalidPhone");
+    if (form.password.length < 6) e.password = t("passwordTooShort");
+    if (form.confirm !== form.password) e.confirm = t("passwordsDontMatch");
+    return e;
+  }, [form, t]);
+
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    setTouched({ fullName: true, email: true, phone: true, password: true, confirm: true });
+    if (Object.keys(errors).length) return;
+    setErr(""); setLoading(true);
+    setTimeout(() => {
+      const res = register({ fullName: form.fullName, email: form.email, phone: form.phone, password: form.password, role: form.role });
+      setLoading(false);
+      if (!res.ok) { setErr(t(res.error as any)); toast.error(t(res.error as any)); return; }
+      toast.success(`${t("welcome")}, ${form.fullName}!`);
+    }, 700);
+  };
+
+  const show = (k: string) => touched[k] && errors[k];
+
+  return (
+    <AuthLayout title={t("createAccount")} subtitle={t("signUpSubtitle")}>
+      <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("createAccount")}</h1>
+          <p className="mt-1 text-sm text-slate-500">{t("signUpSubtitle")}</p>
+        </div>
+
+        <div>
+          <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t("chooseRole")}</p>
+          <div className="grid grid-cols-2 gap-3">
+            {([
+              { role: "tenant" as Role, icon: UserIcon, desc: t("tenantRoleDesc") },
+              { role: "landlord" as Role, icon: Building2, desc: t("landlordRoleDesc") },
+            ]).map((r) => (
+              <button key={r.role} type="button" onClick={() => setForm({ ...form, role: r.role })}
+                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
+                <r.icon className={`w-6 h-6 ${form.role === r.role ? "text-indigo-600" : "text-slate-500"}`} />
+                <p className="mt-2 font-semibold text-sm text-slate-900 dark:text-white">{t(r.role)}</p>
+                <p className="text-xs text-slate-500 mt-0.5">{r.desc}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <form onSubmit={submit} className="space-y-3">
+          <div>
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("fullName")}</label>
+            <IconInput icon={UserIcon} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} onBlur={() => setTouched({ ...touched, fullName: true })} placeholder="Juma Hassan" />
+            <FieldError msg={show("fullName") ? errors.fullName : ""} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("email")}</label>
+            <IconInput icon={Mail} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} onBlur={() => setTouched({ ...touched, email: true })} placeholder="you@email.com" />
+            <FieldError msg={show("email") ? errors.email : ""} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("phoneNumber")}</label>
+            <IconInput icon={Phone} type="tel" inputMode="numeric" maxLength={10} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} onBlur={() => setTouched({ ...touched, phone: true })} placeholder="0712345678" />
+            <FieldError msg={show("phone") ? errors.phone : ""} />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("password")}</label>
+              <PasswordInput value={form.password} onChange={(v) => { setForm({ ...form, password: v }); setTouched({ ...touched, password: true }); }} placeholder="••••••••" />
+              <FieldError msg={show("password") ? errors.password : ""} />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("confirmPassword")}</label>
+              <PasswordInput value={form.confirm} onChange={(v) => { setForm({ ...form, confirm: v }); setTouched({ ...touched, confirm: true }); }} placeholder="••••••••" />
+              <FieldError msg={show("confirm") ? errors.confirm : ""} />
+            </div>
+          </div>
+          {err && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2"><AlertCircle className="w-4 h-4" />{err}</div>}
+          <Button type="submit" disabled={loading} className="w-full !py-2.5">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+            {loading ? "..." : t("createAccount")}
+          </Button>
+        </form>
+
+        <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+          {t("haveAccount")}{" "}
+          <button onClick={onSwitch} className="text-indigo-600 hover:underline font-medium">{t("signIn")}</button>
+        </div>
+      </div>
+    </AuthLayout>
+  );
+}
+
 function Shell() {
-  const { view, role } = useApp();
-  // Protect dashboard by role — but every role has its own dashboard, so just render.
+  const { view, currentUser, setView } = useApp();
+  const protectedViews: View[] = ["dashboard"];
+  const effectiveView: View = !currentUser && protectedViews.includes(view) ? "login" : view;
+
   let content: ReactNode;
-  if (view === "home") content = <Landing />;
-  else if (view === "properties") content = <PropertiesPage />;
-  else if (view === "property") content = <PropertyDetails />;
-  else if (view === "dashboard") content = <Dashboard />;
-  // Tenant cannot access landlord/admin dashboards — handled by role-based dispatch in Dashboard.
-  void role;
+  if (effectiveView === "login") content = <LoginPage onSwitch={() => setView("register")} />;
+  else if (effectiveView === "register") content = <RegisterPage onSwitch={() => setView("login")} />;
+  else if (effectiveView === "home") content = <Landing />;
+  else if (effectiveView === "properties") content = <PropertiesPage />;
+  else if (effectiveView === "property") content = <PropertyDetails />;
+  else if (effectiveView === "dashboard") content = <Dashboard />;
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
       <Navbar />
       <main className="flex-1">{content}</main>
       <Footer />
+      <Toaster position="top-right" richColors closeButton />
     </div>
   );
 }
