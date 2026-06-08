@@ -66,12 +66,12 @@ function Badge({ children, color }: { children: ReactNode; color: "green" | "red
 
 /* ---------- Navbar ---------- */
 function Navbar() {
-  const { t, lang, setLang, theme, toggleTheme, role, setRole, view, setView } = useApp();
+  const { t, lang, setLang, theme, toggleTheme, view, setView, currentUser, logout } = useApp();
   const [open, setOpen] = useState(false);
   const navItems: { key: typeof view; label: string; icon: any }[] = [
     { key: "home", label: t("home"), icon: Home },
     { key: "properties", label: t("properties"), icon: Building2 },
-    { key: "dashboard", label: t("dashboard"), icon: LayoutDashboard },
+    ...(currentUser ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }] : []),
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
@@ -88,17 +88,28 @@ function Navbar() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)} className="hidden sm:block !py-1 !text-xs !w-auto">
-            <option value="tenant">{t("tenant")}</option>
-            <option value="landlord">{t("landlord")}</option>
-            <option value="admin">{t("admin")}</option>
-          </Select>
           <button onClick={() => setLang(lang === "en" ? "sw" : "en")} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1 text-xs font-semibold">
             <Globe className="w-4 h-4" />{lang.toUpperCase()}
           </button>
           <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
             {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
+          {currentUser ? (
+            <div className="hidden sm:flex items-center gap-2">
+              <div className="text-right leading-tight">
+                <p className="text-xs font-semibold text-slate-900 dark:text-white">{currentUser.fullName.split(" ")[0]}</p>
+                <p className="text-[10px] uppercase tracking-wide text-indigo-600 dark:text-indigo-400">{t(currentUser.role)}</p>
+              </div>
+              <button onClick={() => { logout(); toast.success(t("loggedOut")); }} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title={t("logout")}>
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="hidden sm:flex items-center gap-1">
+              <Button variant="ghost" onClick={() => setView("login")}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
+              <Button onClick={() => setView("register")}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+            </div>
+          )}
           <button className="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setOpen(!open)}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -111,11 +122,16 @@ function Navbar() {
               <n.icon className="w-4 h-4" />{n.label}
             </button>
           ))}
-          <Select value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            <option value="tenant">{t("tenant")}</option>
-            <option value="landlord">{t("landlord")}</option>
-            <option value="admin">{t("admin")}</option>
-          </Select>
+          {currentUser ? (
+            <button onClick={() => { logout(); setOpen(false); toast.success(t("loggedOut")); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
+              <LogOut className="w-4 h-4" />{t("logout")} ({currentUser.fullName})
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <Button variant="outline" onClick={() => { setView("login"); setOpen(false); }}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
+              <Button onClick={() => { setView("register"); setOpen(false); }}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+            </div>
+          )}
         </div>
       )}
     </header>
