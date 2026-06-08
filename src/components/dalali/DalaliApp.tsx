@@ -1,9 +1,11 @@
 import { useMemo, useState, type ReactNode, type FormEvent } from "react";
+import { toast, Toaster } from "sonner";
 import {
   Home, Building2, LayoutDashboard, Sun, Moon, Globe, Menu, X,
   MapPin, Search, BadgeCheck, Phone, Droplet, Zap, Car, Shield,
   CheckCircle2, AlertCircle, Clock, Plus, ChevronLeft, ChevronRight,
   Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
+  Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
 } from "lucide-react";
 import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role } from "@/lib/app-context";
 
