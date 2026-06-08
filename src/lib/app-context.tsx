@@ -6,7 +6,18 @@ export type View =
   | "home"
   | "properties"
   | "dashboard"
-  | "property";
+  | "property"
+  | "login"
+  | "register";
+
+export type User = {
+  id: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  password: string;
+  role: Role;
+};
 
 export type Property = {
   id: string;
@@ -46,6 +57,8 @@ type AppState = {
   selectedPropertyId: string | null;
   properties: Property[];
   invoices: Invoice[];
+  currentUser: User | null;
+  users: User[];
   setLang: (l: Lang) => void;
   toggleTheme: () => void;
   setRole: (r: Role) => void;
@@ -54,6 +67,9 @@ type AppState = {
   addProperty: (p: Omit<Property, "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant">) => void;
   payInvoice: (id: string) => void;
   addInvoice: (tenantName: string, unit: string, amount: number) => void;
+  login: (identifier: string, password: string, remember: boolean) => { ok: true; role: Role } | { ok: false; error: string };
+  register: (data: Omit<User, "id">) => { ok: true; role: Role } | { ok: false; error: string };
+  logout: () => void;
   t: (k: TKey) => string;
 };
 
@@ -164,6 +180,12 @@ const seedInvoices: Invoice[] = [
   { id: "i4", tenantId: "t2", tenantName: "Baraka John", landlordId: "l1", propertyTitle: "Cozy 1BR Apartment", unit: "B-204", cycle: "Monthly", dueDate: "2026-06-15", amount: 450000, status: "pending" },
 ];
 
+const seedUsers: User[] = [
+  { id: "u-admin", fullName: "System Admin", email: "admin@dalali.tz", phone: "0700000000", password: "admin123", role: "admin" },
+  { id: "u-landlord", fullName: "Juma Hassan", email: "juma@dalali.tz", phone: "0712345678", password: "landlord123", role: "landlord" },
+  { id: "u-tenant", fullName: "Asha Mwinyi", email: "asha@dalali.tz", phone: "0765432100", password: "tenant123", role: "tenant" },
+];
+
 export function AppProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -172,6 +194,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
   const [properties, setProperties] = useState<Property[]>(seedProperties);
   const [invoices, setInvoices] = useState<Invoice[]>(seedInvoices);
+  const [users, setUsers] = useState<User[]>(seedUsers);
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -179,6 +203,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const savedLang = localStorage.getItem("dm_lang") as Lang | null;
     if (savedTheme) setTheme(savedTheme);
     if (savedLang) setLang(savedLang);
+    try {
+      const savedUsers = localStorage.getItem("dm_users");
+      if (savedUsers) setUsers(JSON.parse(savedUsers));
+      const savedSession = localStorage.getItem("dm_session") || sessionStorage.getItem("dm_session");
+      if (savedSession) {
+        const u: User = JSON.parse(savedSession);
+        setCurrentUser(u);
+        setRole(u.role);
+        setView("dashboard");
+      }
+    } catch {}
   }, []);
 
   useEffect(() => {
@@ -191,6 +226,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") localStorage.setItem("dm_lang", lang);
   }, [lang]);
 
+  useEffect(() => {
+    if (typeof window !== "undefined") localStorage.setItem("dm_users", JSON.stringify(users));
+  }, [users]);
+
   const value = useMemo<AppState>(() => ({
     lang,
     theme,
@@ -199,6 +238,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     selectedPropertyId,
     properties,
     invoices,
+    currentUser,
+    users,
     setLang,
     toggleTheme: () => setTheme((t) => (t === "light" ? "dark" : "light")),
     setRole,
@@ -241,8 +282,47 @@ export function AppProvider({ children }: { children: ReactNode }) {
         },
       ]);
     },
+    login: (identifier, password, remember) => {
+      const id = identifier.trim().toLowerCase();
+      const user = users.find(
+        (u) => (u.email.toLowerCase() === id || u.phone === identifier.trim()) && u.password === password
+      );
+      if (!user) return { ok: false, error: "invalidCredentials" };
+      setCurrentUser(user);
+      setRole(user.role);
+      setView("dashboard");
+      if (typeof window !== "undefined") {
+        const store = remember ? localStorage : sessionStorage;
+        store.setItem("dm_session", JSON.stringify(user));
+        (remember ? sessionStorage : localStorage).removeItem("dm_session");
+      }
+      return { ok: true, role: user.role };
+    },
+    register: (data) => {
+      if (data.role === "admin") return { ok: false, error: "invalidCredentials" };
+      if (users.some((u) => u.email.toLowerCase() === data.email.toLowerCase())) {
+        return { ok: false, error: "emailTaken" };
+      }
+      const newUser: User = { ...data, id: `u${Date.now()}` };
+      setUsers((prev) => [...prev, newUser]);
+      setCurrentUser(newUser);
+      setRole(newUser.role);
+      setView("dashboard");
+      if (typeof window !== "undefined") {
+        localStorage.setItem("dm_session", JSON.stringify(newUser));
+      }
+      return { ok: true, role: newUser.role };
+    },
+    logout: () => {
+      setCurrentUser(null);
+      setView("home");
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("dm_session");
+        sessionStorage.removeItem("dm_session");
+      }
+    },
     t: (k) => translations[lang][k] ?? translations.en[k] ?? k,
-  }), [lang, theme, role, view, selectedPropertyId, properties, invoices]);
+  }), [lang, theme, role, view, selectedPropertyId, properties, invoices, currentUser, users]);
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
