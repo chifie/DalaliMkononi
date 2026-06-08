@@ -7,7 +7,7 @@ import {
   Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
   Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
 } from "lucide-react";
-import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role } from "@/lib/app-context";
+import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role, type View } from "@/lib/app-context";
 
 /* ---------- Primitives ---------- */
 function Button({ children, variant = "primary", className = "", ...rest }: {
