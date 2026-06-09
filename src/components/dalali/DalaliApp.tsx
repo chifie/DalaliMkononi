@@ -1180,18 +1180,71 @@ function AdminDashboard() {
 
 /* ---------- Footer ---------- */
 function Footer() {
-  const { t } = useApp();
+  const { t, setView } = useApp();
+  const [email, setEmail] = useState("");
+  const sections = [
+    { title: "Company", links: ["About Us", "Careers", "Blog"] },
+    { title: "Properties", links: ["Buy", "Rent", "Sell"] },
+    { title: "Support", links: ["Contact", "FAQ", "Help Center"] },
+  ];
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 mt-16">
-      <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white"><Home className="w-3.5 h-3.5" /></div>
+    <footer className="relative mt-20 bg-slate-900 text-slate-300 overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
+      <div className="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl" />
+      <div className="relative max-w-7xl mx-auto px-4 py-14">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2 font-bold text-xl text-white">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"><Home className="w-4 h-4" /></div>
+              DalaliMkononi
+            </div>
+            <p className="mt-4 text-sm max-w-xs">{t("footerTagline")} Tanzania's modern digital property marketplace.</p>
+            <form onSubmit={(e) => { e.preventDefault(); if (email) { toast.success("Subscribed!"); setEmail(""); } }} className="mt-6 max-w-sm">
+              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Newsletter</label>
+              <div className="mt-2 flex gap-2">
+                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" className="px-4 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm hover:from-indigo-600 hover:to-purple-700 transition"><Send className="w-4 h-4" /></button>
+              </div>
+            </form>
+            <div className="mt-5 flex gap-2">
+              {[
+                { Icon: Phone, label: "WhatsApp" },
+                { Icon: Instagram, label: "Instagram" },
+                { Icon: Linkedin, label: "LinkedIn" },
+              ].map(({ Icon, label }) => (
+                <a key={label} href="#" title={label} className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+          {sections.map((s) => (
+            <div key={s.title}>
+              <h4 className="text-sm font-bold text-white uppercase tracking-wider">{s.title}</h4>
+              <ul className="mt-4 space-y-2 text-sm">
+                {s.links.map((l) => (
+                  <li key={l}><a href="#" className="hover:text-white transition-colors">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div>
-            <p className="font-semibold text-sm">DalaliMkononi</p>
-            <p className="text-xs text-slate-500">{t("footerTagline")}</p>
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider">Account</h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><button onClick={() => setView("login")} className="hover:text-white transition-colors">Login</button></li>
+              <li><button onClick={() => setView("register")} className="hover:text-white transition-colors">Register</button></li>
+              <li><button onClick={() => setView("dashboard")} className="hover:text-white transition-colors">My Account</button></li>
+            </ul>
           </div>
         </div>
-        <p className="text-xs text-slate-500">© 2026 DalaliMkononi. All rights reserved.</p>
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>© 2026 DalaliMkononi. All rights reserved.</p>
+          <div className="flex gap-5">
+            <a href="#" className="hover:text-white">Privacy</a>
+            <a href="#" className="hover:text-white">Terms</a>
+            <a href="#" className="hover:text-white">Cookies</a>
+          </div>
+        </div>
       </div>
     </footer>
   );
