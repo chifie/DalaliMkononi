@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { toast, Toaster } from "sonner";
 import {
   Home, Building2, LayoutDashboard, Sun, Moon, Globe, Menu, X,
@@ -6,6 +6,9 @@ import {
   CheckCircle2, AlertCircle, Clock, Plus, ChevronLeft, ChevronRight,
   Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
   Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
+  Star, Heart, Bed, Bath, Maximize2, Trees, Briefcase, Store, Warehouse,
+  Quote, Instagram, Linkedin, Send, ArrowRight, Sparkles, Award,
+  HeartHandshake, MessageCircle, Headphones, Building,
 } from "lucide-react";
 import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role, type View } from "@/lib/app-context";
 
