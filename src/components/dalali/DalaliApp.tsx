@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { toast, Toaster } from "sonner";
 import {
   Home, Building2, LayoutDashboard, Sun, Moon, Globe, Menu, X,
@@ -6,6 +6,9 @@ import {
   CheckCircle2, AlertCircle, Clock, Plus, ChevronLeft, ChevronRight,
   Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
   Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
+  Star, Heart, Bed, Bath, Maximize2, Trees, Briefcase, Store, Warehouse,
+  Quote, Instagram, Linkedin, Send, ArrowRight, Sparkles, Award,
+  HeartHandshake, MessageCircle, Headphones, Building,
 } from "lucide-react";
 import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role, type View } from "@/lib/app-context";
 
@@ -138,53 +141,155 @@ function Navbar() {
   );
 }
 
+/* ---------- Animated Counter ---------- */
+function Counter({ to, suffix = "", duration = 1800 }: { to: number; suffix?: string; duration?: number }) {
+  const [val, setVal] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !started.current) {
+        started.current = true;
+        const start = performance.now();
+        const tick = (now: number) => {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          setVal(Math.floor(eased * to));
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    }, { threshold: 0.3 });
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, [to, duration]);
+  return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
+}
+
+/* ---------- Reveal on scroll ---------- */
+function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!ref.current) return;
+    const obs = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.15 });
+    obs.observe(ref.current);
+    return () => obs.disconnect();
+  }, []);
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out ${shown ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"} ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 /* ---------- Landing ---------- */
 function Landing() {
-  const { t, setView } = useApp();
+  const { t, setView, properties, openProperty } = useApp();
   return (
-    <div>
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 text-white">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
-        <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-28">
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight max-w-3xl">{t("heroTitle")}</h1>
-          <p className="mt-4 text-lg md:text-xl text-indigo-100 max-w-2xl">{t("heroSubtitle")}</p>
-          <div className="mt-8"><Button variant="success" onClick={() => setView("properties")}><Search className="w-4 h-4" />{t("browseProperties")}</Button></div>
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 -mt-10 relative z-10">
-        <Card className="p-6 shadow-xl">
-          <SearchBar onSearch={() => setView("properties")} />
-        </Card>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 py-16 grid md:grid-cols-3 gap-6">
-        {[
-          { icon: BadgeCheck, title: t("verifiedListings"), desc: t("verifiedListingsDesc"), color: "text-emerald-600" },
-          { icon: Smartphone, title: t("directPayments"), desc: t("directPaymentsDesc"), color: "text-indigo-600" },
-          { icon: Wallet, title: t("noHiddenFees"), desc: t("noHiddenFeesDesc"), color: "text-amber-600" },
-        ].map((f, i) => (
-          <Card key={i} className="p-6 hover:-translate-y-1 transition-transform duration-300 hover:shadow-lg">
-            <f.icon className={`w-10 h-10 ${f.color}`} />
-            <h3 className="mt-4 font-semibold text-lg text-slate-900 dark:text-white">{f.title}</h3>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{f.desc}</p>
+    <div className="overflow-x-clip">
+      <HeroSection />
+      <section className="max-w-7xl mx-auto px-4 -mt-16 md:-mt-20 relative z-20">
+        <Reveal>
+          <Card className="p-4 md:p-6 shadow-2xl shadow-indigo-600/10 dark:shadow-black/40 border-slate-200/80 dark:border-slate-700/80 backdrop-blur">
+            <SearchBar onSearch={() => setView("properties")} />
           </Card>
-        ))}
+        </Reveal>
       </section>
+      <StatsStrip />
+      <CategoriesSection />
+      <FeaturedProperties properties={properties} openProperty={openProperty} setView={setView} />
+      <CitiesSection setView={setView} />
+      <HowItWorks />
+      <WhyChooseUs />
+      <AgentsSection />
+      <TestimonialsSection />
+      <CTASection setView={setView} />
     </div>
+  );
+}
+
+function HeroSection() {
+  const { t, setView, currentUser } = useApp();
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white">
+      {/* animated blobs */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-fuchsia-500/30 blur-3xl animate-pulse" />
+      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-indigo-400/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
+      <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+
+      {/* floating cards */}
+      <div className="hidden lg:block absolute top-24 right-12 animate-[float_6s_ease-in-out_infinite]">
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
+          <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Verified</div>
+          <div className="mt-2 text-sm font-semibold">Modern 2BR · Masaki</div>
+          <div className="mt-1 text-xs text-indigo-100">850,000 Tsh / month</div>
+        </div>
+      </div>
+      <div className="hidden lg:block absolute bottom-32 right-40 animate-[float_7s_ease-in-out_infinite]" style={{ animationDelay: "1.2s" }}>
+        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex items-center gap-2 shadow-2xl">
+          <MapPin className="w-4 h-4 text-rose-300" />
+          <span className="text-xs">3 new pins in Dar es Salaam</span>
+        </div>
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-4 pt-20 pb-32 md:pt-28 md:pb-40">
+        <Reveal>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs font-medium">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Tanzania's #1 broker-free marketplace
+          </div>
+        </Reveal>
+        <Reveal delay={100}>
+          <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] max-w-4xl tracking-tight">
+            Find Your <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">Dream Property</span> in Tanzania
+          </h1>
+        </Reveal>
+        <Reveal delay={200}>
+          <p className="mt-5 text-base md:text-xl text-indigo-100 max-w-2xl">
+            Buy, Rent, or Sell properties easily — verified listings, trusted landlords & agents, and direct mobile money payments.
+          </p>
+        </Reveal>
+        <Reveal delay={300}>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+              <Search className="w-4 h-4" /> Browse Properties
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
+            </button>
+            {!currentUser && (
+              <button onClick={() => setView("register")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 text-white font-semibold hover:bg-white/20 transition">
+                <UserPlus className="w-4 h-4" /> Get Started
+              </button>
+            )}
+          </div>
+        </Reveal>
+      </div>
+
+      {/* skyline */}
+      <svg className="absolute bottom-0 left-0 right-0 w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" style={{ height: 80 }}>
+        <path d="M0,120 L0,80 L60,80 L60,50 L100,50 L100,70 L140,70 L140,30 L180,30 L180,60 L240,60 L240,40 L290,40 L290,75 L340,75 L340,55 L400,55 L400,20 L450,20 L450,65 L520,65 L520,45 L580,45 L580,70 L640,70 L640,35 L700,35 L700,60 L760,60 L760,25 L820,25 L820,55 L880,55 L880,75 L940,75 L940,40 L1000,40 L1000,65 L1060,65 L1060,30 L1120,30 L1120,55 L1180,55 L1180,70 L1240,70 L1240,45 L1300,45 L1300,60 L1360,60 L1360,80 L1440,80 L1440,120 Z" fill="currentColor" className="text-slate-50 dark:text-slate-950" />
+      </svg>
+
+      <style>{`@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}`}</style>
+    </section>
   );
 }
 
 function SearchBar({ onSearch }: { onSearch: () => void }) {
   const { t } = useApp();
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSearch(); }} className="grid md:grid-cols-4 gap-3">
-      <div className="md:col-span-2">
-        <label className="text-xs font-medium text-slate-600 dark:text-slate-400 flex items-center gap-1 mb-1"><MapPin className="w-3 h-3" />{t("searchLocation")}</label>
+    <form onSubmit={(e) => { e.preventDefault(); onSearch(); }} className="grid md:grid-cols-12 gap-3 items-end">
+      <div className="md:col-span-5">
+        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mb-1.5"><MapPin className="w-3 h-3 text-indigo-600" />{t("searchLocation")}</label>
         <Input placeholder="Sinza, Masaki, Dodoma..." />
       </div>
-      <div>
-        <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("propertyType")}</label>
+      <div className="md:col-span-3">
+        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5 block">{t("propertyType")}</label>
         <Select>
           <option value="">{t("allTypes")}</option>
           <option value="apartment">{t("apartment")}</option>
@@ -192,10 +297,395 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
           <option value="commercial">{t("commercial")}</option>
         </Select>
       </div>
-      <div className="flex items-end">
-        <Button type="submit" className="w-full"><Search className="w-4 h-4" />{t("search")}</Button>
+      <div className="md:col-span-2">
+        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5 block">Max Price</label>
+        <Select>
+          <option value="">Any</option>
+          <option>500,000 Tsh</option>
+          <option>1,000,000 Tsh</option>
+          <option>2,000,000 Tsh</option>
+        </Select>
+      </div>
+      <div className="md:col-span-2">
+        <button type="submit" className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all hover:shadow-xl hover:-translate-y-0.5">
+          <Search className="w-4 h-4" />{t("search")}
+        </button>
       </div>
     </form>
+  );
+}
+
+function StatsStrip() {
+  const stats = [
+    { value: 15000, suffix: "+", label: "Properties", icon: Building2 },
+    { value: 3000, suffix: "+", label: "Agents", icon: Users },
+    { value: 50000, suffix: "+", label: "Happy Users", icon: HeartHandshake },
+    { value: 100, suffix: "+", label: "Cities", icon: Globe },
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-4 pt-16 pb-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        {stats.map((s, i) => (
+          <Reveal key={i} delay={i * 80}>
+            <Card className="p-5 text-center hover:-translate-y-1 hover:shadow-xl transition-all">
+              <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white mb-3">
+                <s.icon className="w-5 h-5" />
+              </div>
+              <div className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
+                <Counter to={s.value} suffix={s.suffix} />
+              </div>
+              <div className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">{s.label}</div>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CategoriesSection() {
+  const cats = [
+    { icon: Home, label: "Houses", color: "from-indigo-500 to-blue-600" },
+    { icon: Building, label: "Apartments", color: "from-purple-500 to-fuchsia-600" },
+    { icon: Award, label: "Villas", color: "from-amber-500 to-orange-600" },
+    { icon: Trees, label: "Land", color: "from-emerald-500 to-green-600" },
+    { icon: Warehouse, label: "Commercial", color: "from-rose-500 to-pink-600" },
+    { icon: Briefcase, label: "Offices", color: "from-cyan-500 to-teal-600" },
+    { icon: Store, label: "Shops", color: "from-yellow-500 to-amber-600" },
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-16">
+      <SectionHeading eyebrow="Categories" title="Browse by Property Type" subtitle="From cozy rooms to luxury villas — find what fits you." />
+      <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        {cats.map((c, i) => (
+          <Reveal key={c.label} delay={i * 50}>
+            <button className="w-full group">
+              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-indigo-200 dark:hover:border-indigo-800">
+                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
+                  <c.icon className="w-6 h-6" />
+                </div>
+                <div className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">{c.label}</div>
+              </Card>
+            </button>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function SectionHeading({ eyebrow, title, subtitle, center = true }: { eyebrow?: string; title: string; subtitle?: string; center?: boolean }) {
+  return (
+    <Reveal>
+      <div className={center ? "text-center max-w-2xl mx-auto" : ""}>
+        {eyebrow && (
+          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider`}>
+            <Sparkles className="w-3 h-3" /> {eyebrow}
+          </div>
+        )}
+        <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">{title}</h2>
+        {subtitle && <p className="mt-3 text-slate-600 dark:text-slate-400">{subtitle}</p>}
+      </div>
+    </Reveal>
+  );
+}
+
+function FeaturedProperties({ properties, openProperty, setView }: { properties: Property[]; openProperty: (id: string) => void; setView: (v: View) => void }) {
+  const { t } = useApp();
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+  const featured = properties.slice(0, 6);
+  return (
+    <section className="bg-gradient-to-b from-transparent via-slate-100/50 dark:via-slate-900/50 to-transparent py-16">
+      <div className="max-w-7xl mx-auto px-4">
+        <div className="flex items-end justify-between flex-wrap gap-4">
+          <SectionHeading eyebrow="Featured" title="Hand-picked Properties" subtitle="Verified homes our team loves right now." center={false} />
+          <button onClick={() => setView("properties")} className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 hover:gap-2 transition-all">
+            View all <ArrowRight className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featured.map((p, i) => (
+            <Reveal key={p.id} delay={i * 80}>
+              <Card className="overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800" onClick={() => openProperty(p.id)}>
+                  <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms]" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {p.verified && <div className="absolute top-3 left-3"><Badge color="green"><BadgeCheck className="w-3 h-3" />{t("verified")}</Badge></div>}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); setLiked((l) => ({ ...l, [p.id]: !l[p.id] })); }}
+                    className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
+                  >
+                    <Heart className={`w-4 h-4 ${liked[p.id] ? "fill-rose-500 text-rose-500" : "text-slate-700 dark:text-slate-300"}`} />
+                  </button>
+                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/95 backdrop-blur text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                    {t(p.type)}
+                  </div>
+                </div>
+                <div className="p-5" onClick={() => openProperty(p.id)}>
+                  <h3 className="font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{p.location}</p>
+                  <div className="mt-4 flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
+                    <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> 2 beds</span>
+                    <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5" /> 1 bath</span>
+                    <span className="flex items-center gap-1"><Maximize2 className="w-3.5 h-3.5" /> 85 m²</span>
+                  </div>
+                  <div className="mt-4 flex items-end justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+                    <div>
+                      <span className="text-xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{formatTsh(p.price)}</span>
+                      <span className="text-xs text-slate-500 ml-1">{t("perMonth")}</span>
+                    </div>
+                    <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">View <ArrowRight className="w-3 h-3" /></span>
+                  </div>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CitiesSection({ setView }: { setView: (v: View) => void }) {
+  const cities = [
+    { name: "Dar es Salaam", count: 5240, x: 78, y: 62 },
+    { name: "Arusha", count: 1180, x: 62, y: 28 },
+    { name: "Mwanza", count: 980, x: 32, y: 22 },
+    { name: "Dodoma", count: 720, x: 52, y: 50 },
+    { name: "Mbeya", count: 540, x: 28, y: 78 },
+    { name: "Zanzibar", count: 690, x: 82, y: 55 },
+    { name: "Morogoro", count: 460, x: 66, y: 58 },
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-16">
+      <SectionHeading eyebrow="Coverage" title="Explore Properties Across Tanzania" subtitle="Click a city to filter listings near you." />
+      <div className="mt-10 grid lg:grid-cols-2 gap-8 items-center">
+        <Reveal>
+          <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50 to-rose-50 dark:from-indigo-950/40 dark:via-purple-950/40 dark:to-rose-950/40 border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "24px 24px", color: "#6366f1" }} />
+            {/* simplified TZ shape */}
+            <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full p-8">
+              <path d="M20,25 L40,15 L65,18 L82,28 L88,45 L85,65 L78,82 L60,88 L40,85 L22,78 L15,60 L18,42 Z" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.5)" strokeWidth="0.5" />
+            </svg>
+            {cities.map((c, i) => (
+              <button
+                key={c.name}
+                onClick={() => setView("properties")}
+                className="absolute group"
+                style={{ left: `${c.x}%`, top: `${c.y}%`, transform: "translate(-50%,-50%)", animation: `pulse 2s ease-in-out ${i * 0.2}s infinite` }}
+              >
+                <div className="relative">
+                  <div className="absolute inset-0 rounded-full bg-rose-500/40 animate-ping" />
+                  <div className="relative w-3 h-3 rounded-full bg-rose-500 border-2 border-white shadow-lg" />
+                </div>
+                <div className="absolute left-1/2 -translate-x-1/2 top-5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap px-2 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-xl">
+                  {c.name} · {c.count}
+                </div>
+              </button>
+            ))}
+          </div>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3">
+          {cities.map((c, i) => (
+            <Reveal key={c.name} delay={i * 60}>
+              <button onClick={() => setView("properties")} className="w-full text-left">
+                <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-indigo-300 dark:hover:border-indigo-700">
+                  <div>
+                    <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-rose-500" />{c.name}</div>
+                    <div className="text-xs text-slate-500 mt-0.5">{c.count.toLocaleString()} listings</div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-indigo-500" />
+                </Card>
+              </button>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorks() {
+  const steps = [
+    { icon: Search, title: "Search Properties", desc: "Filter by location, type, and price across Tanzania." },
+    { icon: MessageCircle, title: "Connect Directly", desc: "Chat with verified landlords and agents — no middlemen." },
+    { icon: DoorOpen, title: "Visit & Inspect", desc: "Book viewings instantly and tour with confidence." },
+    { icon: CheckCircle2, title: "Close the Deal", desc: "Pay securely via mobile money. Move in stress-free." },
+  ];
+  return (
+    <section className="bg-slate-100/60 dark:bg-slate-900/40 py-16">
+      <div className="max-w-7xl mx-auto px-4">
+        <SectionHeading eyebrow="How it works" title="From Search to Move-in" subtitle="A simple, transparent 4-step journey." />
+        <div className="mt-12 grid md:grid-cols-4 gap-6 relative">
+          {steps.map((s, i) => (
+            <Reveal key={i} delay={i * 120}>
+              <div className="relative">
+                <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl transition-all">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
+                    <s.icon className="w-5 h-5" />
+                  </div>
+                  <div className="mt-4 text-xs font-bold text-indigo-600 dark:text-indigo-400">STEP {i + 1}</div>
+                  <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{s.title}</h3>
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.desc}</p>
+                </Card>
+                {i < steps.length - 1 && (
+                  <ArrowRight className="hidden md:block absolute -right-3 top-12 w-5 h-5 text-indigo-400" />
+                )}
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WhyChooseUs() {
+  const items = [
+    { icon: BadgeCheck, t: "Verified Listings", d: "Every property reviewed and approved by our team." },
+    { icon: Shield, t: "Secure Communication", d: "Direct, private chats with landlords and agents." },
+    { icon: Zap, t: "Fast Search Engine", d: "Instant filters across thousands of properties." },
+    { icon: Wallet, t: "Affordable Pricing", d: "Zero broker commissions, transparent prices." },
+    { icon: Globe, t: "Nationwide Coverage", d: "From Dar to Mwanza — listings in every region." },
+    { icon: Smartphone, t: "Mobile-First", d: "Beautiful experience on any device, anywhere." },
+    { icon: TrendingUp, t: "Real-Time Updates", d: "New listings and replies in real time." },
+    { icon: Headphones, t: "Friendly Support", d: "Dedicated team ready when you need help." },
+  ];
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-16">
+      <SectionHeading eyebrow="Why DalaliMkononi" title="Built for Trust & Speed" subtitle="Everything you need to rent, buy, or sell with confidence." />
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {items.map((f, i) => (
+          <Reveal key={i} delay={i * 60}>
+            <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <f.icon className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-bold text-slate-900 dark:text-white">{f.t}</h3>
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{f.d}</p>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AgentsSection() {
+  const agents = [
+    { name: "Juma Hassan", role: "Senior Agent · Dar", listings: 42, rating: 4.9, img: "https://i.pravatar.cc/200?img=12" },
+    { name: "Asha Mwinyi", role: "Top Agent · Arusha", listings: 31, rating: 4.8, img: "https://i.pravatar.cc/200?img=47" },
+    { name: "Baraka John", role: "Verified · Mwanza", listings: 28, rating: 4.9, img: "https://i.pravatar.cc/200?img=33" },
+    { name: "Neema Said", role: "Expert · Zanzibar", listings: 36, rating: 5.0, img: "https://i.pravatar.cc/200?img=45" },
+  ];
+  return (
+    <section className="bg-slate-100/60 dark:bg-slate-900/40 py-16">
+      <div className="max-w-7xl mx-auto px-4">
+        <SectionHeading eyebrow="Our Agents" title="Trusted Real Estate Experts" subtitle="Work with handpicked agents across Tanzania." />
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {agents.map((a, i) => (
+            <Reveal key={a.name} delay={i * 80}>
+              <Card className="p-6 text-center group hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
+                <div className="relative">
+                  <div className="relative inline-block">
+                    <img src={a.img} alt={a.name} className="w-20 h-20 rounded-full mx-auto object-cover ring-4 ring-white dark:ring-slate-800 shadow-lg group-hover:scale-105 transition-transform" />
+                    <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-800 flex items-center justify-center">
+                      <BadgeCheck className="w-3.5 h-3.5 text-white" />
+                    </div>
+                  </div>
+                  <h3 className="mt-4 font-bold text-slate-900 dark:text-white">{a.name}</h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{a.role}</p>
+                  <div className="mt-3 flex items-center justify-center gap-1 text-amber-500">
+                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} className={`w-3.5 h-3.5 ${k < Math.round(a.rating) ? "fill-current" : ""}`} />)}
+                    <span className="ml-1 text-xs font-semibold text-slate-700 dark:text-slate-300">{a.rating.toFixed(1)}</span>
+                  </div>
+                  <div className="mt-3 text-xs text-slate-500">{a.listings} active listings</div>
+                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition">
+                    <Phone className="w-3.5 h-3.5" /> Contact
+                  </button>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TestimonialsSection() {
+  const reviews = [
+    { name: "Fatma A.", role: "Tenant · Dar", text: "Found my apartment in Masaki in 3 days. No broker fees, paid rent on M-Pesa. Incredible.", rating: 5, img: "https://i.pravatar.cc/100?img=5" },
+    { name: "David K.", role: "Landlord · Arusha", text: "I list, tenants pay, ledger is automatic. Best property tool I've used in Tanzania.", rating: 5, img: "https://i.pravatar.cc/100?img=14" },
+    { name: "Grace M.", role: "Tenant · Mwanza", text: "Verified listings made me feel safe. The agent was professional and quick to reply.", rating: 5, img: "https://i.pravatar.cc/100?img=22" },
+    { name: "Ibrahim S.", role: "Landlord · Zanzibar", text: "From inquiry to signed lease in one week. The dashboard is beautiful and useful.", rating: 5, img: "https://i.pravatar.cc/100?img=8" },
+  ];
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setIdx((i) => (i + 1) % reviews.length), 5000);
+    return () => clearInterval(t);
+  }, [reviews.length]);
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-16">
+      <SectionHeading eyebrow="Testimonials" title="Loved by Tanzanians" subtitle="Real stories from people who found home through DalaliMkononi." />
+      <div className="mt-10 relative max-w-3xl mx-auto">
+        <Card className="p-8 md:p-10 relative overflow-hidden">
+          <Quote className="absolute top-6 right-6 w-16 h-16 text-indigo-100 dark:text-indigo-900/40" />
+          <div className="relative">
+            <div className="flex items-center gap-1 text-amber-500 mb-4">
+              {Array.from({ length: reviews[idx].rating }).map((_, k) => <Star key={k} className="w-4 h-4 fill-current" />)}
+            </div>
+            <p className="text-lg md:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">"{reviews[idx].text}"</p>
+            <div className="mt-6 flex items-center gap-3">
+              <img src={reviews[idx].img} alt={reviews[idx].name} className="w-12 h-12 rounded-full object-cover ring-2 ring-indigo-500/30" />
+              <div>
+                <div className="font-bold text-slate-900 dark:text-white">{reviews[idx].name}</div>
+                <div className="text-xs text-slate-500">{reviews[idx].role}</div>
+              </div>
+            </div>
+          </div>
+        </Card>
+        <div className="mt-6 flex justify-center gap-2">
+          {reviews.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIdx(i)}
+              className={`h-2 rounded-full transition-all ${i === idx ? "w-8 bg-indigo-600" : "w-2 bg-slate-300 dark:bg-slate-700"}`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CTASection({ setView }: { setView: (v: View) => void }) {
+  return (
+    <section className="max-w-7xl mx-auto px-4 py-16">
+      <Reveal>
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-700 to-fuchsia-700 p-10 md:p-16 text-white shadow-2xl shadow-indigo-600/30">
+          <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl" />
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+          <div className="relative max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold">
+              <Sparkles className="w-3 h-3 text-amber-300" /> Join 50,000+ Tanzanians
+            </div>
+            <h2 className="mt-5 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">Ready to find your next property?</h2>
+            <p className="mt-3 text-indigo-100 text-lg">Browse verified listings or create a free account to list your property today.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button onClick={() => setView("properties")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-xl hover:-translate-y-0.5 transition-all">
+                <Search className="w-4 h-4" /> Browse Properties
+              </button>
+              <button onClick={() => setView("register")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 font-semibold hover:bg-white/20 transition">
+                <UserPlus className="w-4 h-4" /> Create Account
+              </button>
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
   );
 }
 
@@ -690,18 +1180,71 @@ function AdminDashboard() {
 
 /* ---------- Footer ---------- */
 function Footer() {
-  const { t } = useApp();
+  const { t, setView } = useApp();
+  const [email, setEmail] = useState("");
+  const sections = [
+    { title: "Company", links: ["About Us", "Careers", "Blog"] },
+    { title: "Properties", links: ["Buy", "Rent", "Sell"] },
+    { title: "Support", links: ["Contact", "FAQ", "Help Center"] },
+  ];
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 mt-16">
-      <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200">
-          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white"><Home className="w-3.5 h-3.5" /></div>
+    <footer className="relative mt-20 bg-slate-900 text-slate-300 overflow-hidden">
+      <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
+      <div className="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl" />
+      <div className="relative max-w-7xl mx-auto px-4 py-14">
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2 font-bold text-xl text-white">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"><Home className="w-4 h-4" /></div>
+              DalaliMkononi
+            </div>
+            <p className="mt-4 text-sm max-w-xs">{t("footerTagline")} Tanzania's modern digital property marketplace.</p>
+            <form onSubmit={(e) => { e.preventDefault(); if (email) { toast.success("Subscribed!"); setEmail(""); } }} className="mt-6 max-w-sm">
+              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Newsletter</label>
+              <div className="mt-2 flex gap-2">
+                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button type="submit" className="px-4 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm hover:from-indigo-600 hover:to-purple-700 transition"><Send className="w-4 h-4" /></button>
+              </div>
+            </form>
+            <div className="mt-5 flex gap-2">
+              {[
+                { Icon: Phone, label: "WhatsApp" },
+                { Icon: Instagram, label: "Instagram" },
+                { Icon: Linkedin, label: "LinkedIn" },
+              ].map(({ Icon, label }) => (
+                <a key={label} href="#" title={label} className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
+          </div>
+          {sections.map((s) => (
+            <div key={s.title}>
+              <h4 className="text-sm font-bold text-white uppercase tracking-wider">{s.title}</h4>
+              <ul className="mt-4 space-y-2 text-sm">
+                {s.links.map((l) => (
+                  <li key={l}><a href="#" className="hover:text-white transition-colors">{l}</a></li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div>
-            <p className="font-semibold text-sm">DalaliMkononi</p>
-            <p className="text-xs text-slate-500">{t("footerTagline")}</p>
+            <h4 className="text-sm font-bold text-white uppercase tracking-wider">Account</h4>
+            <ul className="mt-4 space-y-2 text-sm">
+              <li><button onClick={() => setView("login")} className="hover:text-white transition-colors">Login</button></li>
+              <li><button onClick={() => setView("register")} className="hover:text-white transition-colors">Register</button></li>
+              <li><button onClick={() => setView("dashboard")} className="hover:text-white transition-colors">My Account</button></li>
+            </ul>
           </div>
         </div>
-        <p className="text-xs text-slate-500">© 2026 DalaliMkononi. All rights reserved.</p>
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+          <p>© 2026 DalaliMkononi. All rights reserved.</p>
+          <div className="flex gap-5">
+            <a href="#" className="hover:text-white">Privacy</a>
+            <a href="#" className="hover:text-white">Terms</a>
+            <a href="#" className="hover:text-white">Cookies</a>
+          </div>
+        </div>
       </div>
     </footer>
   );
