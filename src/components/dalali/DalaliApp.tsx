@@ -664,9 +664,9 @@ function CTASection({ setView }: { setView: (v: View) => void }) {
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-700 to-fuchsia-700 p-10 md:p-16 text-white shadow-2xl shadow-teal-700/30">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-700 to-amber-600 p-10 md:p-16 text-white shadow-2xl shadow-teal-700/30">
           <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
-          <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl" />
+          <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl" />
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
           <div className="relative max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold">
@@ -1155,7 +1155,7 @@ function AdminDashboard() {
         <MetricCard icon={Users} label={t("totalUsers")} value="248" color="bg-teal-100 text-teal-700 dark:bg-teal-950/30" />
         <MetricCard icon={Building2} label={t("totalProperties")} value={String(properties.length)} color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30" />
         <MetricCard icon={Wallet} label={t("totalPayments")} value={formatTsh(totalPayments)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
-        <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-amber-100 text-amber-600 dark:bg-purple-900/30" />
+        <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
       </div>
       <Card className="p-5">
         <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{t("recentActivity")}</h2>
