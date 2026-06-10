@@ -194,13 +194,6 @@ function Landing() {
   return (
     <div className="overflow-x-clip">
       <HeroSection />
-      <section className="max-w-7xl mx-auto px-4 -mt-16 md:-mt-20 relative z-20">
-        <Reveal>
-          <Card className="p-4 md:p-6 shadow-2xl shadow-teal-700/10 dark:shadow-black/40 border-slate-200/80 dark:border-slate-700/80 backdrop-blur">
-            <SearchBar onSearch={() => setView("properties")} />
-          </Card>
-        </Reveal>
-      </section>
       <StatsStrip />
       <CategoriesSection />
       <FeaturedProperties properties={properties} openProperty={openProperty} setView={setView} />
