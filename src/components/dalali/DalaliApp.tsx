@@ -18,36 +18,36 @@ function Button({ children, variant = "primary", className = "", ...rest }: {
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const base = "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
-    primary: "bg-teal-700 hover:bg-teal-800 text-white shadow-sm hover:shadow-md",
-    ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    outline: "border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
-    danger: "bg-red-600 hover:bg-red-700 text-white",
+    primary: "bg-primary-deep hover:opacity-90 text-white shadow-soft hover:shadow-strong",
+    ghost: "bg-bg-hover text-text-secondary",
+    outline: "border border-border bg-transparent hover:bg-bg-hover text-text-secondary",
+    danger: "bg-destructive text-destructive-foreground hover:opacity-90",
     success: "bg-emerald-600 hover:bg-emerald-700 text-white",
   };
   return <button className={`${base} ${variants[variant]} ${className}`} {...rest}>{children}</button>;
 }
 
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 ${className}`}>{children}</div>;
+  return <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`}>{children}</div>;
 }
 
 function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 ${props.className ?? ""}`} />;
+  return <input {...props} className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${props.className ?? ""}`} />;
 }
 
 function Select({ children, ...rest }: React.SelectHTMLAttributes<HTMLSelectElement> & { children: ReactNode }) {
-  return <select {...rest} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 ${rest.className ?? ""}`}>{children}</select>;
+  return <select {...rest} className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${rest.className ?? ""}`}>{children}</select>;
 }
 
 function Modal({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-[fadeIn_0.2s_ease-out]" onClick={onClose}>
-      <div className="bg-white dark:bg-slate-900 rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-[scaleIn_0.2s_ease-out]" onClick={(e) => e.stopPropagation()}>
+      <div className="bg-card rounded-2xl shadow-strong max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-[scaleIn_0.2s_ease-out]" onClick={(e) => e.stopPropagation()}>
         {title && (
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-700">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h3>
-            <button onClick={onClose} className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><X className="w-5 h-5 text-slate-500" /></button>
+          <div className="flex items-center justify-between px-6 py-4 border-b border-border">
+            <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
+            <button onClick={onClose} className="p-1 rounded-lg hover:bg-bg-hover"><X className="w-5 h-5 text-text-muted" /></button>
           </div>
         )}
         <div className="p-6">{children}</div>
@@ -62,7 +62,7 @@ function Badge({ children, color }: { children: ReactNode; color: "green" | "red
     green: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
     red: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
     amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-    indigo: "bg-teal-100 text-teal-800 dark:bg-teal-950/30 dark:text-teal-400",
+    indigo: "bg-bg-section text-primary-deep",
   };
   return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${colors[color]}`}>{children}</span>;
 }
@@ -77,31 +77,31 @@ function Navbar() {
     ...(currentUser ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }] : []),
   ];
   return (
-    <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <header className="sticky top-0 z-40 bg-background/80 backdrop-blur border-b border-border">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <button onClick={() => setView("home")} className="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-800 flex items-center justify-center text-white"><Home className="w-4 h-4" /></div>
+        <button onClick={() => setView("home")} className="flex items-center gap-2 font-bold text-lg text-text-primary">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white"><Home className="w-4 h-4" /></div>
           DalaliMkononi
         </button>
         <nav className="hidden md:flex items-center gap-1">
           {navItems.map((n) => (
-            <button key={n.key} onClick={() => setView(n.key)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-teal-50 text-teal-800 dark:bg-teal-950/30 dark:text-teal-300" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}`}>
+            <button key={n.key} onClick={() => setView(n.key)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}>
               <n.icon className="w-4 h-4" />{n.label}
             </button>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={() => setLang(lang === "en" ? "sw" : "en")} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center gap-1 text-xs font-semibold">
+          <button onClick={() => setLang(lang === "en" ? "sw" : "en")} className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary flex items-center gap-1 text-xs font-semibold">
             <Globe className="w-4 h-4" />{lang.toUpperCase()}
           </button>
-          <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300">
+          <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary">
             {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
           {currentUser ? (
             <div className="hidden sm:flex items-center gap-2">
               <div className="text-right leading-tight">
-                <p className="text-xs font-semibold text-slate-900 dark:text-white">{currentUser.fullName.split(" ")[0]}</p>
-                <p className="text-[10px] uppercase tracking-wide text-teal-700 dark:text-teal-400">{t(currentUser.role)}</p>
+                <p className="text-xs font-semibold text-text-primary">{currentUser.fullName.split(" ")[0]}</p>
+                <p className="text-[10px] uppercase tracking-wide text-accent-gold">{t(currentUser.role)}</p>
               </div>
               <button onClick={() => { logout(); toast.success(t("loggedOut")); }} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title={t("logout")}>
                 <LogOut className="w-4 h-4" />
@@ -113,15 +113,15 @@ function Navbar() {
               <Button onClick={() => setView("register")}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
             </div>
           )}
-          <button className="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" onClick={() => setOpen(!open)}>
+          <button className="md:hidden p-2 rounded-lg hover:bg-bg-hover" onClick={() => setOpen(!open)}>
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
       {open && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2 bg-white dark:bg-slate-900">
+        <div className="md:hidden border-t border-border px-4 py-3 space-y-2 bg-card">
           {navItems.map((n) => (
-            <button key={n.key} onClick={() => { setView(n.key); setOpen(false); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <button key={n.key} onClick={() => { setView(n.key); setOpen(false); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:bg-bg-hover">
               <n.icon className="w-4 h-4" />{n.label}
             </button>
           ))}
@@ -222,8 +222,7 @@ function HeroSection() {
     return () => clearInterval(id);
   }, []);
   return (
-    <section className="relative overflow-hidden bg-slate-950 text-white min-h-[92vh] flex items-center">
-      {/* rotating smart-house background images */}
+    <section className="relative overflow-hidden text-white min-h-[92vh] flex items-center" style={{ backgroundColor: '#0F172A' }}>
       {houses.map((src, i) => (
         <div
           key={i}
@@ -236,20 +235,17 @@ function HeroSection() {
           }}
         />
       ))}
-      {/* dark + teal gradient overlay for readability */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-teal-900/70 to-slate-950/85" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-      {/* animated accent blobs */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl animate-pulse" />
-      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-400/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/85 via-primary-deep/70 to-[#0F172A]/85" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-transparent" />
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-accent-gold/20 blur-3xl animate-pulse" />
+      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-secondary-sky/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
       <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
-      {/* floating smart-home metric chips */}
       <div className="hidden lg:block absolute top-28 right-12 animate-[float_6s_ease-in-out_infinite] z-10">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
           <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Smart Verified</div>
           <div className="mt-2 text-sm font-semibold">Modern 2BR · Masaki</div>
-          <div className="mt-1 text-xs text-teal-100">850,000 Tsh / month</div>
+          <div className="mt-1 text-xs text-white/70">850,000 Tsh / month</div>
         </div>
       </div>
       <div className="hidden lg:block absolute bottom-40 right-44 animate-[float_7s_ease-in-out_infinite] z-10" style={{ animationDelay: "1.2s" }}>
@@ -262,22 +258,22 @@ function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 pt-24 pb-28 md:pt-32 md:pb-36 w-full">
         <Reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Tanzania's #1 broker-free marketplace
+            <Sparkles className="w-3.5 h-3.5 text-accent-gold" /> Tanzania's #1 broker-free marketplace
           </div>
         </Reveal>
         <Reveal delay={100}>
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] max-w-4xl tracking-tight">
-            Find Your <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">Smart Home</span> in Tanzania
+            Find Your <span className="bg-gradient-to-r from-accent-gold via-orange-300 to-rose-300 bg-clip-text text-transparent">Smart Home</span> in Tanzania
           </h1>
         </Reveal>
         <Reveal delay={200}>
-          <p className="mt-5 text-base md:text-xl text-teal-50/90 max-w-2xl">
+          <p className="mt-5 text-base md:text-xl text-white/80 max-w-2xl">
             Buy, rent, or sell modern smart properties — verified listings, trusted landlords & agents, and instant mobile money payments.
           </p>
         </Reveal>
         <Reveal delay={300}>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-gold text-[#1E3A8A] font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
               <Search className="w-4 h-4" /> Browse Properties
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
             </button>
@@ -288,14 +284,13 @@ function HeroSection() {
             )}
           </div>
         </Reveal>
-        {/* slide indicators */}
         <div className="mt-10 flex items-center gap-2">
           {houses.map((_, i) => (
             <button
               key={i}
               onClick={() => setActive(i)}
               aria-label={`Slide ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all ${i === active ? "w-10 bg-amber-300" : "w-5 bg-white/30 hover:bg-white/50"}`}
+              className={`h-1.5 rounded-full transition-all ${i === active ? "w-10 bg-accent-gold" : "w-5 bg-white/30 hover:bg-white/50"}`}
             />
           ))}
         </div>
@@ -357,7 +352,7 @@ function StatsStrip() {
               <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center text-white mb-3">
                 <s.icon className="w-5 h-5" />
               </div>
-              <div className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
+              <div className="text-2xl md:text-3xl font-extrabold text-text-primary">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
               <div className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">{s.label}</div>
@@ -409,7 +404,7 @@ function SectionHeading({ eyebrow, title, subtitle, center = true }: { eyebrow?:
             <Sparkles className="w-3 h-3" /> {eyebrow}
           </div>
         )}
-        <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white">{title}</h2>
+        <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary">{title}</h2>
         {subtitle && <p className="mt-3 text-slate-600 dark:text-slate-400">{subtitle}</p>}
       </div>
     </Reveal>
@@ -448,7 +443,7 @@ function FeaturedProperties({ properties, openProperty, setView }: { properties:
                   </div>
                 </div>
                 <div className="p-5" onClick={() => openProperty(p.id)}>
-                  <h3 className="font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                  <h3 className="font-bold text-text-primary">{p.title}</h3>
                   <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{p.location}</p>
                   <div className="mt-4 flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
                     <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> 2 beds</span>
@@ -517,7 +512,7 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
               <button onClick={() => setView("properties")} className="w-full text-left">
                 <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800">
                   <div>
-                    <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-500" />{c.name}</div>
+                    <div className="font-semibold text-text-primary flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-500" />{c.name}</div>
                     <div className="text-xs text-slate-500 mt-0.5">{c.count.toLocaleString()} listings</div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-teal-500" />
@@ -551,7 +546,7 @@ function HowItWorks() {
                     <s.icon className="w-5 h-5" />
                   </div>
                   <div className="mt-4 text-xs font-bold text-teal-700 dark:text-teal-400">STEP {i + 1}</div>
-                  <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{s.title}</h3>
+                  <h3 className="mt-1 font-bold text-text-primary">{s.title}</h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.desc}</p>
                 </Card>
                 {i < steps.length - 1 && (
@@ -587,7 +582,7 @@ function WhyChooseUs() {
               <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 flex items-center justify-center text-teal-700 dark:text-teal-400">
                 <f.icon className="w-5 h-5" />
               </div>
-              <h3 className="mt-4 font-bold text-slate-900 dark:text-white">{f.t}</h3>
+              <h3 className="mt-4 font-bold text-text-primary">{f.t}</h3>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{f.d}</p>
             </Card>
           </Reveal>
@@ -620,7 +615,7 @@ function AgentsSection() {
                       <BadgeCheck className="w-3.5 h-3.5 text-white" />
                     </div>
                   </div>
-                  <h3 className="mt-4 font-bold text-slate-900 dark:text-white">{a.name}</h3>
+                  <h3 className="mt-4 font-bold text-text-primary">{a.name}</h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{a.role}</p>
                   <div className="mt-3 flex items-center justify-center gap-1 text-amber-500">
                     {Array.from({ length: 5 }).map((_, k) => <Star key={k} className={`w-3.5 h-3.5 ${k < Math.round(a.rating) ? "fill-current" : ""}`} />)}
@@ -666,7 +661,7 @@ function TestimonialsSection() {
             <div className="mt-6 flex items-center gap-3">
               <img src={reviews[idx].img} alt={reviews[idx].name} className="w-12 h-12 rounded-full object-cover ring-2 ring-teal-500/30" />
               <div>
-                <div className="font-bold text-slate-900 dark:text-white">{reviews[idx].name}</div>
+                <div className="font-bold text-text-primary">{reviews[idx].name}</div>
                 <div className="text-xs text-slate-500">{reviews[idx].role}</div>
               </div>
             </div>
@@ -730,7 +725,7 @@ function PropertiesPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{t("browseProperties")}</h1>
+      <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("browseProperties")}</h1>
       <Card className="mt-6 p-4 grid md:grid-cols-4 gap-3">
         <div className="md:col-span-2">
           <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("searchLocation")}</label>
@@ -769,7 +764,7 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
         <div className="absolute top-3 right-3"><Badge color="indigo">{t(property.type)}</Badge></div>
       </div>
       <div className="p-4" onClick={onClick}>
-        <h3 className="font-semibold text-slate-900 dark:text-white">{property.title}</h3>
+        <h3 className="font-semibold text-text-primary">{property.title}</h3>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{property.location}</p>
         <div className="mt-3 flex items-baseline gap-1">
           <span className="text-xl font-bold text-teal-700 dark:text-teal-400">{formatTsh(property.price)}</span>
@@ -814,7 +809,7 @@ function PropertyDetails() {
         <div className="p-6">
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div>
-              <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{property.title}</h1>
+              <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{property.title}</h1>
               <p className="mt-1 text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-4 h-4" />{property.location}</p>
             </div>
             <div className="text-right">
@@ -823,11 +818,11 @@ function PropertyDetails() {
             </div>
           </div>
           <div className="mt-6">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t("description")}</h3>
+            <h3 className="font-semibold text-text-primary">{t("description")}</h3>
             <p className="mt-2 text-slate-600 dark:text-slate-300">{property.description}</p>
           </div>
           <div className="mt-6">
-            <h3 className="font-semibold text-slate-900 dark:text-white">{t("amenities")}</h3>
+            <h3 className="font-semibold text-text-primary">{t("amenities")}</h3>
             <div className="mt-3 grid grid-cols-2 md:grid-cols-4 gap-3">
               {property.amenities.map((a) => {
                 const Icon = amenityIcons[a] ?? CheckCircle2;
@@ -861,7 +856,7 @@ function ContactModal({ open, onClose, property }: { open: boolean; onClose: () 
       {sent ? (
         <div className="text-center py-6">
           <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
-          <p className="mt-3 font-medium text-slate-900 dark:text-white">{t("sendMessage")} ✓</p>
+          <p className="mt-3 font-medium text-text-primary">{t("sendMessage")} ✓</p>
           <p className="mt-1 text-sm text-slate-500">{property.landlordName} · {property.landlordPhone}</p>
         </div>
       ) : (
@@ -887,7 +882,7 @@ function BookViewingModal({ open, onClose }: { open: boolean; onClose: () => voi
       {done ? (
         <div className="text-center py-6">
           <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
-          <p className="mt-3 font-medium text-slate-900 dark:text-white">Booked for {date}</p>
+          <p className="mt-3 font-medium text-text-primary">Booked for {date}</p>
         </div>
       ) : (
         <form onSubmit={(e) => { e.preventDefault(); setDone(true); }} className="space-y-3">
@@ -913,7 +908,7 @@ function MetricCard({ icon: Icon, label, value, color }: { icon: any; label: str
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
-          <p className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{value}</p>
+          <p className="mt-2 text-2xl font-bold text-text-primary">{value}</p>
         </div>
         <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}><Icon className="w-6 h-6" /></div>
       </div>
@@ -933,7 +928,7 @@ function LandlordDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{t("landlord")} {t("dashboard")}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("landlord")} {t("dashboard")}</h1>
         <p className="text-slate-500 dark:text-slate-400 text-sm">Karibu Juma Hassan</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -945,7 +940,7 @@ function LandlordDashboard() {
 
       <Card className="p-5">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="font-semibold text-slate-900 dark:text-white">{t("myProperties")}</h2>
+          <h2 className="font-semibold text-text-primary">{t("myProperties")}</h2>
           <Button onClick={() => setAddOpen(true)}><Plus className="w-4 h-4" />{t("addProperty")}</Button>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -953,7 +948,7 @@ function LandlordDashboard() {
             <div key={p.id} className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
               <img src={p.image} className="w-full h-32 object-cover" alt={p.title} />
               <div className="p-3">
-                <p className="font-medium text-sm text-slate-900 dark:text-white truncate">{p.title}</p>
+                <p className="font-medium text-sm text-text-primary truncate">{p.title}</p>
                 <p className="text-xs text-slate-500">{p.location}</p>
                 <div className="mt-2 flex items-center justify-between">
                   <span className="text-sm font-semibold text-teal-700">{formatTsh(p.price)}</span>
@@ -966,7 +961,7 @@ function LandlordDashboard() {
       </Card>
 
       <Card className="p-5">
-        <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{t("tenantLedger")}</h2>
+        <h2 className="font-semibold text-text-primary mb-4">{t("tenantLedger")}</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -983,7 +978,7 @@ function LandlordDashboard() {
             <tbody>
               {invoices.map((i) => (
                 <tr key={i.id} className="border-b border-slate-100 dark:border-slate-800">
-                  <td className="py-3 pr-3 text-slate-900 dark:text-white">{i.tenantName}</td>
+                  <td className="py-3 pr-3 text-text-primary">{i.tenantName}</td>
                   <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.unit}</td>
                   <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.cycle}</td>
                   <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.dueDate}</td>
@@ -1044,7 +1039,7 @@ function TenantDashboard() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{t("tenant")} {t("dashboard")}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("tenant")} {t("dashboard")}</h1>
         <p className="text-slate-500 dark:text-slate-400 text-sm">Karibu Asha Mwinyi</p>
       </div>
 
@@ -1054,17 +1049,17 @@ function TenantDashboard() {
             <img src={activeProp.image} alt={activeProp.title} className="md:w-64 h-48 md:h-auto w-full object-cover" />
             <div className="p-5 flex-1">
               <p className="text-xs uppercase tracking-wide text-teal-700 font-semibold">{t("activeTenancy")}</p>
-              <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">{activeProp.title}</h2>
+              <h2 className="mt-1 text-xl font-bold text-text-primary">{activeProp.title}</h2>
               <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><MapPin className="w-3 h-3" />{activeProp.location}</p>
               <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <p className="text-xs text-slate-500">{t("landlordContact")}</p>
-                  <p className="font-medium text-slate-900 dark:text-white">{activeProp.landlordName}</p>
+                  <p className="font-medium text-text-primary">{activeProp.landlordName}</p>
                   <p className="text-slate-600 dark:text-slate-300">{activeProp.landlordPhone}</p>
                 </div>
                 <div>
                   <p className="text-xs text-slate-500">{t("contractDuration")}</p>
-                  <p className="font-medium text-slate-900 dark:text-white">12 months</p>
+                  <p className="font-medium text-text-primary">12 months</p>
                   <p className="text-slate-600 dark:text-slate-300">Jan 2026 – Dec 2026</p>
                 </div>
               </div>
@@ -1074,12 +1069,12 @@ function TenantDashboard() {
       )}
 
       <Card className="p-5">
-        <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{t("invoices")}</h2>
+        <h2 className="font-semibold text-text-primary mb-4">{t("invoices")}</h2>
         <div className="space-y-3">
           {myInvoices.map((i) => (
             <div key={i.id} className="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
               <div>
-                <p className="font-medium text-slate-900 dark:text-white">{i.propertyTitle} — {i.unit}</p>
+                <p className="font-medium text-text-primary">{i.propertyTitle} — {i.unit}</p>
                 <p className="text-xs text-slate-500">Due {i.dueDate} · {formatTsh(i.amount)}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -1133,7 +1128,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
           <div className="mx-auto w-20 h-20 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center">
             <CheckCircle2 className="w-12 h-12 text-emerald-600" />
           </div>
-          <p className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{t("paymentSuccess")}</p>
+          <p className="mt-4 text-lg font-semibold text-text-primary">{t("paymentSuccess")}</p>
           <p className="mt-1 text-sm text-slate-500">{invoice && formatTsh(invoice.amount)}</p>
         </div>
       ) : loading ? (
@@ -1149,7 +1144,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
               {providers.map((p) => (
                 <button type="button" key={p.id} onClick={() => setProvider(p.id)} className={`p-3 rounded-lg border-2 transition flex items-center gap-2 ${provider === p.id ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
                   <div className={`w-8 h-8 rounded-full ${p.color} flex items-center justify-center text-white text-xs font-bold`}>{p.name.charAt(0)}</div>
-                  <span className="text-sm font-medium text-slate-900 dark:text-white">{p.name}</span>
+                  <span className="text-sm font-medium text-text-primary">{p.name}</span>
                 </button>
               ))}
             </div>
@@ -1159,7 +1154,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0712345678" inputMode="numeric" maxLength={10} />
           </div>
           {error && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2"><AlertCircle className="w-4 h-4" />{error}</div>}
-          {invoice && <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 flex justify-between text-sm"><span className="text-slate-600 dark:text-slate-400">Amount</span><span className="font-semibold text-slate-900 dark:text-white">{formatTsh(invoice.amount)}</span></div>}
+          {invoice && <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 flex justify-between text-sm"><span className="text-slate-600 dark:text-slate-400">Amount</span><span className="font-semibold text-text-primary">{formatTsh(invoice.amount)}</span></div>}
           <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={close}>{t("cancel")}</Button><Button type="submit">{t("pay")}</Button></div>
         </form>
       )}
@@ -1174,7 +1169,7 @@ function AdminDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">{t("systemOverview")}</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("systemOverview")}</h1>
         <p className="text-slate-500 dark:text-slate-400 text-sm">{t("admin")}</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1184,12 +1179,12 @@ function AdminDashboard() {
         <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
       </div>
       <Card className="p-5">
-        <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{t("recentActivity")}</h2>
+        <h2 className="font-semibold text-text-primary mb-4">{t("recentActivity")}</h2>
         <ul className="divide-y divide-slate-200 dark:divide-slate-700">
           {invoices.map((i) => (
             <li key={i.id} className="py-3 flex items-center justify-between text-sm">
               <div>
-                <p className="font-medium text-slate-900 dark:text-white">{i.tenantName}</p>
+                <p className="font-medium text-text-primary">{i.tenantName}</p>
                 <p className="text-xs text-slate-500">{i.propertyTitle} · {i.unit}</p>
               </div>
               <div className="flex items-center gap-3">
@@ -1371,7 +1366,7 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
     <AuthLayout title={t("welcomeBack")} subtitle={t("signInSubtitle")}>
       <div className="space-y-6 animate-[fadeIn_0.3s_ease-out]">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("signIn")}</h1>
+          <h1 className="text-2xl font-bold text-text-primary">{t("signIn")}</h1>
           <p className="mt-1 text-sm text-slate-500">{t("signInSubtitle")}</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
@@ -1447,7 +1442,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
     <AuthLayout title={t("createAccount")} subtitle={t("signUpSubtitle")}>
       <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("createAccount")}</h1>
+          <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</h1>
           <p className="mt-1 text-sm text-slate-500">{t("signUpSubtitle")}</p>
         </div>
 
@@ -1461,7 +1456,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
               <button key={r.role} type="button" onClick={() => setForm({ ...form, role: r.role })}
                 className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
                 <r.icon className={`w-6 h-6 ${form.role === r.role ? "text-teal-700" : "text-slate-500"}`} />
-                <p className="mt-2 font-semibold text-sm text-slate-900 dark:text-white">{t(r.role)}</p>
+                <p className="mt-2 font-semibold text-sm text-text-primary">{t(r.role)}</p>
                 <p className="text-xs text-slate-500 mt-0.5">{r.desc}</p>
               </button>
             ))}

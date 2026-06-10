@@ -5,17 +5,13 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design system definition.
+ * 🎨 DalaliMkononi Color System (Professional UI Kit)
  *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
+ * All colors use oklch format for Tailwind v4 compatibility.
+ * Theme maps via @theme inline -> CSS custom properties -> :root / .dark values.
  *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ * 🌞 LIGHT MODE  – Clean & Trustworthy (Airbnb/Zillow-style)
+ * 🌙 DARK MODE   – Premium modern night UI (fintech/luxury property feel)
  */
 
 @theme inline {
@@ -26,31 +22,43 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  /* Core backgrounds */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand colors */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Status / misc */
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+
+  /* UI chrome */
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
+
+  /* Chart */
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -59,77 +67,166 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ========== CUSTOM DALALI TOKENS ========== */
+  /* Branded variants */
+  --color-primary-deep: var(--primary-deep);        /* #1E3A8A light / #3B82F6 dark */
+  --color-secondary-sky: var(--secondary-sky);      /* #3B82F6 light / #60A5FA dark */
+  --color-accent-gold: var(--accent-gold);           /* #FBBF24 both modes */
+
+  /* Background system */
+  --color-bg-main: var(--bg-main);                   /* #F8FAFC light / #0F172A dark */
+  --color-bg-section: var(--bg-section);             /* #EEF2FF light / #111C2E dark */
+  --color-bg-hover: var(--bg-hover);                 /* #EFF6FF light / #243447 dark */
+
+  /* Text hierarchy */
+  --color-text-primary: var(--text-primary);         /* #111827 light / #F8FAFC dark */
+  --color-text-secondary: var(--text-secondary);     /* #374151 light / #CBD5E1 dark */
+  --color-text-muted: var(--text-muted);             /* #6B7280 light / #94A3B8 dark */
+
+  /* UI chrome extras */
+  --color-input-bg: var(--input-bg);                 /* #F9FAFB light / #1E293B dark */
+
+  /* Shadows */
+  --shadow-soft: var(--shadow-soft-value);
+  --shadow-strong: var(--shadow-strong-value);
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+
+  /* 🌞 LIGHT MODE – Clean & Trustworthy */
+
+  /* Core brand */
+  --primary: oklch(0.31 0.15 270);           /* #1E3A8A Deep Blue */
+  --primary-foreground: oklch(0.985 0.003 247.858);
+  --secondary: oklch(0.55 0.19 260);         /* #3B82F6 Sky Blue */
+  --secondary-foreground: oklch(0.985 0.003 247.858);
+  --accent: oklch(0.78 0.17 85);            /* #FBBF24 Gold */
+  --accent-foreground: oklch(0.15 0.02 265);
+
+  /* Background system */
+  --background: oklch(0.985 0.005 250);      /* #F8FAFC */
+  --foreground: oklch(0.15 0.02 265);        /* #111827 */
+  --card: oklch(1 0 0);                      /* #FFFFFF */
+  --card-foreground: oklch(0.15 0.02 265);   /* #111827 */
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --popover-foreground: oklch(0.15 0.02 265);
+
+  /* Text hierarchy */
+  --muted: oklch(0.96 0.01 265);            /* ~#EEF2FF section bg */
+  --muted-foreground: oklch(0.5 0.02 260);  /* #6B7280 */
+
+  /* UI chrome */
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.93 0.01 260);           /* #E5E7EB */
+  --input: oklch(0.93 0.01 260);            /* #E5E7EB */
+  --ring: oklch(0.31 0.15 270);             /* matches primary */
+
+  /* Chart */
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+
+  /* Sidebar */
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.15 0.02 265);
+  --sidebar-primary: oklch(0.31 0.15 270);
+  --sidebar-primary-foreground: oklch(0.985 0.003 247.858);
+  --sidebar-accent: oklch(0.96 0.01 265);
+  --sidebar-accent-foreground: oklch(0.15 0.02 265);
+  --sidebar-border: oklch(0.93 0.01 260);
+  --sidebar-ring: oklch(0.31 0.15 270);
+
+  /* ========== CUSTOM DALALI TOKENS ========== */
+  --primary-deep: oklch(0.31 0.15 270);      /* #1E3A8A */
+  --secondary-sky: oklch(0.55 0.19 260);     /* #3B82F6 */
+  --accent-gold: oklch(0.78 0.17 85);        /* #FBBF24 */
+
+  --bg-main: oklch(0.985 0.005 250);         /* #F8FAFC */
+  --bg-section: oklch(0.96 0.015 265);       /* #EEF2FF */
+  --bg-hover: oklch(0.96 0.01 265);          /* #EFF6FF */
+
+  --text-primary: oklch(0.15 0.02 265);      /* #111827 */
+  --text-secondary: oklch(0.35 0.02 260);    /* #374151 */
+  --text-muted: oklch(0.5 0.02 260);         /* #6B7280 */
+
+  --input-bg: oklch(0.975 0.005 260);        /* #F9FAFB */
+
+  --shadow-soft-value: 0 1px 3px 0 rgba(30,58,138,0.08), 0 1px 2px -1px rgba(30,58,138,0.06);
+  --shadow-strong-value: 0 10px 25px -3px rgba(30,58,138,0.15), 0 4px 6px -4px rgba(30,58,138,0.1);
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --radius: 0.625rem;
+
+  /* 🌙 DARK MODE – Modern & Premium Night UI */
+
+  /* Core brand – brighter for dark bg */
+  --primary: oklch(0.55 0.19 260);           /* #3B82F6 */
+  --primary-foreground: oklch(0.985 0.003 247.858);
+  --secondary: oklch(0.65 0.15 255);         /* #60A5FA */
+  --secondary-foreground: oklch(0.985 0.003 247.858);
+  --accent: oklch(0.78 0.17 85);            /* #FBBF24 (same gold) */
+  --accent-foreground: oklch(0.15 0.02 265);
+
+  /* Background system */
+  --background: oklch(0.16 0.04 270);        /* #0F172A */
+  --foreground: oklch(0.985 0.005 250);      /* #F8FAFC */
+  --card: oklch(0.23 0.035 270);             /* #1E293B */
+  --card-foreground: oklch(0.985 0.005 250);
+  --popover: oklch(0.23 0.035 270);
+  --popover-foreground: oklch(0.985 0.005 250);
+
+  /* Text hierarchy */
+  --muted: oklch(0.18 0.035 270);            /* #111C2E section bg */
+  --muted-foreground: oklch(0.65 0.03 255);  /* #94A3B8 */
+
+  /* UI chrome */
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --border: oklch(0.3 0.03 270);             /* #334155 */
+  --input: oklch(0.3 0.03 270);             /* #334155 */
+  --ring: oklch(0.55 0.19 260);              /* matches primary */
+
+  /* Chart */
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+
+  /* Sidebar */
+  --sidebar: oklch(0.23 0.035 270);          /* #1E293B */
+  --sidebar-foreground: oklch(0.985 0.005 250);
+  --sidebar-primary: oklch(0.55 0.19 260);
+  --sidebar-primary-foreground: oklch(0.985 0.003 247.858);
+  --sidebar-accent: oklch(0.28 0.035 260);
+  --sidebar-accent-foreground: oklch(0.985 0.005 250);
+  --sidebar-border: oklch(0.3 0.03 270);
+  --sidebar-ring: oklch(0.55 0.19 260);
+
+  /* ========== CUSTOM DALALI TOKENS ========== */
+  --primary-deep: oklch(0.55 0.19 260);      /* #3B82F6 (brighter on dark) */
+  --secondary-sky: oklch(0.65 0.15 255);     /* #60A5FA */
+  --accent-gold: oklch(0.78 0.17 85);        /* #FBBF24 */
+
+  --bg-main: oklch(0.16 0.04 270);           /* #0F172A */
+  --bg-section: oklch(0.18 0.035 270);       /* #111C2E */
+  --bg-hover: oklch(0.28 0.035 260);         /* #243447 */
+
+  --text-primary: oklch(0.985 0.005 250);    /* #F8FAFC */
+  --text-secondary: oklch(0.8 0.025 255);    /* #CBD5E1 */
+  --text-muted: oklch(0.65 0.03 255);        /* #94A3B8 */
+
+  --input-bg: oklch(0.23 0.035 270);         /* #1E293B */
+
+  /* Shadows: strong dark blur */
+  --shadow-soft-value: 0 1px 3px 0 rgba(0,0,0,0.3), 0 1px 2px -1px rgba(0,0,0,0.2);
+  --shadow-strong-value: 0 10px 25px -3px rgba(0,0,0,0.5), 0 4px 6px -4px rgba(0,0,0,0.4);
 }
 
 @layer base {
@@ -141,4 +238,85 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  /* DalaliMkononi base enhancements */
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted-foreground);
+  }
+}
+
+/*
+ * Additional utility classes for the Dalali color system
+ * Can be used as e.g. class="bg-bg-section text-text-primary"
+ */
+
+@utility bg-bg-main {
+  background-color: var(--bg-main);
+}
+@utility bg-bg-section {
+  background-color: var(--bg-section);
+}
+@utility bg-bg-hover {
+  background-color: var(--bg-hover);
+}
+@utility bg-input-bg {
+  background-color: var(--input-bg);
+}
+
+@utility text-text-primary {
+  color: var(--text-primary);
+}
+@utility text-text-secondary {
+  color: var(--text-secondary);
+}
+@utility text-text-muted {
+  color: var(--text-muted);
+}
+
+@utility border-border {
+  border-color: var(--border);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft-value);
+}
+@utility shadow-strong {
+  box-shadow: var(--shadow-strong-value);
+}
+
+@utility bg-primary-deep {
+  background-color: var(--primary-deep);
+}
+@utility bg-secondary-sky {
+  background-color: var(--secondary-sky);
+}
+@utility bg-accent-gold {
+  background-color: var(--accent-gold);
+}
+
+@utility text-primary-deep {
+  color: var(--primary-deep);
+}
+@utility text-secondary-sky {
+  color: var(--secondary-sky);
+}
+@utility text-accent-gold {
+  color: var(--accent-gold);
 }
