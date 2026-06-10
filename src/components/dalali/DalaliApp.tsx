@@ -194,13 +194,6 @@ function Landing() {
   return (
     <div className="overflow-x-clip">
       <HeroSection />
-      <section className="max-w-7xl mx-auto px-4 -mt-16 md:-mt-20 relative z-20">
-        <Reveal>
-          <Card className="p-4 md:p-6 shadow-2xl shadow-teal-700/10 dark:shadow-black/40 border-slate-200/80 dark:border-slate-700/80 backdrop-blur">
-            <SearchBar onSearch={() => setView("properties")} />
-          </Card>
-        </Reveal>
-      </section>
       <StatsStrip />
       <CategoriesSection />
       <FeaturedProperties properties={properties} openProperty={openProperty} setView={setView} />
@@ -216,30 +209,57 @@ function Landing() {
 
 function HeroSection() {
   const { t, setView, currentUser } = useApp();
+  const houses = [
+    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1920&q=80",
+    "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?auto=format&fit=crop&w=1920&q=80",
+  ];
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setActive((i) => (i + 1) % houses.length), 5000);
+    return () => clearInterval(id);
+  }, []);
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-800 to-teal-900 text-white">
-      {/* animated blobs */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-400/30 blur-3xl animate-pulse" />
+    <section className="relative overflow-hidden bg-slate-950 text-white min-h-[92vh] flex items-center">
+      {/* rotating smart-house background images */}
+      {houses.map((src, i) => (
+        <div
+          key={i}
+          className={`absolute inset-0 transition-opacity duration-[1800ms] ease-in-out ${i === active ? "opacity-100" : "opacity-0"}`}
+          style={{
+            backgroundImage: `url(${src})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            animation: i === active ? "kenburns 8s ease-out forwards" : undefined,
+          }}
+        />
+      ))}
+      {/* dark + teal gradient overlay for readability */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-teal-900/70 to-slate-950/85" />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+      {/* animated accent blobs */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-400/20 blur-3xl animate-pulse" />
       <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-400/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
       <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
-      {/* floating cards */}
-      <div className="hidden lg:block absolute top-24 right-12 animate-[float_6s_ease-in-out_infinite]">
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
-          <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Verified</div>
+      {/* floating smart-home metric chips */}
+      <div className="hidden lg:block absolute top-28 right-12 animate-[float_6s_ease-in-out_infinite] z-10">
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
+          <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Smart Verified</div>
           <div className="mt-2 text-sm font-semibold">Modern 2BR · Masaki</div>
           <div className="mt-1 text-xs text-teal-100">850,000 Tsh / month</div>
         </div>
       </div>
-      <div className="hidden lg:block absolute bottom-32 right-40 animate-[float_7s_ease-in-out_infinite]" style={{ animationDelay: "1.2s" }}>
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3 flex items-center gap-2 shadow-2xl">
+      <div className="hidden lg:block absolute bottom-40 right-44 animate-[float_7s_ease-in-out_infinite] z-10" style={{ animationDelay: "1.2s" }}>
+        <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 flex items-center gap-2 shadow-2xl">
           <MapPin className="w-4 h-4 text-rose-300" />
           <span className="text-xs">3 new pins in Dar es Salaam</span>
         </div>
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 pt-20 pb-32 md:pt-28 md:pb-40">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 pt-24 pb-28 md:pt-32 md:pb-36 w-full">
         <Reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs font-medium">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Tanzania's #1 broker-free marketplace
@@ -247,12 +267,12 @@ function HeroSection() {
         </Reveal>
         <Reveal delay={100}>
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] max-w-4xl tracking-tight">
-            Find Your <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">Dream Property</span> in Tanzania
+            Find Your <span className="bg-gradient-to-r from-amber-300 via-orange-300 to-rose-300 bg-clip-text text-transparent">Smart Home</span> in Tanzania
           </h1>
         </Reveal>
         <Reveal delay={200}>
-          <p className="mt-5 text-base md:text-xl text-teal-100 max-w-2xl">
-            Buy, Rent, or Sell properties easily — verified listings, trusted landlords & agents, and direct mobile money payments.
+          <p className="mt-5 text-base md:text-xl text-teal-50/90 max-w-2xl">
+            Buy, rent, or sell modern smart properties — verified listings, trusted landlords & agents, and instant mobile money payments.
           </p>
         </Reveal>
         <Reveal delay={300}>
@@ -268,14 +288,20 @@ function HeroSection() {
             )}
           </div>
         </Reveal>
+        {/* slide indicators */}
+        <div className="mt-10 flex items-center gap-2">
+          {houses.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setActive(i)}
+              aria-label={`Slide ${i + 1}`}
+              className={`h-1.5 rounded-full transition-all ${i === active ? "w-10 bg-amber-300" : "w-5 bg-white/30 hover:bg-white/50"}`}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* skyline */}
-      <svg className="absolute bottom-0 left-0 right-0 w-full" viewBox="0 0 1440 120" preserveAspectRatio="none" style={{ height: 80 }}>
-        <path d="M0,120 L0,80 L60,80 L60,50 L100,50 L100,70 L140,70 L140,30 L180,30 L180,60 L240,60 L240,40 L290,40 L290,75 L340,75 L340,55 L400,55 L400,20 L450,20 L450,65 L520,65 L520,45 L580,45 L580,70 L640,70 L640,35 L700,35 L700,60 L760,60 L760,25 L820,25 L820,55 L880,55 L880,75 L940,75 L940,40 L1000,40 L1000,65 L1060,65 L1060,30 L1120,30 L1120,55 L1180,55 L1180,70 L1240,70 L1240,45 L1300,45 L1300,60 L1360,60 L1360,80 L1440,80 L1440,120 Z" fill="currentColor" className="text-slate-50 dark:text-slate-950" />
-      </svg>
-
-      <style>{`@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}`}</style>
+      <style>{`@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,-1.5%)}}`}</style>
     </section>
   );
 }
