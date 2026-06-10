@@ -101,7 +101,7 @@ function RegisterPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
       {/* Left decorative panel */}
-      <div className="hidden lg:flex relative bg-gradient-to-br from-primary-deep via-blue-900 to-blue-900 text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-primary-deep via-teal-900 to-teal-900 text-white p-12 flex-col justify-between overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
           style={{
@@ -122,7 +122,7 @@ function RegisterPage() {
         </div>
         <div className="relative space-y-4">
           <h2 className="text-4xl font-bold leading-tight">{t("createAccount")}</h2>
-          <p className="text-blue-100 text-lg">{t("signUpSubtitle")}</p>
+          <p className="text-teal-100 text-lg">{t("signUpSubtitle")}</p>
           <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
             {[
               { icon: BadgeCheck, label: t("verified") },
@@ -140,7 +140,7 @@ function RegisterPage() {
             ))}
           </div>
         </div>
-        <p className="relative text-xs text-blue-200">&copy; 2026 DalaliMkononi</p>
+        <p className="relative text-xs text-teal-200">&copy; 2026 DalaliMkononi</p>
       </div>
 
       {/* Right form panel */}

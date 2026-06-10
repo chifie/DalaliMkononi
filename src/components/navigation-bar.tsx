@@ -1,9 +1,11 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import * as NavigationMenu from "@radix-ui/react-navigation-menu";
-import { Home, Search, ChevronDown, Menu } from "lucide-react";
+import { Home, Search, ChevronDown, Menu, X } from "lucide-react";
 
 export const NavigationBar = () => {
+  const [mobileOpen, setMobileOpen] = React.useState(false);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
@@ -17,6 +19,7 @@ export const NavigationBar = () => {
           <span>DalaliMkononi</span>
         </Link>
 
+        {/* Desktop nav */}
         <nav className="hidden md:flex">
           <NavigationMenu.Root className="relative z-10">
             <NavigationMenu.List className="group flex flex-1 list-none items-center justify-center space-x-1">
@@ -93,18 +96,70 @@ export const NavigationBar = () => {
           </NavigationMenu.Root>
         </nav>
 
+        {/* Right side actions */}
         <div className="flex items-center gap-4">
-          <button className="md:hidden p-2 rounded-md hover:bg-accent" aria-label="Toggle Menu">
-            <Menu size={24} />
-          </button>
           <Link
             to="/auth/login"
             className="hidden md:inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           >
             Get Started
           </Link>
+          <button
+            className="md:hidden p-2 rounded-md hover:bg-accent"
+            aria-label="Toggle Menu"
+            onClick={() => setMobileOpen((o) => !o)}
+          >
+            {mobileOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile menu */}
+      {mobileOpen && (
+        <div className="md:hidden border-t bg-background animate-[fadeIn_0.2s_ease-out]">
+          <nav className="container flex flex-col py-3 gap-1">
+            <Link
+              to="/"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors"
+              onClick={() => setMobileOpen(false)}
+            >
+              <Home size={18} />
+              Home
+            </Link>
+            <Link
+              to="/properties"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors"
+              onClick={() => setMobileOpen(false)}
+            >
+              <Search size={18} />
+              Properties
+            </Link>
+            <Link
+              to="/agents"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors"
+              onClick={() => setMobileOpen(false)}
+            >
+              Agents
+            </Link>
+            <Link
+              to="/about"
+              className="flex items-center gap-3 px-3 py-2.5 rounded-md text-sm font-medium hover:bg-accent transition-colors"
+              onClick={() => setMobileOpen(false)}
+            >
+              About
+            </Link>
+            <div className="border-t mt-2 pt-2">
+              <Link
+                to="/auth/login"
+                className="flex items-center justify-center gap-2 mx-3 py-2.5 rounded-md bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+                onClick={() => setMobileOpen(false)}
+              >
+                Get Started
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 };
