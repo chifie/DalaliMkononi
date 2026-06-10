@@ -462,10 +462,10 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
       <div className="mt-10 grid lg:grid-cols-2 gap-8 items-center">
         <Reveal>
           <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-teal-50 via-amber-50 to-amber-50 dark:from-teal-950/40 dark:via-amber-950/40 dark:to-amber-950/40 border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "24px 24px", color: "#6366f1" }} />
+            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "24px 24px", color: "#0F766E" }} />
             {/* simplified TZ shape */}
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full p-8">
-              <path d="M20,25 L40,15 L65,18 L82,28 L88,45 L85,65 L78,82 L60,88 L40,85 L22,78 L15,60 L18,42 Z" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.5)" strokeWidth="0.5" />
+              <path d="M20,25 L40,15 L65,18 L82,28 L88,45 L85,65 L78,82 L60,88 L40,85 L22,78 L15,60 L18,42 Z" fill="rgba(15,118,110,0.12)" stroke="rgba(15,118,110,0.5)" strokeWidth="0.5" />
             </svg>
             {cities.map((c, i) => (
               <button
