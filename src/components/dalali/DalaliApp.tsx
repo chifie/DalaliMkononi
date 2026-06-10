@@ -18,7 +18,7 @@ function Button({ children, variant = "primary", className = "", ...rest }: {
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   const base = "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
-    primary: "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm hover:shadow-md",
+    primary: "bg-teal-700 hover:bg-teal-800 text-white shadow-sm hover:shadow-md",
     ghost: "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
     outline: "border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200",
     danger: "bg-red-600 hover:bg-red-700 text-white",
@@ -32,11 +32,11 @@ function Card({ children, className = "" }: { children: ReactNode; className?: s
 }
 
 function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${props.className ?? ""}`} />;
+  return <input {...props} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 ${props.className ?? ""}`} />;
 }
 
 function Select({ children, ...rest }: React.SelectHTMLAttributes<HTMLSelectElement> & { children: ReactNode }) {
-  return <select {...rest} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 ${rest.className ?? ""}`}>{children}</select>;
+  return <select {...rest} className={`w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 ${rest.className ?? ""}`}>{children}</select>;
 }
 
 function Modal({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
@@ -62,7 +62,7 @@ function Badge({ children, color }: { children: ReactNode; color: "green" | "red
     green: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
     red: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
     amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-    indigo: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400",
+    indigo: "bg-teal-100 text-teal-800 dark:bg-teal-950/30 dark:text-teal-400",
   };
   return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${colors[color]}`}>{children}</span>;
 }
@@ -80,12 +80,12 @@ function Navbar() {
     <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <button onClick={() => setView("home")} className="flex items-center gap-2 font-bold text-lg text-slate-900 dark:text-white">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-indigo-700 flex items-center justify-center text-white"><Home className="w-4 h-4" /></div>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-teal-500 to-teal-800 flex items-center justify-center text-white"><Home className="w-4 h-4" /></div>
           DalaliMkononi
         </button>
         <nav className="hidden md:flex items-center gap-1">
           {navItems.map((n) => (
-            <button key={n.key} onClick={() => setView(n.key)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}`}>
+            <button key={n.key} onClick={() => setView(n.key)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-teal-50 text-teal-800 dark:bg-teal-950/30 dark:text-teal-300" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"}`}>
               <n.icon className="w-4 h-4" />{n.label}
             </button>
           ))}
@@ -101,7 +101,7 @@ function Navbar() {
             <div className="hidden sm:flex items-center gap-2">
               <div className="text-right leading-tight">
                 <p className="text-xs font-semibold text-slate-900 dark:text-white">{currentUser.fullName.split(" ")[0]}</p>
-                <p className="text-[10px] uppercase tracking-wide text-indigo-600 dark:text-indigo-400">{t(currentUser.role)}</p>
+                <p className="text-[10px] uppercase tracking-wide text-teal-700 dark:text-teal-400">{t(currentUser.role)}</p>
               </div>
               <button onClick={() => { logout(); toast.success(t("loggedOut")); }} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title={t("logout")}>
                 <LogOut className="w-4 h-4" />
@@ -196,7 +196,7 @@ function Landing() {
       <HeroSection />
       <section className="max-w-7xl mx-auto px-4 -mt-16 md:-mt-20 relative z-20">
         <Reveal>
-          <Card className="p-4 md:p-6 shadow-2xl shadow-indigo-600/10 dark:shadow-black/40 border-slate-200/80 dark:border-slate-700/80 backdrop-blur">
+          <Card className="p-4 md:p-6 shadow-2xl shadow-teal-700/10 dark:shadow-black/40 border-slate-200/80 dark:border-slate-700/80 backdrop-blur">
             <SearchBar onSearch={() => setView("properties")} />
           </Card>
         </Reveal>
@@ -217,10 +217,10 @@ function Landing() {
 function HeroSection() {
   const { t, setView, currentUser } = useApp();
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-800 text-white">
+    <section className="relative overflow-hidden bg-gradient-to-br from-teal-700 via-teal-800 to-teal-900 text-white">
       {/* animated blobs */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-fuchsia-500/30 blur-3xl animate-pulse" />
-      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-indigo-400/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+      <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-amber-400/30 blur-3xl animate-pulse" />
+      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-teal-400/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
       <div className="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-cyan-400/20 blur-3xl animate-pulse" style={{ animationDelay: "2s" }} />
       <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
 
@@ -229,7 +229,7 @@ function HeroSection() {
         <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
           <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Verified</div>
           <div className="mt-2 text-sm font-semibold">Modern 2BR · Masaki</div>
-          <div className="mt-1 text-xs text-indigo-100">850,000 Tsh / month</div>
+          <div className="mt-1 text-xs text-teal-100">850,000 Tsh / month</div>
         </div>
       </div>
       <div className="hidden lg:block absolute bottom-32 right-40 animate-[float_7s_ease-in-out_infinite]" style={{ animationDelay: "1.2s" }}>
@@ -251,13 +251,13 @@ function HeroSection() {
           </h1>
         </Reveal>
         <Reveal delay={200}>
-          <p className="mt-5 text-base md:text-xl text-indigo-100 max-w-2xl">
+          <p className="mt-5 text-base md:text-xl text-teal-100 max-w-2xl">
             Buy, Rent, or Sell properties easily — verified listings, trusted landlords & agents, and direct mobile money payments.
           </p>
         </Reveal>
         <Reveal delay={300}>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
               <Search className="w-4 h-4" /> Browse Properties
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
             </button>
@@ -285,7 +285,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
   return (
     <form onSubmit={(e) => { e.preventDefault(); onSearch(); }} className="grid md:grid-cols-12 gap-3 items-end">
       <div className="md:col-span-5">
-        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mb-1.5"><MapPin className="w-3 h-3 text-indigo-600" />{t("searchLocation")}</label>
+        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mb-1.5"><MapPin className="w-3 h-3 text-teal-700" />{t("searchLocation")}</label>
         <Input placeholder="Sinza, Masaki, Dodoma..." />
       </div>
       <div className="md:col-span-3">
@@ -307,7 +307,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         </Select>
       </div>
       <div className="md:col-span-2">
-        <button type="submit" className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold shadow-lg shadow-indigo-600/30 transition-all hover:shadow-xl hover:-translate-y-0.5">
+        <button type="submit" className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-teal-700 to-amber-600 hover:from-teal-800 hover:to-teal-800 text-white font-semibold shadow-lg shadow-teal-700/30 transition-all hover:shadow-xl hover:-translate-y-0.5">
           <Search className="w-4 h-4" />{t("search")}
         </button>
       </div>
@@ -328,7 +328,7 @@ function StatsStrip() {
         {stats.map((s, i) => (
           <Reveal key={i} delay={i * 80}>
             <Card className="p-5 text-center hover:-translate-y-1 hover:shadow-xl transition-all">
-              <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white mb-3">
+              <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center text-white mb-3">
                 <s.icon className="w-5 h-5" />
               </div>
               <div className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -345,11 +345,11 @@ function StatsStrip() {
 
 function CategoriesSection() {
   const cats = [
-    { icon: Home, label: "Houses", color: "from-indigo-500 to-blue-600" },
-    { icon: Building, label: "Apartments", color: "from-purple-500 to-fuchsia-600" },
+    { icon: Home, label: "Houses", color: "from-teal-500 to-blue-600" },
+    { icon: Building, label: "Apartments", color: "from-amber-500 to-amber-500" },
     { icon: Award, label: "Villas", color: "from-amber-500 to-orange-600" },
     { icon: Trees, label: "Land", color: "from-emerald-500 to-green-600" },
-    { icon: Warehouse, label: "Commercial", color: "from-rose-500 to-pink-600" },
+    { icon: Warehouse, label: "Commercial", color: "from-amber-500 to-pink-600" },
     { icon: Briefcase, label: "Offices", color: "from-cyan-500 to-teal-600" },
     { icon: Store, label: "Shops", color: "from-yellow-500 to-amber-600" },
   ];
@@ -360,7 +360,7 @@ function CategoriesSection() {
         {cats.map((c, i) => (
           <Reveal key={c.label} delay={i * 50}>
             <button className="w-full group">
-              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-indigo-200 dark:hover:border-indigo-800">
+              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-teal-200 dark:hover:border-teal-900">
                 <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
                   <c.icon className="w-6 h-6" />
                 </div>
@@ -379,7 +379,7 @@ function SectionHeading({ eyebrow, title, subtitle, center = true }: { eyebrow?:
     <Reveal>
       <div className={center ? "text-center max-w-2xl mx-auto" : ""}>
         {eyebrow && (
-          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold uppercase tracking-wider`}>
+          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 text-xs font-semibold uppercase tracking-wider`}>
             <Sparkles className="w-3 h-3" /> {eyebrow}
           </div>
         )}
@@ -399,7 +399,7 @@ function FeaturedProperties({ properties, openProperty, setView }: { properties:
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-end justify-between flex-wrap gap-4">
           <SectionHeading eyebrow="Featured" title="Hand-picked Properties" subtitle="Verified homes our team loves right now." center={false} />
-          <button onClick={() => setView("properties")} className="text-sm font-semibold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1 hover:gap-2 transition-all">
+          <button onClick={() => setView("properties")} className="text-sm font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 hover:gap-2 transition-all">
             View all <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -415,9 +415,9 @@ function FeaturedProperties({ properties, openProperty, setView }: { properties:
                     onClick={(e) => { e.stopPropagation(); setLiked((l) => ({ ...l, [p.id]: !l[p.id] })); }}
                     className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
                   >
-                    <Heart className={`w-4 h-4 ${liked[p.id] ? "fill-rose-500 text-rose-500" : "text-slate-700 dark:text-slate-300"}`} />
+                    <Heart className={`w-4 h-4 ${liked[p.id] ? "fill-amber-500 text-amber-500" : "text-slate-700 dark:text-slate-300"}`} />
                   </button>
-                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/95 backdrop-blur text-xs font-semibold text-indigo-700 dark:text-indigo-300">
+                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/95 backdrop-blur text-xs font-semibold text-teal-800 dark:text-teal-300">
                     {t(p.type)}
                   </div>
                 </div>
@@ -431,10 +431,10 @@ function FeaturedProperties({ properties, openProperty, setView }: { properties:
                   </div>
                   <div className="mt-4 flex items-end justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
                     <div>
-                      <span className="text-xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">{formatTsh(p.price)}</span>
+                      <span className="text-xl font-extrabold bg-gradient-to-r from-teal-700 to-amber-600 bg-clip-text text-transparent">{formatTsh(p.price)}</span>
                       <span className="text-xs text-slate-500 ml-1">{t("perMonth")}</span>
                     </div>
-                    <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">View <ArrowRight className="w-3 h-3" /></span>
+                    <span className="text-xs font-semibold text-teal-700 dark:text-teal-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">View <ArrowRight className="w-3 h-3" /></span>
                   </div>
                 </div>
               </Card>
@@ -461,7 +461,7 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
       <SectionHeading eyebrow="Coverage" title="Explore Properties Across Tanzania" subtitle="Click a city to filter listings near you." />
       <div className="mt-10 grid lg:grid-cols-2 gap-8 items-center">
         <Reveal>
-          <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-indigo-50 via-purple-50 to-rose-50 dark:from-indigo-950/40 dark:via-purple-950/40 dark:to-rose-950/40 border border-slate-200 dark:border-slate-800 overflow-hidden">
+          <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-teal-50 via-amber-50 to-amber-50 dark:from-teal-950/40 dark:via-amber-950/40 dark:to-amber-950/40 border border-slate-200 dark:border-slate-800 overflow-hidden">
             <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "24px 24px", color: "#6366f1" }} />
             {/* simplified TZ shape */}
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full p-8">
@@ -475,8 +475,8 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
                 style={{ left: `${c.x}%`, top: `${c.y}%`, transform: "translate(-50%,-50%)", animation: `pulse 2s ease-in-out ${i * 0.2}s infinite` }}
               >
                 <div className="relative">
-                  <div className="absolute inset-0 rounded-full bg-rose-500/40 animate-ping" />
-                  <div className="relative w-3 h-3 rounded-full bg-rose-500 border-2 border-white shadow-lg" />
+                  <div className="absolute inset-0 rounded-full bg-amber-500/40 animate-ping" />
+                  <div className="relative w-3 h-3 rounded-full bg-amber-500 border-2 border-white shadow-lg" />
                 </div>
                 <div className="absolute left-1/2 -translate-x-1/2 top-5 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap px-2 py-1 rounded-lg bg-slate-900 text-white text-xs font-medium shadow-xl">
                   {c.name} · {c.count}
@@ -489,12 +489,12 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
           {cities.map((c, i) => (
             <Reveal key={c.name} delay={i * 60}>
               <button onClick={() => setView("properties")} className="w-full text-left">
-                <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-indigo-300 dark:hover:border-indigo-700">
+                <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800">
                   <div>
-                    <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-rose-500" />{c.name}</div>
+                    <div className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-500" />{c.name}</div>
                     <div className="text-xs text-slate-500 mt-0.5">{c.count.toLocaleString()} listings</div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-indigo-500" />
+                  <ArrowRight className="w-4 h-4 text-teal-500" />
                 </Card>
               </button>
             </Reveal>
@@ -521,15 +521,15 @@ function HowItWorks() {
             <Reveal key={i} delay={i * 120}>
               <div className="relative">
                 <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl transition-all">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-600/30">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-teal-700/30">
                     <s.icon className="w-5 h-5" />
                   </div>
-                  <div className="mt-4 text-xs font-bold text-indigo-600 dark:text-indigo-400">STEP {i + 1}</div>
+                  <div className="mt-4 text-xs font-bold text-teal-700 dark:text-teal-400">STEP {i + 1}</div>
                   <h3 className="mt-1 font-bold text-slate-900 dark:text-white">{s.title}</h3>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.desc}</p>
                 </Card>
                 {i < steps.length - 1 && (
-                  <ArrowRight className="hidden md:block absolute -right-3 top-12 w-5 h-5 text-indigo-400" />
+                  <ArrowRight className="hidden md:block absolute -right-3 top-12 w-5 h-5 text-teal-400" />
                 )}
               </div>
             </Reveal>
@@ -557,8 +557,8 @@ function WhyChooseUs() {
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {items.map((f, i) => (
           <Reveal key={i} delay={i * 60}>
-            <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl hover:border-indigo-300 dark:hover:border-indigo-700 transition-all">
-              <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-900/40 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl hover:border-teal-300 dark:hover:border-teal-800 transition-all">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 flex items-center justify-center text-teal-700 dark:text-teal-400">
                 <f.icon className="w-5 h-5" />
               </div>
               <h3 className="mt-4 font-bold text-slate-900 dark:text-white">{f.t}</h3>
@@ -586,7 +586,7 @@ function AgentsSection() {
           {agents.map((a, i) => (
             <Reveal key={a.name} delay={i * 80}>
               <Card className="p-6 text-center group hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
-                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
+                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-teal-500 to-amber-600 opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
                 <div className="relative">
                   <div className="relative inline-block">
                     <img src={a.img} alt={a.name} className="w-20 h-20 rounded-full mx-auto object-cover ring-4 ring-white dark:ring-slate-800 shadow-lg group-hover:scale-105 transition-transform" />
@@ -601,7 +601,7 @@ function AgentsSection() {
                     <span className="ml-1 text-xs font-semibold text-slate-700 dark:text-slate-300">{a.rating.toFixed(1)}</span>
                   </div>
                   <div className="mt-3 text-xs text-slate-500">{a.listings} active listings</div>
-                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 transition">
+                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/30 transition">
                     <Phone className="w-3.5 h-3.5" /> Contact
                   </button>
                 </div>
@@ -631,14 +631,14 @@ function TestimonialsSection() {
       <SectionHeading eyebrow="Testimonials" title="Loved by Tanzanians" subtitle="Real stories from people who found home through DalaliMkononi." />
       <div className="mt-10 relative max-w-3xl mx-auto">
         <Card className="p-8 md:p-10 relative overflow-hidden">
-          <Quote className="absolute top-6 right-6 w-16 h-16 text-indigo-100 dark:text-indigo-900/40" />
+          <Quote className="absolute top-6 right-6 w-16 h-16 text-teal-100 dark:text-teal-950/40" />
           <div className="relative">
             <div className="flex items-center gap-1 text-amber-500 mb-4">
               {Array.from({ length: reviews[idx].rating }).map((_, k) => <Star key={k} className="w-4 h-4 fill-current" />)}
             </div>
             <p className="text-lg md:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">"{reviews[idx].text}"</p>
             <div className="mt-6 flex items-center gap-3">
-              <img src={reviews[idx].img} alt={reviews[idx].name} className="w-12 h-12 rounded-full object-cover ring-2 ring-indigo-500/30" />
+              <img src={reviews[idx].img} alt={reviews[idx].name} className="w-12 h-12 rounded-full object-cover ring-2 ring-teal-500/30" />
               <div>
                 <div className="font-bold text-slate-900 dark:text-white">{reviews[idx].name}</div>
                 <div className="text-xs text-slate-500">{reviews[idx].role}</div>
@@ -651,7 +651,7 @@ function TestimonialsSection() {
             <button
               key={i}
               onClick={() => setIdx(i)}
-              className={`h-2 rounded-full transition-all ${i === idx ? "w-8 bg-indigo-600" : "w-2 bg-slate-300 dark:bg-slate-700"}`}
+              className={`h-2 rounded-full transition-all ${i === idx ? "w-8 bg-teal-700" : "w-2 bg-slate-300 dark:bg-slate-700"}`}
             />
           ))}
         </div>
@@ -664,7 +664,7 @@ function CTASection({ setView }: { setView: (v: View) => void }) {
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-700 to-fuchsia-700 p-10 md:p-16 text-white shadow-2xl shadow-indigo-600/30">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-700 to-fuchsia-700 p-10 md:p-16 text-white shadow-2xl shadow-teal-700/30">
           <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-fuchsia-300/20 blur-3xl" />
           <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
@@ -673,9 +673,9 @@ function CTASection({ setView }: { setView: (v: View) => void }) {
               <Sparkles className="w-3 h-3 text-amber-300" /> Join 50,000+ Tanzanians
             </div>
             <h2 className="mt-5 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">Ready to find your next property?</h2>
-            <p className="mt-3 text-indigo-100 text-lg">Browse verified listings or create a free account to list your property today.</p>
+            <p className="mt-3 text-teal-100 text-lg">Browse verified listings or create a free account to list your property today.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button onClick={() => setView("properties")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-xl hover:-translate-y-0.5 transition-all">
+              <button onClick={() => setView("properties")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold shadow-xl hover:-translate-y-0.5 transition-all">
                 <Search className="w-4 h-4" /> Browse Properties
               </button>
               <button onClick={() => setView("register")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 font-semibold hover:bg-white/20 transition">
@@ -721,7 +721,7 @@ function PropertiesPage() {
         </div>
         <div>
           <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("budget")}: {formatTsh(maxPrice)}</label>
-          <input type="range" min={100000} max={2000000} step={50000} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-indigo-600" />
+          <input type="range" min={100000} max={2000000} step={50000} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-teal-700" />
         </div>
       </Card>
 
@@ -746,7 +746,7 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
         <h3 className="font-semibold text-slate-900 dark:text-white">{property.title}</h3>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{property.location}</p>
         <div className="mt-3 flex items-baseline gap-1">
-          <span className="text-xl font-bold text-indigo-600 dark:text-indigo-400">{formatTsh(property.price)}</span>
+          <span className="text-xl font-bold text-teal-700 dark:text-teal-400">{formatTsh(property.price)}</span>
           <span className="text-xs text-slate-500">{t("perMonth")}</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1">
@@ -770,7 +770,7 @@ function PropertyDetails() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
-      <button onClick={() => setView("properties")} className="text-sm text-indigo-600 hover:underline flex items-center gap-1 mb-4"><ChevronLeft className="w-4 h-4" />{t("properties")}</button>
+      <button onClick={() => setView("properties")} className="text-sm text-teal-700 hover:underline flex items-center gap-1 mb-4"><ChevronLeft className="w-4 h-4" />{t("properties")}</button>
       <Card className="overflow-hidden">
         <div className="relative aspect-[16/9] bg-slate-100 dark:bg-slate-800">
           <img src={images[imgIdx]} alt={property.title} className="w-full h-full object-cover" />
@@ -792,7 +792,7 @@ function PropertyDetails() {
               <p className="mt-1 text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-4 h-4" />{property.location}</p>
             </div>
             <div className="text-right">
-              <div className="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{formatTsh(property.price)}</div>
+              <div className="text-3xl font-bold text-teal-700 dark:text-teal-400">{formatTsh(property.price)}</div>
               <div className="text-xs text-slate-500">{t("perMonth")}</div>
             </div>
           </div>
@@ -807,7 +807,7 @@ function PropertyDetails() {
                 const Icon = amenityIcons[a] ?? CheckCircle2;
                 return (
                   <div key={a} className="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800">
-                    <Icon className="w-5 h-5 text-indigo-600" />
+                    <Icon className="w-5 h-5 text-teal-700" />
                     <span className="text-sm text-slate-700 dark:text-slate-200">{t(a as any)}</span>
                   </div>
                 );
@@ -843,7 +843,7 @@ function ContactModal({ open, onClose, property }: { open: boolean; onClose: () 
           <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourName")}</label><Input required /></div>
           <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourPhone")}</label><Input required type="tel" /></div>
           <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourMessage")}</label>
-            <textarea required rows={3} className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <textarea required rows={3} className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
           </div>
           <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={onClose}>{t("cancel")}</Button><Button type="submit">{t("sendMessage")}</Button></div>
         </form>
@@ -912,7 +912,7 @@ function LandlordDashboard() {
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard icon={TrendingUp} label={t("totalRevenue")} value={formatTsh(revenue)} color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30" />
-        <MetricCard icon={Users} label={t("activeTenants")} value={String(active)} color="bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30" />
+        <MetricCard icon={Users} label={t("activeTenants")} value={String(active)} color="bg-teal-100 text-teal-700 dark:bg-teal-950/30" />
         <MetricCard icon={DoorOpen} label={t("vacantUnits")} value={String(vacant)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
         <MetricCard icon={AlertCircle} label={t("overduePayments")} value={String(overdue)} color="bg-red-100 text-red-600 dark:bg-red-900/30" />
       </div>
@@ -930,7 +930,7 @@ function LandlordDashboard() {
                 <p className="font-medium text-sm text-slate-900 dark:text-white truncate">{p.title}</p>
                 <p className="text-xs text-slate-500">{p.location}</p>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-indigo-600">{formatTsh(p.price)}</span>
+                  <span className="text-sm font-semibold text-teal-700">{formatTsh(p.price)}</span>
                   {p.vacant ? <Badge color="amber">Vacant</Badge> : <Badge color="green">Occupied</Badge>}
                 </div>
               </div>
@@ -1027,7 +1027,7 @@ function TenantDashboard() {
           <div className="md:flex">
             <img src={activeProp.image} alt={activeProp.title} className="md:w-64 h-48 md:h-auto w-full object-cover" />
             <div className="p-5 flex-1">
-              <p className="text-xs uppercase tracking-wide text-indigo-600 font-semibold">{t("activeTenancy")}</p>
+              <p className="text-xs uppercase tracking-wide text-teal-700 font-semibold">{t("activeTenancy")}</p>
               <h2 className="mt-1 text-xl font-bold text-slate-900 dark:text-white">{activeProp.title}</h2>
               <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><MapPin className="w-3 h-3" />{activeProp.location}</p>
               <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
@@ -1112,7 +1112,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
         </div>
       ) : loading ? (
         <div className="text-center py-10">
-          <Loader2 className="w-12 h-12 text-indigo-600 mx-auto animate-spin" />
+          <Loader2 className="w-12 h-12 text-teal-700 mx-auto animate-spin" />
           <p className="mt-4 text-slate-700 dark:text-slate-200">{t("waitingPin")}</p>
         </div>
       ) : (
@@ -1121,7 +1121,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
             <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t("selectProvider")}</p>
             <div className="grid grid-cols-2 gap-2">
               {providers.map((p) => (
-                <button type="button" key={p.id} onClick={() => setProvider(p.id)} className={`p-3 rounded-lg border-2 transition flex items-center gap-2 ${provider === p.id ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
+                <button type="button" key={p.id} onClick={() => setProvider(p.id)} className={`p-3 rounded-lg border-2 transition flex items-center gap-2 ${provider === p.id ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
                   <div className={`w-8 h-8 rounded-full ${p.color} flex items-center justify-center text-white text-xs font-bold`}>{p.name.charAt(0)}</div>
                   <span className="text-sm font-medium text-slate-900 dark:text-white">{p.name}</span>
                 </button>
@@ -1152,10 +1152,10 @@ function AdminDashboard() {
         <p className="text-slate-500 dark:text-slate-400 text-sm">{t("admin")}</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard icon={Users} label={t("totalUsers")} value="248" color="bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30" />
+        <MetricCard icon={Users} label={t("totalUsers")} value="248" color="bg-teal-100 text-teal-700 dark:bg-teal-950/30" />
         <MetricCard icon={Building2} label={t("totalProperties")} value={String(properties.length)} color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30" />
         <MetricCard icon={Wallet} label={t("totalPayments")} value={formatTsh(totalPayments)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
-        <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-purple-100 text-purple-600 dark:bg-purple-900/30" />
+        <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-amber-100 text-amber-600 dark:bg-purple-900/30" />
       </div>
       <Card className="p-5">
         <h2 className="font-semibold text-slate-900 dark:text-white mb-4">{t("recentActivity")}</h2>
@@ -1190,20 +1190,20 @@ function Footer() {
   return (
     <footer className="relative mt-20 bg-slate-900 text-slate-300 overflow-hidden">
       <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
-      <div className="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-indigo-600/20 blur-3xl" />
+      <div className="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-teal-700/20 blur-3xl" />
       <div className="relative max-w-7xl mx-auto px-4 py-14">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 font-bold text-xl text-white">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"><Home className="w-4 h-4" /></div>
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center"><Home className="w-4 h-4" /></div>
               DalaliMkononi
             </div>
             <p className="mt-4 text-sm max-w-xs">{t("footerTagline")} Tanzania's modern digital property marketplace.</p>
             <form onSubmit={(e) => { e.preventDefault(); if (email) { toast.success("Subscribed!"); setEmail(""); } }} className="mt-6 max-w-sm">
               <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Newsletter</label>
               <div className="mt-2 flex gap-2">
-                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                <button type="submit" className="px-4 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-600 text-white font-semibold text-sm hover:from-indigo-600 hover:to-purple-700 transition"><Send className="w-4 h-4" /></button>
+                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                <button type="submit" className="px-4 rounded-lg bg-gradient-to-r from-teal-500 to-amber-600 text-white font-semibold text-sm hover:from-teal-700 hover:to-teal-800 transition"><Send className="w-4 h-4" /></button>
               </div>
             </form>
             <div className="mt-5 flex gap-2">
@@ -1212,7 +1212,7 @@ function Footer() {
                 { Icon: Instagram, label: "Instagram" },
                 { Icon: Linkedin, label: "LinkedIn" },
               ].map(({ Icon, label }) => (
-                <a key={label} href="#" title={label} className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-indigo-600 flex items-center justify-center transition-colors">
+                <a key={label} href="#" title={label} className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-teal-700 flex items-center justify-center transition-colors">
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
@@ -1254,7 +1254,7 @@ function Footer() {
 function AuthLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle: string }) {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
-      <div className="hidden lg:flex relative bg-gradient-to-br from-indigo-600 via-indigo-700 to-purple-700 text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-teal-700 via-teal-800 to-teal-800 text-white p-12 flex-col justify-between overflow-hidden">
         <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
         <div className="relative">
           <div className="flex items-center gap-2 font-bold text-xl">
@@ -1264,7 +1264,7 @@ function AuthLayout({ children, title, subtitle }: { children: ReactNode; title:
         </div>
         <div className="relative space-y-4">
           <h2 className="text-4xl font-bold leading-tight">{title}</h2>
-          <p className="text-indigo-100 text-lg">{subtitle}</p>
+          <p className="text-teal-100 text-lg">{subtitle}</p>
           <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
             {[
               { icon: BadgeCheck, label: "Verified" },
@@ -1278,7 +1278,7 @@ function AuthLayout({ children, title, subtitle }: { children: ReactNode; title:
             ))}
           </div>
         </div>
-        <p className="relative text-xs text-indigo-200">© 2026 DalaliMkononi</p>
+        <p className="relative text-xs text-teal-200">© 2026 DalaliMkononi</p>
       </div>
       <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-950">
         <div className="w-full max-w-md">{children}</div>
@@ -1297,7 +1297,7 @@ function PasswordInput({ value, onChange, placeholder }: { value: string; onChan
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+        className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
       />
       <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
         {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -1310,7 +1310,7 @@ function IconInput({ icon: Icon, ...rest }: { icon: any } & React.InputHTMLAttri
   return (
     <div className="relative">
       <Icon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-      <input {...rest} className={`w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition ${rest.className ?? ""}`} />
+      <input {...rest} className={`w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition ${rest.className ?? ""}`} />
     </div>
   );
 }
@@ -1359,10 +1359,10 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
           </div>
           <div className="flex items-center justify-between text-sm">
             <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
-              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="rounded accent-indigo-600" />
+              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="rounded accent-teal-700" />
               {t("rememberMe")}
             </label>
-            <button type="button" className="text-indigo-600 hover:underline">{t("forgotPassword")}</button>
+            <button type="button" className="text-teal-700 hover:underline">{t("forgotPassword")}</button>
           </div>
           {err && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2 animate-[fadeIn_0.2s_ease-out]"><AlertCircle className="w-4 h-4" />{err}</div>}
           <Button type="submit" disabled={loading} className="w-full !py-2.5">
@@ -1372,7 +1372,7 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
         </form>
         <div className="text-center text-sm text-slate-600 dark:text-slate-400">
           {t("noAccount")}{" "}
-          <button onClick={onSwitch} className="text-indigo-600 hover:underline font-medium">{t("signUp")}</button>
+          <button onClick={onSwitch} className="text-teal-700 hover:underline font-medium">{t("signUp")}</button>
         </div>
         <div className="text-xs text-slate-500 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
           <p className="font-semibold mb-1">Demo accounts:</p>
@@ -1433,8 +1433,8 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
               { role: "landlord" as Role, icon: Building2, desc: t("landlordRoleDesc") },
             ]).map((r) => (
               <button key={r.role} type="button" onClick={() => setForm({ ...form, role: r.role })}
-                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-indigo-600 bg-indigo-50 dark:bg-indigo-900/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
-                <r.icon className={`w-6 h-6 ${form.role === r.role ? "text-indigo-600" : "text-slate-500"}`} />
+                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
+                <r.icon className={`w-6 h-6 ${form.role === r.role ? "text-teal-700" : "text-slate-500"}`} />
                 <p className="mt-2 font-semibold text-sm text-slate-900 dark:text-white">{t(r.role)}</p>
                 <p className="text-xs text-slate-500 mt-0.5">{r.desc}</p>
               </button>
@@ -1479,7 +1479,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
 
         <div className="text-center text-sm text-slate-600 dark:text-slate-400">
           {t("haveAccount")}{" "}
-          <button onClick={onSwitch} className="text-indigo-600 hover:underline font-medium">{t("signIn")}</button>
+          <button onClick={onSwitch} className="text-teal-700 hover:underline font-medium">{t("signIn")}</button>
         </div>
       </div>
     </AuthLayout>
