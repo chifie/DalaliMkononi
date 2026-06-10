@@ -59,8 +59,7 @@ function RegisterPage() {
   const errors = useMemo(() => {
     const e: Record<string, string> = {};
     if (!form.fullName.trim()) e.fullName = t("requiredField");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      e.email = t("invalidEmail");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) e.email = t("invalidEmail");
     if (!/^0[67]\d{8}$/.test(form.phone)) e.phone = t("invalidPhone");
     if (form.password.length < 6) e.password = t("passwordTooShort");
     if (form.confirm !== form.password) e.confirm = t("passwordsDontMatch");
@@ -102,12 +101,11 @@ function RegisterPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
       {/* Left decorative panel */}
-      <div className="hidden lg:flex relative bg-gradient-to-br from-teal-700 via-teal-800 to-teal-800 text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-primary-deep via-blue-900 to-blue-900 text-white p-12 flex-col justify-between overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
           style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+            backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
             backgroundSize: "32px 32px",
           }}
         />
@@ -123,10 +121,8 @@ function RegisterPage() {
           </Link>
         </div>
         <div className="relative space-y-4">
-          <h2 className="text-4xl font-bold leading-tight">
-            {t("createAccount")}
-          </h2>
-          <p className="text-teal-100 text-lg">{t("signUpSubtitle")}</p>
+          <h2 className="text-4xl font-bold leading-tight">{t("createAccount")}</h2>
+          <p className="text-blue-100 text-lg">{t("signUpSubtitle")}</p>
           <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
             {[
               { icon: BadgeCheck, label: t("verified") },
@@ -144,31 +140,27 @@ function RegisterPage() {
             ))}
           </div>
         </div>
-        <p className="relative text-xs text-teal-200">
-          &copy; 2026 DalaliMkononi
-        </p>
+        <p className="relative text-xs text-blue-200">&copy; 2026 DalaliMkononi</p>
       </div>
 
       {/* Right form panel */}
-      <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-950">
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-bg-main">
         <div className="w-full max-w-md">
           <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h1 className="text-2xl font-bold text-text-primary dark:text-text-primary">
                 {t("createAccount")}
               </h1>
-              <p className="mt-1 text-sm text-slate-500">
-                {t("signUpSubtitle")}
-              </p>
+              <p className="mt-1 text-sm text-text-muted">{t("signUpSubtitle")}</p>
             </div>
 
             {/* Role selection */}
             <div>
-              <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+              <p className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-2">
                 {t("chooseRole")}
               </p>
               <div className="grid grid-cols-2 gap-3">
-                {([
+                {[
                   {
                     role: "tenant" as Role,
                     icon: UserIcon,
@@ -179,28 +171,26 @@ function RegisterPage() {
                     icon: Building2,
                     desc: t("landlordRoleDesc"),
                   },
-                ]).map((r) => (
+                ].map((r) => (
                   <button
                     key={r.role}
                     type="button"
                     onClick={() => setForm({ ...form, role: r.role })}
                     className={`p-4 rounded-xl border-2 text-left transition-all ${
                       form.role === r.role
-                        ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm"
-                        : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
+                        ? "border-primary-deep bg-bg-section dark:bg-primary-deep/10 shadow-sm"
+                        : "border-border dark:border-border hover:border-secondary-sky"
                     }`}
                   >
                     <r.icon
                       className={`w-6 h-6 ${
-                        form.role === r.role
-                          ? "text-teal-700"
-                          : "text-slate-500"
+                        form.role === r.role ? "text-primary-deep" : "text-text-muted"
                       }`}
                     />
-                    <p className="mt-2 font-semibold text-sm text-slate-900 dark:text-white">
+                    <p className="mt-2 font-semibold text-sm text-text-primary dark:text-text-primary">
                       {t(r.role)}
                     </p>
-                    <p className="text-xs text-slate-500 mt-0.5">{r.desc}</p>
+                    <p className="text-xs text-text-muted mt-0.5">{r.desc}</p>
                   </button>
                 ))}
               </div>
@@ -209,22 +199,18 @@ function RegisterPage() {
             <form onSubmit={submit} className="space-y-4">
               {/* Full name */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("fullName")}
                 </label>
                 <div className="relative">
-                  <UserIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <UserIcon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type="text"
                     value={form.fullName}
-                    onChange={(e) =>
-                      setForm({ ...form, fullName: e.target.value })
-                    }
-                    onBlur={() =>
-                      setTouched({ ...touched, fullName: true })
-                    }
+                    onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                    onBlur={() => setTouched({ ...touched, fullName: true })}
                     placeholder="Juma Hassan"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
                 {show("fullName") ? (
@@ -237,22 +223,18 @@ function RegisterPage() {
 
               {/* Email */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("email")}
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type="email"
                     value={form.email}
-                    onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
-                    }
-                    onBlur={() =>
-                      setTouched({ ...touched, email: true })
-                    }
+                    onChange={(e) => setForm({ ...form, email: e.target.value })}
+                    onBlur={() => setTouched({ ...touched, email: true })}
                     placeholder="you@email.com"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
                 {show("email") ? (
@@ -265,24 +247,20 @@ function RegisterPage() {
 
               {/* Phone */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("phone")}
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type="tel"
                     inputMode="numeric"
                     maxLength={10}
                     value={form.phone}
-                    onChange={(e) =>
-                      setForm({ ...form, phone: e.target.value })
-                    }
-                    onBlur={() =>
-                      setTouched({ ...touched, phone: true })
-                    }
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    onBlur={() => setTouched({ ...touched, phone: true })}
                     placeholder="0712345678"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
                 {show("phone") ? (
@@ -295,33 +273,25 @@ function RegisterPage() {
 
               {/* Password */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("password")}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type={showPassword ? "text" : "password"}
                     value={form.password}
-                    onChange={(e) =>
-                      setForm({ ...form, password: e.target.value })
-                    }
-                    onBlur={() =>
-                      setTouched({ ...touched, password: true })
-                    }
+                    onChange={(e) => setForm({ ...form, password: e.target.value })}
+                    onBlur={() => setTouched({ ...touched, password: true })}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
-                    {showPassword ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
                 {show("password") ? (
@@ -334,33 +304,25 @@ function RegisterPage() {
 
               {/* Confirm password */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("confirmPassword")}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type={showConfirm ? "text" : "password"}
                     value={form.confirm}
-                    onChange={(e) =>
-                      setForm({ ...form, confirm: e.target.value })
-                    }
-                    onBlur={() =>
-                      setTouched({ ...touched, confirm: true })
-                    }
+                    onChange={(e) => setForm({ ...form, confirm: e.target.value })}
+                    onBlur={() => setTouched({ ...touched, confirm: true })}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirm((s) => !s)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
-                    {showConfirm ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
+                    {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
                 {show("confirm") ? (
@@ -383,7 +345,7 @@ function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm bg-teal-700 hover:bg-teal-800 text-white shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm bg-primary-deep hover:bg-primary-deep/80 text-white shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -395,12 +357,9 @@ function RegisterPage() {
             </form>
 
             {/* Switch to login */}
-            <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+            <div className="text-center text-sm text-text-secondary dark:text-text-muted">
               {t("haveAccount")}{" "}
-              <Link
-                to="/auth/login"
-                className="text-teal-700 hover:underline font-medium"
-              >
+              <Link to="/auth/login" className="text-primary-deep hover:underline font-medium">
                 {t("signIn")}
               </Link>
             </div>

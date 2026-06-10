@@ -1,22 +1,89 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { toast, Toaster } from "sonner";
 import {
-  Home, Building2, LayoutDashboard, Sun, Moon, Globe, Menu, X,
-  MapPin, Search, BadgeCheck, Phone, Droplet, Zap, Car, Shield,
-  CheckCircle2, AlertCircle, Clock, Plus, ChevronLeft, ChevronRight,
-  Users, Wallet, TrendingUp, DoorOpen, Loader2, Smartphone, Calendar,
-  Eye, EyeOff, LogOut, UserPlus, LogIn, Mail, Lock, User as UserIcon, KeyRound,
-  Star, Heart, Bed, Bath, Maximize2, Trees, Briefcase, Store, Warehouse,
-  Quote, Instagram, Linkedin, Send, ArrowRight, Sparkles, Award,
-  HeartHandshake, MessageCircle, Headphones, Building,
+  Home,
+  Building2,
+  LayoutDashboard,
+  Sun,
+  Moon,
+  Globe,
+  Menu,
+  X,
+  MapPin,
+  Search,
+  BadgeCheck,
+  Phone,
+  Droplet,
+  Zap,
+  Car,
+  Shield,
+  CheckCircle2,
+  AlertCircle,
+  Clock,
+  Plus,
+  ChevronLeft,
+  ChevronRight,
+  Users,
+  Wallet,
+  TrendingUp,
+  DoorOpen,
+  Loader2,
+  Smartphone,
+  Calendar,
+  Eye,
+  EyeOff,
+  LogOut,
+  UserPlus,
+  LogIn,
+  Mail,
+  Lock,
+  User as UserIcon,
+  KeyRound,
+  Star,
+  Heart,
+  Bed,
+  Bath,
+  Maximize2,
+  Trees,
+  Briefcase,
+  Store,
+  Warehouse,
+  Quote,
+  Instagram,
+  Linkedin,
+  Send,
+  ArrowRight,
+  Sparkles,
+  Award,
+  HeartHandshake,
+  MessageCircle,
+  Headphones,
+  Building,
 } from "lucide-react";
-import { AppProvider, useApp, formatTsh, type Property, type Invoice, type Role, type View } from "@/lib/app-context";
+import {
+  AppProvider,
+  useApp,
+  formatTsh,
+  type Property,
+  type Invoice,
+  type Role,
+  type View,
+} from "@/lib/app-context";
+import type { TKey } from "@/lib/translations";
 
 /* ---------- Primitives ---------- */
-function Button({ children, variant = "primary", className = "", ...rest }: {
-  children: ReactNode; variant?: "primary" | "ghost" | "outline" | "danger" | "success"; className?: string;
+function Button({
+  children,
+  variant = "primary",
+  className = "",
+  ...rest
+}: {
+  children: ReactNode;
+  variant?: "primary" | "ghost" | "outline" | "danger" | "success";
+  className?: string;
 } & React.ButtonHTMLAttributes<HTMLButtonElement>) {
-  const base = "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
+  const base =
+    "inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed";
   const variants = {
     primary: "bg-primary-deep hover:opacity-90 text-white shadow-soft hover:shadow-strong",
     ghost: "bg-bg-hover text-text-secondary",
@@ -24,30 +91,71 @@ function Button({ children, variant = "primary", className = "", ...rest }: {
     danger: "bg-destructive text-destructive-foreground hover:opacity-90",
     success: "bg-emerald-600 hover:bg-emerald-700 text-white",
   };
-  return <button className={`${base} ${variants[variant]} ${className}`} {...rest}>{children}</button>;
+  return (
+    <button className={`${base} ${variants[variant]} ${className}`} {...rest}>
+      {children}
+    </button>
+  );
 }
 
 function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`}>{children}</div>;
+  return (
+    <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`}>
+      {children}
+    </div>
+  );
 }
 
 function Input(props: React.InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${props.className ?? ""}`} />;
+  return (
+    <input
+      {...props}
+      className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${props.className ?? ""}`}
+    />
+  );
 }
 
-function Select({ children, ...rest }: React.SelectHTMLAttributes<HTMLSelectElement> & { children: ReactNode }) {
-  return <select {...rest} className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${rest.className ?? ""}`}>{children}</select>;
+function Select({
+  children,
+  ...rest
+}: React.SelectHTMLAttributes<HTMLSelectElement> & { children: ReactNode }) {
+  return (
+    <select
+      {...rest}
+      className={`w-full px-3 py-2 rounded-lg bg-input-bg border border-border text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary-deep ${rest.className ?? ""}`}
+    >
+      {children}
+    </select>
+  );
 }
 
-function Modal({ open, onClose, children, title }: { open: boolean; onClose: () => void; children: ReactNode; title?: string }) {
+function Modal({
+  open,
+  onClose,
+  children,
+  title,
+}: {
+  open: boolean;
+  onClose: () => void;
+  children: ReactNode;
+  title?: string;
+}) {
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-[fadeIn_0.2s_ease-out]" onClick={onClose}>
-      <div className="bg-card rounded-2xl shadow-strong max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-[scaleIn_0.2s_ease-out]" onClick={(e) => e.stopPropagation()}>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-[fadeIn_0.2s_ease-out]"
+      onClick={onClose}
+    >
+      <div
+        className="bg-card rounded-2xl shadow-strong max-w-2xl w-full max-h-[90vh] overflow-y-auto animate-[scaleIn_0.2s_ease-out]"
+        onClick={(e) => e.stopPropagation()}
+      >
         {title && (
           <div className="flex items-center justify-between px-6 py-4 border-b border-border">
             <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
-            <button onClick={onClose} className="p-1 rounded-lg hover:bg-bg-hover"><X className="w-5 h-5 text-text-muted" /></button>
+            <button onClick={onClose} className="p-1 rounded-lg hover:bg-bg-hover">
+              <X className="w-5 h-5 text-text-muted" />
+            </button>
           </div>
         )}
         <div className="p-6">{children}</div>
@@ -57,63 +165,118 @@ function Modal({ open, onClose, children, title }: { open: boolean; onClose: () 
   );
 }
 
-function Badge({ children, color }: { children: ReactNode; color: "green" | "red" | "amber" | "indigo" }) {
+function Badge({
+  children,
+  color,
+}: {
+  children: ReactNode;
+  color: "green" | "red" | "amber" | "indigo";
+}) {
   const colors = {
     green: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
     red: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400",
     amber: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
     indigo: "bg-bg-section text-primary-deep",
   };
-  return <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${colors[color]}`}>{children}</span>;
+  return (
+    <span
+      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${colors[color]}`}
+    >
+      {children}
+    </span>
+  );
 }
 
 /* ---------- Navbar ---------- */
 function Navbar() {
   const { t, lang, setLang, theme, toggleTheme, view, setView, currentUser, logout } = useApp();
   const [open, setOpen] = useState(false);
-  const navItems: { key: typeof view; label: string; icon: any }[] = [
+  const navItems: {
+    key: typeof view;
+    label: string;
+    icon: React.ComponentType<{ className?: string }>;
+  }[] = [
     { key: "home", label: t("home"), icon: Home },
     { key: "properties", label: t("properties"), icon: Building2 },
-    ...(currentUser ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }] : []),
+    ...(currentUser
+      ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }]
+      : []),
   ];
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur border-b border-border">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-        <button onClick={() => setView("home")} className="flex items-center gap-2 font-bold text-lg text-text-primary">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white"><Home className="w-4 h-4" /></div>
+        <button
+          onClick={() => setView("home")}
+          className="flex items-center gap-2 font-bold text-lg text-text-primary"
+        >
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white">
+            <Home className="w-4 h-4" />
+          </div>
           DalaliMkononi
         </button>
         <nav className="hidden md:flex items-center gap-1">
           {navItems.map((n) => (
-            <button key={n.key} onClick={() => setView(n.key)} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}>
-              <n.icon className="w-4 h-4" />{n.label}
+            <button
+              key={n.key}
+              onClick={() => setView(n.key)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}
+            >
+              <n.icon className="w-4 h-4" />
+              {n.label}
             </button>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={() => setLang(lang === "en" ? "sw" : "en")} className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary flex items-center gap-1 text-xs font-semibold">
-            <Globe className="w-4 h-4" />{lang.toUpperCase()}
+          <button
+            onClick={() => setLang(lang === "en" ? "sw" : "en")}
+            className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary flex items-center gap-1 text-xs font-semibold"
+          >
+            <Globe className="w-4 h-4" />
+            {lang.toUpperCase()}
           </button>
-          <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary">
+          <button
+            onClick={toggleTheme}
+            className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary"
+          >
             {theme === "light" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
           {currentUser ? (
             <div className="hidden sm:flex items-center gap-2">
               <div className="text-right leading-tight">
-                <p className="text-xs font-semibold text-text-primary">{currentUser.fullName.split(" ")[0]}</p>
-                <p className="text-[10px] uppercase tracking-wide text-accent-gold">{t(currentUser.role)}</p>
+                <p className="text-xs font-semibold text-text-primary">
+                  {currentUser.fullName.split(" ")[0]}
+                </p>
+                <p className="text-[10px] uppercase tracking-wide text-accent-gold">
+                  {t(currentUser.role)}
+                </p>
               </div>
-              <button onClick={() => { logout(); toast.success(t("loggedOut")); }} className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600" title={t("logout")}>
+              <button
+                onClick={() => {
+                  logout();
+                  toast.success(t("loggedOut"));
+                }}
+                className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600"
+                title={t("logout")}
+              >
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
             <div className="hidden sm:flex items-center gap-1">
-              <Button variant="ghost" onClick={() => setView("login")}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
-              <Button onClick={() => setView("register")}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+              <Button variant="ghost" onClick={() => setView("login")}>
+                <LogIn className="w-4 h-4" />
+                {t("signIn")}
+              </Button>
+              <Button onClick={() => setView("register")}>
+                <UserPlus className="w-4 h-4" />
+                {t("signUp")}
+              </Button>
             </div>
           )}
-          <button className="md:hidden p-2 rounded-lg hover:bg-bg-hover" onClick={() => setOpen(!open)}>
+          <button
+            className="md:hidden p-2 rounded-lg hover:bg-bg-hover"
+            onClick={() => setOpen(!open)}
+          >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
@@ -121,18 +284,51 @@ function Navbar() {
       {open && (
         <div className="md:hidden border-t border-border px-4 py-3 space-y-2 bg-card">
           {navItems.map((n) => (
-            <button key={n.key} onClick={() => { setView(n.key); setOpen(false); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:bg-bg-hover">
-              <n.icon className="w-4 h-4" />{n.label}
+            <button
+              key={n.key}
+              onClick={() => {
+                setView(n.key);
+                setOpen(false);
+              }}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:bg-bg-hover"
+            >
+              <n.icon className="w-4 h-4" />
+              {n.label}
             </button>
           ))}
           {currentUser ? (
-            <button onClick={() => { logout(); setOpen(false); toast.success(t("loggedOut")); }} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20">
-              <LogOut className="w-4 h-4" />{t("logout")} ({currentUser.fullName})
+            <button
+              onClick={() => {
+                logout();
+                setOpen(false);
+                toast.success(t("loggedOut"));
+              }}
+              className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
+            >
+              <LogOut className="w-4 h-4" />
+              {t("logout")} ({currentUser.fullName})
             </button>
           ) : (
             <div className="grid grid-cols-2 gap-2">
-              <Button variant="outline" onClick={() => { setView("login"); setOpen(false); }}><LogIn className="w-4 h-4" />{t("signIn")}</Button>
-              <Button onClick={() => { setView("register"); setOpen(false); }}><UserPlus className="w-4 h-4" />{t("signUp")}</Button>
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setView("login");
+                  setOpen(false);
+                }}
+              >
+                <LogIn className="w-4 h-4" />
+                {t("signIn")}
+              </Button>
+              <Button
+                onClick={() => {
+                  setView("register");
+                  setOpen(false);
+                }}
+              >
+                <UserPlus className="w-4 h-4" />
+                {t("signUp")}
+              </Button>
             </div>
           )}
         </div>
@@ -142,38 +338,64 @@ function Navbar() {
 }
 
 /* ---------- Animated Counter ---------- */
-function Counter({ to, suffix = "", duration = 1800 }: { to: number; suffix?: string; duration?: number }) {
+function Counter({
+  to,
+  suffix = "",
+  duration = 1800,
+}: {
+  to: number;
+  suffix?: string;
+  duration?: number;
+}) {
   const [val, setVal] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
   useEffect(() => {
     if (!ref.current) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !started.current) {
-        started.current = true;
-        const start = performance.now();
-        const tick = (now: number) => {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          setVal(Math.floor(eased * to));
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    }, { threshold: 0.3 });
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setVal(Math.floor(eased * to));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.3 },
+    );
     obs.observe(ref.current);
     return () => obs.disconnect();
   }, [to, duration]);
-  return <span ref={ref}>{val.toLocaleString()}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {val.toLocaleString()}
+      {suffix}
+    </span>
+  );
 }
 
 /* ---------- Reveal on scroll ---------- */
-function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+function Reveal({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
     if (!ref.current) return;
-    const obs = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), { threshold: 0.15 });
+    const obs = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), {
+      threshold: 0.15,
+    });
     obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
@@ -220,9 +442,12 @@ function HeroSection() {
   useEffect(() => {
     const id = setInterval(() => setActive((i) => (i + 1) % houses.length), 5000);
     return () => clearInterval(id);
-  }, []);
+  }, [houses.length]);
   return (
-    <section className="relative overflow-hidden text-white min-h-[92vh] flex items-center" style={{ backgroundColor: '#0F172A' }}>
+    <section
+      className="relative overflow-hidden text-white min-h-[92vh] flex items-center"
+      style={{ backgroundColor: "#0F172A" }}
+    >
       {houses.map((src, i) => (
         <div
           key={i}
@@ -238,17 +463,31 @@ function HeroSection() {
       <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A]/85 via-primary-deep/70 to-[#0F172A]/85" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/40 to-transparent" />
       <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-accent-gold/20 blur-3xl animate-pulse" />
-      <div className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-secondary-sky/30 blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-      <div className="absolute inset-0 opacity-[0.08]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+      <div
+        className="absolute top-1/3 -right-20 w-[28rem] h-[28rem] rounded-full bg-secondary-sky/30 blur-3xl animate-pulse"
+        style={{ animationDelay: "1s" }}
+      />
+      <div
+        className="absolute inset-0 opacity-[0.08]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+          backgroundSize: "32px 32px",
+        }}
+      />
 
       <div className="hidden lg:block absolute top-28 right-12 animate-[float_6s_ease-in-out_infinite] z-10">
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 w-64 shadow-2xl">
-          <div className="flex items-center gap-2 text-xs text-emerald-300"><BadgeCheck className="w-4 h-4" /> Smart Verified</div>
+          <div className="flex items-center gap-2 text-xs text-emerald-300">
+            <BadgeCheck className="w-4 h-4" /> Smart Verified
+          </div>
           <div className="mt-2 text-sm font-semibold">Modern 2BR · Masaki</div>
           <div className="mt-1 text-xs text-white/70">850,000 Tsh / month</div>
         </div>
       </div>
-      <div className="hidden lg:block absolute bottom-40 right-44 animate-[float_7s_ease-in-out_infinite] z-10" style={{ animationDelay: "1.2s" }}>
+      <div
+        className="hidden lg:block absolute bottom-40 right-44 animate-[float_7s_ease-in-out_infinite] z-10"
+        style={{ animationDelay: "1.2s" }}
+      >
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-3 flex items-center gap-2 shadow-2xl">
           <MapPin className="w-4 h-4 text-rose-300" />
           <span className="text-xs">3 new pins in Dar es Salaam</span>
@@ -258,27 +497,39 @@ function HeroSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-4 pt-24 pb-28 md:pt-32 md:pb-36 w-full">
         <Reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur border border-white/20 text-xs font-medium">
-            <Sparkles className="w-3.5 h-3.5 text-accent-gold" /> Tanzania's #1 broker-free marketplace
+            <Sparkles className="w-3.5 h-3.5 text-accent-gold" /> Tanzania's #1 broker-free
+            marketplace
           </div>
         </Reveal>
         <Reveal delay={100}>
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-7xl font-extrabold leading-[1.05] max-w-4xl tracking-tight">
-            Find Your <span className="bg-gradient-to-r from-accent-gold via-orange-300 to-rose-300 bg-clip-text text-transparent">Smart Home</span> in Tanzania
+            Find Your{" "}
+            <span className="bg-gradient-to-r from-accent-gold via-orange-300 to-rose-300 bg-clip-text text-transparent">
+              Smart Home
+            </span>{" "}
+            in Tanzania
           </h1>
         </Reveal>
         <Reveal delay={200}>
           <p className="mt-5 text-base md:text-xl text-white/80 max-w-2xl">
-            Buy, rent, or sell modern smart properties — verified listings, trusted landlords & agents, and instant mobile money payments.
+            Buy, rent, or sell modern smart properties — verified listings, trusted landlords &
+            agents, and instant mobile money payments.
           </p>
         </Reveal>
         <Reveal delay={300}>
           <div className="mt-8 flex flex-wrap gap-3">
-            <button onClick={() => setView("properties")} className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-gold text-[#1E3A8A] font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+            <button
+              onClick={() => setView("properties")}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-accent-gold text-[#1E3A8A] font-semibold shadow-xl shadow-black/20 hover:shadow-2xl hover:-translate-y-0.5 transition-all"
+            >
               <Search className="w-4 h-4" /> Browse Properties
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition" />
             </button>
             {!currentUser && (
-              <button onClick={() => setView("register")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 text-white font-semibold hover:bg-white/20 transition">
+              <button
+                onClick={() => setView("register")}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 text-white font-semibold hover:bg-white/20 transition"
+              >
                 <UserPlus className="w-4 h-4" /> Get Started
               </button>
             )}
@@ -304,13 +555,24 @@ function HeroSection() {
 function SearchBar({ onSearch }: { onSearch: () => void }) {
   const { t } = useApp();
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSearch(); }} className="grid md:grid-cols-12 gap-3 items-end">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        onSearch();
+      }}
+      className="grid md:grid-cols-12 gap-3 items-end"
+    >
       <div className="md:col-span-5">
-        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1 mb-1.5"><MapPin className="w-3 h-3 text-teal-700" />{t("searchLocation")}</label>
+        <label className="text-xs font-semibold text-text-muted flex items-center gap-1 mb-1.5">
+          <MapPin className="w-3 h-3 text-primary" />
+          {t("searchLocation")}
+        </label>
         <Input placeholder="Sinza, Masaki, Dodoma..." />
       </div>
       <div className="md:col-span-3">
-        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5 block">{t("propertyType")}</label>
+        <label className="text-xs font-semibold text-text-muted mb-1.5 block">
+          {t("propertyType")}
+        </label>
         <Select>
           <option value="">{t("allTypes")}</option>
           <option value="apartment">{t("apartment")}</option>
@@ -319,7 +581,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         </Select>
       </div>
       <div className="md:col-span-2">
-        <label className="text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5 block">Max Price</label>
+        <label className="text-xs font-semibold text-text-muted mb-1.5 block">Max Price</label>
         <Select>
           <option value="">Any</option>
           <option>500,000 Tsh</option>
@@ -328,8 +590,12 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         </Select>
       </div>
       <div className="md:col-span-2">
-        <button type="submit" className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-teal-700 to-amber-600 hover:from-teal-800 hover:to-teal-800 text-white font-semibold shadow-lg shadow-teal-700/30 transition-all hover:shadow-xl hover:-translate-y-0.5">
-          <Search className="w-4 h-4" />{t("search")}
+        <button
+          type="submit"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-primary to-accent hover:from-primary-deep hover:to-primary-deep text-white font-semibold shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:-translate-y-0.5"
+        >
+          <Search className="w-4 h-4" />
+          {t("search")}
         </button>
       </div>
     </form>
@@ -349,13 +615,13 @@ function StatsStrip() {
         {stats.map((s, i) => (
           <Reveal key={i} delay={i * 80}>
             <Card className="p-5 text-center hover:-translate-y-1 hover:shadow-xl transition-all">
-              <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center text-white mb-3">
+              <div className="mx-auto w-11 h-11 rounded-xl bg-gradient-to-br from-secondary-sky to-accent flex items-center justify-center text-white mb-3">
                 <s.icon className="w-5 h-5" />
               </div>
               <div className="text-2xl md:text-3xl font-extrabold text-text-primary">
                 <Counter to={s.value} suffix={s.suffix} />
               </div>
-              <div className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">{s.label}</div>
+              <div className="text-xs md:text-sm text-text-muted mt-1">{s.label}</div>
             </Card>
           </Reveal>
         ))}
@@ -366,26 +632,32 @@ function StatsStrip() {
 
 function CategoriesSection() {
   const cats = [
-    { icon: Home, label: "Houses", color: "from-teal-500 to-blue-600" },
+    { icon: Home, label: "Houses", color: "from-secondary-sky to-primary" },
     { icon: Building, label: "Apartments", color: "from-amber-500 to-amber-500" },
     { icon: Award, label: "Villas", color: "from-amber-500 to-orange-600" },
     { icon: Trees, label: "Land", color: "from-emerald-500 to-green-600" },
     { icon: Warehouse, label: "Commercial", color: "from-amber-500 to-pink-600" },
-    { icon: Briefcase, label: "Offices", color: "from-cyan-500 to-teal-600" },
+    { icon: Briefcase, label: "Offices", color: "from-secondary-sky to-primary" },
     { icon: Store, label: "Shops", color: "from-yellow-500 to-amber-600" },
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
-      <SectionHeading eyebrow="Categories" title="Browse by Property Type" subtitle="From cozy rooms to luxury villas — find what fits you." />
+      <SectionHeading
+        eyebrow="Categories"
+        title="Browse by Property Type"
+        subtitle="From cozy rooms to luxury villas — find what fits you."
+      />
       <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
         {cats.map((c, i) => (
           <Reveal key={c.label} delay={i * 50}>
             <button className="w-full group">
-              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-teal-200 dark:hover:border-teal-900">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}>
+              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-secondary-sky dark:hover:border-primary">
+                <div
+                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}
+                >
                   <c.icon className="w-6 h-6" />
                 </div>
-                <div className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-100">{c.label}</div>
+                <div className="mt-3 text-sm font-semibold text-text-primary">{c.label}</div>
               </Card>
             </button>
           </Reveal>
@@ -395,32 +667,62 @@ function CategoriesSection() {
   );
 }
 
-function SectionHeading({ eyebrow, title, subtitle, center = true }: { eyebrow?: string; title: string; subtitle?: string; center?: boolean }) {
+function SectionHeading({
+  eyebrow,
+  title,
+  subtitle,
+  center = true,
+}: {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+}) {
   return (
     <Reveal>
       <div className={center ? "text-center max-w-2xl mx-auto" : ""}>
         {eyebrow && (
-          <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/30 text-teal-800 dark:text-teal-300 text-xs font-semibold uppercase tracking-wider`}>
+          <div
+            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bg-section dark:bg-primary-deep/10 text-primary-deep dark:text-secondary-sky text-xs font-semibold uppercase tracking-wider`}
+          >
             <Sparkles className="w-3 h-3" /> {eyebrow}
           </div>
         )}
-        <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary">{title}</h2>
-        {subtitle && <p className="mt-3 text-slate-600 dark:text-slate-400">{subtitle}</p>}
+        <h2 className="mt-3 text-3xl md:text-4xl font-extrabold tracking-tight text-text-primary">
+          {title}
+        </h2>
+        {subtitle && <p className="mt-3 text-text-muted">{subtitle}</p>}
       </div>
     </Reveal>
   );
 }
 
-function FeaturedProperties({ properties, openProperty, setView }: { properties: Property[]; openProperty: (id: string) => void; setView: (v: View) => void }) {
+function FeaturedProperties({
+  properties,
+  openProperty,
+  setView,
+}: {
+  properties: Property[];
+  openProperty: (id: string) => void;
+  setView: (v: View) => void;
+}) {
   const { t } = useApp();
   const [liked, setLiked] = useState<Record<string, boolean>>({});
   const featured = properties.slice(0, 6);
   return (
-    <section className="bg-gradient-to-b from-transparent via-slate-100/50 dark:via-slate-900/50 to-transparent py-16">
+    <section className="bg-gradient-to-b from-transparent via-bg-section/50 dark:via-card/50 to-transparent py-16">
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-end justify-between flex-wrap gap-4">
-          <SectionHeading eyebrow="Featured" title="Hand-picked Properties" subtitle="Verified homes our team loves right now." center={false} />
-          <button onClick={() => setView("properties")} className="text-sm font-semibold text-teal-700 dark:text-teal-400 inline-flex items-center gap-1 hover:gap-2 transition-all">
+          <SectionHeading
+            eyebrow="Featured"
+            title="Hand-picked Properties"
+            subtitle="Verified homes our team loves right now."
+            center={false}
+          />
+          <button
+            onClick={() => setView("properties")}
+            className="text-sm font-semibold text-primary dark:text-secondary-sky inline-flex items-center gap-1 hover:gap-2 transition-all"
+          >
             View all <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -428,34 +730,66 @@ function FeaturedProperties({ properties, openProperty, setView }: { properties:
           {featured.map((p, i) => (
             <Reveal key={p.id} delay={i * 80}>
               <Card className="overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
-                <div className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800" onClick={() => openProperty(p.id)}>
-                  <img src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms]" />
+                <div
+                  className="relative aspect-[4/3] overflow-hidden bg-bg-section dark:bg-card"
+                  onClick={() => openProperty(p.id)}
+                >
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms]"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  {p.verified && <div className="absolute top-3 left-3"><Badge color="green"><BadgeCheck className="w-3 h-3" />{t("verified")}</Badge></div>}
+                  {p.verified && (
+                    <div className="absolute top-3 left-3">
+                      <Badge color="green">
+                        <BadgeCheck className="w-3 h-3" />
+                        {t("verified")}
+                      </Badge>
+                    </div>
+                  )}
                   <button
-                    onClick={(e) => { e.stopPropagation(); setLiked((l) => ({ ...l, [p.id]: !l[p.id] })); }}
-                    className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLiked((l) => ({ ...l, [p.id]: !l[p.id] }));
+                    }}
+                    className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
                   >
-                    <Heart className={`w-4 h-4 ${liked[p.id] ? "fill-amber-500 text-amber-500" : "text-slate-700 dark:text-slate-300"}`} />
+                    <Heart
+                      className={`w-4 h-4 ${liked[p.id] ? "fill-amber-500 text-amber-500" : "text-text-secondary dark:text-text-muted"}`}
+                    />
                   </button>
-                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/95 backdrop-blur text-xs font-semibold text-teal-800 dark:text-teal-300">
+                  <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 dark:bg-card/95 backdrop-blur text-xs font-semibold text-primary-deep dark:text-secondary-sky">
                     {t(p.type)}
                   </div>
                 </div>
                 <div className="p-5" onClick={() => openProperty(p.id)}>
                   <h3 className="font-bold text-text-primary">{p.title}</h3>
-                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{p.location}</p>
-                  <div className="mt-4 flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
-                    <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> 2 beds</span>
-                    <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5" /> 1 bath</span>
-                    <span className="flex items-center gap-1"><Maximize2 className="w-3.5 h-3.5" /> 85 m²</span>
+                  <p className="mt-1 text-sm text-text-muted flex items-center gap-1">
+                    <MapPin className="w-3 h-3" />
+                    {p.location}
+                  </p>
+                  <div className="mt-4 flex items-center gap-4 text-xs text-text-muted">
+                    <span className="flex items-center gap-1">
+                      <Bed className="w-3.5 h-3.5" /> 2 beds
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Bath className="w-3.5 h-3.5" /> 1 bath
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Maximize2 className="w-3.5 h-3.5" /> 85 m²
+                    </span>
                   </div>
-                  <div className="mt-4 flex items-end justify-between border-t border-slate-100 dark:border-slate-800 pt-4">
+                  <div className="mt-4 flex items-end justify-between border-t border-border dark:border-border pt-4">
                     <div>
-                      <span className="text-xl font-extrabold bg-gradient-to-r from-teal-700 to-amber-600 bg-clip-text text-transparent">{formatTsh(p.price)}</span>
-                      <span className="text-xs text-slate-500 ml-1">{t("perMonth")}</span>
+                      <span className="text-xl font-extrabold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                        {formatTsh(p.price)}
+                      </span>
+                      <span className="text-xs text-text-muted ml-1">{t("perMonth")}</span>
                     </div>
-                    <span className="text-xs font-semibold text-teal-700 dark:text-teal-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">View <ArrowRight className="w-3 h-3" /></span>
+                    <span className="text-xs font-semibold text-primary dark:text-secondary-sky group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                      View <ArrowRight className="w-3 h-3" />
+                    </span>
                   </div>
                 </div>
               </Card>
@@ -479,21 +813,43 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
-      <SectionHeading eyebrow="Coverage" title="Explore Properties Across Tanzania" subtitle="Click a city to filter listings near you." />
+      <SectionHeading
+        eyebrow="Coverage"
+        title="Explore Properties Across Tanzania"
+        subtitle="Click a city to filter listings near you."
+      />
       <div className="mt-10 grid lg:grid-cols-2 gap-8 items-center">
         <Reveal>
-          <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-teal-50 via-amber-50 to-amber-50 dark:from-teal-950/40 dark:via-amber-950/40 dark:to-amber-950/40 border border-slate-200 dark:border-slate-800 overflow-hidden">
-            <div className="absolute inset-0 opacity-30" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)", backgroundSize: "24px 24px", color: "#0F766E" }} />
+          <div className="relative aspect-[5/4] rounded-3xl bg-gradient-to-br from-bg-section via-accent-gold/10 to-accent-gold/10 dark:from-primary-deep/20 dark:via-accent-gold/10 dark:to-accent-gold/10 border border-border overflow-hidden">
+            <div
+              className="absolute inset-0 opacity-30"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0)",
+                backgroundSize: "24px 24px",
+                color: "#0F766E",
+              }}
+            />
             {/* simplified TZ shape */}
             <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full p-8">
-              <path d="M20,25 L40,15 L65,18 L82,28 L88,45 L85,65 L78,82 L60,88 L40,85 L22,78 L15,60 L18,42 Z" fill="rgba(15,118,110,0.12)" stroke="rgba(15,118,110,0.5)" strokeWidth="0.5" />
+              <path
+                d="M20,25 L40,15 L65,18 L82,28 L88,45 L85,65 L78,82 L60,88 L40,85 L22,78 L15,60 L18,42 Z"
+                fill="rgba(15,118,110,0.12)"
+                stroke="rgba(15,118,110,0.5)"
+                strokeWidth="0.5"
+              />
             </svg>
             {cities.map((c, i) => (
               <button
                 key={c.name}
                 onClick={() => setView("properties")}
                 className="absolute group"
-                style={{ left: `${c.x}%`, top: `${c.y}%`, transform: "translate(-50%,-50%)", animation: `pulse 2s ease-in-out ${i * 0.2}s infinite` }}
+                style={{
+                  left: `${c.x}%`,
+                  top: `${c.y}%`,
+                  transform: "translate(-50%,-50%)",
+                  animation: `pulse 2s ease-in-out ${i * 0.2}s infinite`,
+                }}
               >
                 <div className="relative">
                   <div className="absolute inset-0 rounded-full bg-amber-500/40 animate-ping" />
@@ -512,8 +868,13 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
               <button onClick={() => setView("properties")} className="w-full text-left">
                 <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800">
                   <div>
-                    <div className="font-semibold text-text-primary flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5 text-amber-500" />{c.name}</div>
-                    <div className="text-xs text-slate-500 mt-0.5">{c.count.toLocaleString()} listings</div>
+                    <div className="font-semibold text-text-primary flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-amber-500" />
+                      {c.name}
+                    </div>
+                    <div className="text-xs text-text-muted mt-0.5">
+                      {c.count.toLocaleString()} listings
+                    </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-teal-500" />
                 </Card>
@@ -528,26 +889,48 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
 
 function HowItWorks() {
   const steps = [
-    { icon: Search, title: "Search Properties", desc: "Filter by location, type, and price across Tanzania." },
-    { icon: MessageCircle, title: "Connect Directly", desc: "Chat with verified landlords and agents — no middlemen." },
-    { icon: DoorOpen, title: "Visit & Inspect", desc: "Book viewings instantly and tour with confidence." },
-    { icon: CheckCircle2, title: "Close the Deal", desc: "Pay securely via mobile money. Move in stress-free." },
+    {
+      icon: Search,
+      title: "Search Properties",
+      desc: "Filter by location, type, and price across Tanzania.",
+    },
+    {
+      icon: MessageCircle,
+      title: "Connect Directly",
+      desc: "Chat with verified landlords and agents — no middlemen.",
+    },
+    {
+      icon: DoorOpen,
+      title: "Visit & Inspect",
+      desc: "Book viewings instantly and tour with confidence.",
+    },
+    {
+      icon: CheckCircle2,
+      title: "Close the Deal",
+      desc: "Pay securely via mobile money. Move in stress-free.",
+    },
   ];
   return (
     <section className="bg-slate-100/60 dark:bg-slate-900/40 py-16">
       <div className="max-w-7xl mx-auto px-4">
-        <SectionHeading eyebrow="How it works" title="From Search to Move-in" subtitle="A simple, transparent 4-step journey." />
+        <SectionHeading
+          eyebrow="How it works"
+          title="From Search to Move-in"
+          subtitle="A simple, transparent 4-step journey."
+        />
         <div className="mt-12 grid md:grid-cols-4 gap-6 relative">
           {steps.map((s, i) => (
             <Reveal key={i} delay={i * 120}>
               <div className="relative">
                 <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl transition-all">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center text-white shadow-lg shadow-teal-700/30">
+                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-secondary-sky to-accent flex items-center justify-center text-white shadow-lg shadow-primary/30">
                     <s.icon className="w-5 h-5" />
                   </div>
-                  <div className="mt-4 text-xs font-bold text-teal-700 dark:text-teal-400">STEP {i + 1}</div>
+                  <div className="mt-4 text-xs font-bold text-primary dark:text-secondary-sky">
+                    STEP {i + 1}
+                  </div>
                   <h3 className="mt-1 font-bold text-text-primary">{s.title}</h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{s.desc}</p>
+                  <p className="mt-2 text-sm text-text-muted">{s.desc}</p>
                 </Card>
                 {i < steps.length - 1 && (
                   <ArrowRight className="hidden md:block absolute -right-3 top-12 w-5 h-5 text-teal-400" />
@@ -563,8 +946,16 @@ function HowItWorks() {
 
 function WhyChooseUs() {
   const items = [
-    { icon: BadgeCheck, t: "Verified Listings", d: "Every property reviewed and approved by our team." },
-    { icon: Shield, t: "Secure Communication", d: "Direct, private chats with landlords and agents." },
+    {
+      icon: BadgeCheck,
+      t: "Verified Listings",
+      d: "Every property reviewed and approved by our team.",
+    },
+    {
+      icon: Shield,
+      t: "Secure Communication",
+      d: "Direct, private chats with landlords and agents.",
+    },
     { icon: Zap, t: "Fast Search Engine", d: "Instant filters across thousands of properties." },
     { icon: Wallet, t: "Affordable Pricing", d: "Zero broker commissions, transparent prices." },
     { icon: Globe, t: "Nationwide Coverage", d: "From Dar to Mwanza — listings in every region." },
@@ -574,16 +965,20 @@ function WhyChooseUs() {
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
-      <SectionHeading eyebrow="Why DalaliMkononi" title="Built for Trust & Speed" subtitle="Everything you need to rent, buy, or sell with confidence." />
+      <SectionHeading
+        eyebrow="Why DalaliMkononi"
+        title="Built for Trust & Speed"
+        subtitle="Everything you need to rent, buy, or sell with confidence."
+      />
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {items.map((f, i) => (
           <Reveal key={i} delay={i * 60}>
             <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl hover:border-teal-300 dark:hover:border-teal-800 transition-all">
-              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 flex items-center justify-center text-teal-700 dark:text-teal-400">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 flex items-center justify-center text-primary dark:text-secondary-sky">
                 <f.icon className="w-5 h-5" />
               </div>
               <h3 className="mt-4 font-bold text-text-primary">{f.t}</h3>
-              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{f.d}</p>
+              <p className="mt-1.5 text-sm text-text-muted">{f.d}</p>
             </Card>
           </Reveal>
         ))}
@@ -594,35 +989,74 @@ function WhyChooseUs() {
 
 function AgentsSection() {
   const agents = [
-    { name: "Juma Hassan", role: "Senior Agent · Dar", listings: 42, rating: 4.9, img: "https://i.pravatar.cc/200?img=12" },
-    { name: "Asha Mwinyi", role: "Top Agent · Arusha", listings: 31, rating: 4.8, img: "https://i.pravatar.cc/200?img=47" },
-    { name: "Baraka John", role: "Verified · Mwanza", listings: 28, rating: 4.9, img: "https://i.pravatar.cc/200?img=33" },
-    { name: "Neema Said", role: "Expert · Zanzibar", listings: 36, rating: 5.0, img: "https://i.pravatar.cc/200?img=45" },
+    {
+      name: "Juma Hassan",
+      role: "Senior Agent · Dar",
+      listings: 42,
+      rating: 4.9,
+      img: "https://i.pravatar.cc/200?img=12",
+    },
+    {
+      name: "Asha Mwinyi",
+      role: "Top Agent · Arusha",
+      listings: 31,
+      rating: 4.8,
+      img: "https://i.pravatar.cc/200?img=47",
+    },
+    {
+      name: "Baraka John",
+      role: "Verified · Mwanza",
+      listings: 28,
+      rating: 4.9,
+      img: "https://i.pravatar.cc/200?img=33",
+    },
+    {
+      name: "Neema Said",
+      role: "Expert · Zanzibar",
+      listings: 36,
+      rating: 5.0,
+      img: "https://i.pravatar.cc/200?img=45",
+    },
   ];
   return (
     <section className="bg-slate-100/60 dark:bg-slate-900/40 py-16">
       <div className="max-w-7xl mx-auto px-4">
-        <SectionHeading eyebrow="Our Agents" title="Trusted Real Estate Experts" subtitle="Work with handpicked agents across Tanzania." />
+        <SectionHeading
+          eyebrow="Our Agents"
+          title="Trusted Real Estate Experts"
+          subtitle="Work with handpicked agents across Tanzania."
+        />
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {agents.map((a, i) => (
             <Reveal key={a.name} delay={i * 80}>
               <Card className="p-6 text-center group hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
-                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-teal-500 to-amber-600 opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
+                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-secondary-sky to-accent opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
                 <div className="relative">
                   <div className="relative inline-block">
-                    <img src={a.img} alt={a.name} className="w-20 h-20 rounded-full mx-auto object-cover ring-4 ring-white dark:ring-slate-800 shadow-lg group-hover:scale-105 transition-transform" />
+                    <img
+                      src={a.img}
+                      alt={a.name}
+                      className="w-20 h-20 rounded-full mx-auto object-cover ring-4 ring-white dark:ring-slate-800 shadow-lg group-hover:scale-105 transition-transform"
+                    />
                     <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-800 flex items-center justify-center">
                       <BadgeCheck className="w-3.5 h-3.5 text-white" />
                     </div>
                   </div>
                   <h3 className="mt-4 font-bold text-text-primary">{a.name}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{a.role}</p>
+                  <p className="text-xs text-text-muted">{a.role}</p>
                   <div className="mt-3 flex items-center justify-center gap-1 text-amber-500">
-                    {Array.from({ length: 5 }).map((_, k) => <Star key={k} className={`w-3.5 h-3.5 ${k < Math.round(a.rating) ? "fill-current" : ""}`} />)}
-                    <span className="ml-1 text-xs font-semibold text-slate-700 dark:text-slate-300">{a.rating.toFixed(1)}</span>
+                    {Array.from({ length: 5 }).map((_, k) => (
+                      <Star
+                        key={k}
+                        className={`w-3.5 h-3.5 ${k < Math.round(a.rating) ? "fill-current" : ""}`}
+                      />
+                    ))}
+                    <span className="ml-1 text-xs font-semibold text-text-secondary dark:text-text-muted">
+                      {a.rating.toFixed(1)}
+                    </span>
                   </div>
-                  <div className="mt-3 text-xs text-slate-500">{a.listings} active listings</div>
-                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/30 transition">
+                  <div className="mt-3 text-xs text-text-muted">{a.listings} active listings</div>
+                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-primary dark:text-secondary-sky hover:bg-teal-50 dark:hover:bg-teal-950/30 transition">
                     <Phone className="w-3.5 h-3.5" /> Contact
                   </button>
                 </div>
@@ -637,10 +1071,34 @@ function AgentsSection() {
 
 function TestimonialsSection() {
   const reviews = [
-    { name: "Fatma A.", role: "Tenant · Dar", text: "Found my apartment in Masaki in 3 days. No broker fees, paid rent on M-Pesa. Incredible.", rating: 5, img: "https://i.pravatar.cc/100?img=5" },
-    { name: "David K.", role: "Landlord · Arusha", text: "I list, tenants pay, ledger is automatic. Best property tool I've used in Tanzania.", rating: 5, img: "https://i.pravatar.cc/100?img=14" },
-    { name: "Grace M.", role: "Tenant · Mwanza", text: "Verified listings made me feel safe. The agent was professional and quick to reply.", rating: 5, img: "https://i.pravatar.cc/100?img=22" },
-    { name: "Ibrahim S.", role: "Landlord · Zanzibar", text: "From inquiry to signed lease in one week. The dashboard is beautiful and useful.", rating: 5, img: "https://i.pravatar.cc/100?img=8" },
+    {
+      name: "Fatma A.",
+      role: "Tenant · Dar",
+      text: "Found my apartment in Masaki in 3 days. No broker fees, paid rent on M-Pesa. Incredible.",
+      rating: 5,
+      img: "https://i.pravatar.cc/100?img=5",
+    },
+    {
+      name: "David K.",
+      role: "Landlord · Arusha",
+      text: "I list, tenants pay, ledger is automatic. Best property tool I've used in Tanzania.",
+      rating: 5,
+      img: "https://i.pravatar.cc/100?img=14",
+    },
+    {
+      name: "Grace M.",
+      role: "Tenant · Mwanza",
+      text: "Verified listings made me feel safe. The agent was professional and quick to reply.",
+      rating: 5,
+      img: "https://i.pravatar.cc/100?img=22",
+    },
+    {
+      name: "Ibrahim S.",
+      role: "Landlord · Zanzibar",
+      text: "From inquiry to signed lease in one week. The dashboard is beautiful and useful.",
+      rating: 5,
+      img: "https://i.pravatar.cc/100?img=8",
+    },
   ];
   const [idx, setIdx] = useState(0);
   useEffect(() => {
@@ -649,20 +1107,32 @@ function TestimonialsSection() {
   }, [reviews.length]);
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
-      <SectionHeading eyebrow="Testimonials" title="Loved by Tanzanians" subtitle="Real stories from people who found home through DalaliMkononi." />
+      <SectionHeading
+        eyebrow="Testimonials"
+        title="Loved by Tanzanians"
+        subtitle="Real stories from people who found home through DalaliMkononi."
+      />
       <div className="mt-10 relative max-w-3xl mx-auto">
         <Card className="p-8 md:p-10 relative overflow-hidden">
           <Quote className="absolute top-6 right-6 w-16 h-16 text-teal-100 dark:text-teal-950/40" />
           <div className="relative">
             <div className="flex items-center gap-1 text-amber-500 mb-4">
-              {Array.from({ length: reviews[idx].rating }).map((_, k) => <Star key={k} className="w-4 h-4 fill-current" />)}
+              {Array.from({ length: reviews[idx].rating }).map((_, k) => (
+                <Star key={k} className="w-4 h-4 fill-current" />
+              ))}
             </div>
-            <p className="text-lg md:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">"{reviews[idx].text}"</p>
+            <p className="text-lg md:text-xl text-text-primary leading-relaxed">
+              "{reviews[idx].text}"
+            </p>
             <div className="mt-6 flex items-center gap-3">
-              <img src={reviews[idx].img} alt={reviews[idx].name} className="w-12 h-12 rounded-full object-cover ring-2 ring-teal-500/30" />
+              <img
+                src={reviews[idx].img}
+                alt={reviews[idx].name}
+                className="w-12 h-12 rounded-full object-cover ring-2 ring-teal-500/30"
+              />
               <div>
                 <div className="font-bold text-text-primary">{reviews[idx].name}</div>
-                <div className="text-xs text-slate-500">{reviews[idx].role}</div>
+                <div className="text-xs text-text-muted">{reviews[idx].role}</div>
               </div>
             </div>
           </div>
@@ -685,21 +1155,37 @@ function CTASection({ setView }: { setView: (v: View) => void }) {
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
       <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-700 to-amber-600 p-10 md:p-16 text-white shadow-2xl shadow-teal-700/30">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-700 via-teal-700 to-amber-600 p-10 md:p-16 text-white shadow-2xl shadow-primary/30">
           <div className="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-white/10 blur-3xl" />
           <div className="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-400/20 blur-3xl" />
-          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+              backgroundSize: "32px 32px",
+            }}
+          />
           <div className="relative max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold">
               <Sparkles className="w-3 h-3 text-amber-300" /> Join 50,000+ Tanzanians
             </div>
-            <h2 className="mt-5 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">Ready to find your next property?</h2>
-            <p className="mt-3 text-teal-100 text-lg">Browse verified listings or create a free account to list your property today.</p>
+            <h2 className="mt-5 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight">
+              Ready to find your next property?
+            </h2>
+            <p className="mt-3 text-teal-100 text-lg">
+              Browse verified listings or create a free account to list your property today.
+            </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <button onClick={() => setView("properties")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold shadow-xl hover:-translate-y-0.5 transition-all">
+              <button
+                onClick={() => setView("properties")}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-teal-800 font-semibold shadow-xl hover:-translate-y-0.5 transition-all"
+              >
                 <Search className="w-4 h-4" /> Browse Properties
               </button>
-              <button onClick={() => setView("register")} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 font-semibold hover:bg-white/20 transition">
+              <button
+                onClick={() => setView("register")}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 backdrop-blur border border-white/30 font-semibold hover:bg-white/20 transition"
+              >
                 <UserPlus className="w-4 h-4" /> Create Account
               </button>
             </div>
@@ -717,22 +1203,33 @@ function PropertiesPage() {
   const [type, setType] = useState("");
   const [maxPrice, setMaxPrice] = useState(2000000);
 
-  const filtered = useMemo(() => properties.filter((p) =>
-    (!q || p.location.toLowerCase().includes(q.toLowerCase()) || p.title.toLowerCase().includes(q.toLowerCase())) &&
-    (!type || p.type === type) &&
-    p.price <= maxPrice
-  ), [properties, q, type, maxPrice]);
+  const filtered = useMemo(
+    () =>
+      properties.filter(
+        (p) =>
+          (!q ||
+            p.location.toLowerCase().includes(q.toLowerCase()) ||
+            p.title.toLowerCase().includes(q.toLowerCase())) &&
+          (!type || p.type === type) &&
+          p.price <= maxPrice,
+      ),
+    [properties, q, type, maxPrice],
+  );
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
       <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("browseProperties")}</h1>
       <Card className="mt-6 p-4 grid md:grid-cols-4 gap-3">
         <div className="md:col-span-2">
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("searchLocation")}</label>
+          <label className="text-xs font-medium text-text-muted mb-1 block">
+            {t("searchLocation")}
+          </label>
           <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Masaki, Sinza..." />
         </div>
         <div>
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("propertyType")}</label>
+          <label className="text-xs font-medium text-text-muted mb-1 block">
+            {t("propertyType")}
+          </label>
           <Select value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">{t("allTypes")}</option>
             <option value="apartment">{t("apartment")}</option>
@@ -741,14 +1238,30 @@ function PropertiesPage() {
           </Select>
         </div>
         <div>
-          <label className="text-xs font-medium text-slate-600 dark:text-slate-400 mb-1 block">{t("budget")}: {formatTsh(maxPrice)}</label>
-          <input type="range" min={100000} max={2000000} step={50000} value={maxPrice} onChange={(e) => setMaxPrice(+e.target.value)} className="w-full accent-teal-700" />
+          <label className="text-xs font-medium text-text-muted mb-1 block">
+            {t("budget")}: {formatTsh(maxPrice)}
+          </label>
+          <input
+            type="range"
+            min={100000}
+            max={2000000}
+            step={50000}
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(+e.target.value)}
+            className="w-full accent-teal-700"
+          />
         </div>
       </Card>
 
       <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filtered.map((p) => <PropertyCard key={p.id} property={p} onClick={() => openProperty(p.id)} />)}
-        {filtered.length === 0 && <div className="col-span-full text-center py-12 text-slate-500">No properties match your filters.</div>}
+        {filtered.map((p) => (
+          <PropertyCard key={p.id} property={p} onClick={() => openProperty(p.id)} />
+        ))}
+        {filtered.length === 0 && (
+          <div className="col-span-full text-center py-12 text-text-muted">
+            No properties match your filters.
+          </div>
+        )}
       </div>
     </div>
   );
@@ -757,21 +1270,46 @@ function PropertiesPage() {
 function PropertyCard({ property, onClick }: { property: Property; onClick: () => void }) {
   const { t } = useApp();
   return (
-    <Card className="overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer group" >
-      <div onClick={onClick} className="relative aspect-[4/3] overflow-hidden bg-slate-100 dark:bg-slate-800">
-        <img src={property.image} alt={property.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-        {property.verified && <div className="absolute top-3 left-3"><Badge color="green"><BadgeCheck className="w-3 h-3" />{t("verified")}</Badge></div>}
-        <div className="absolute top-3 right-3"><Badge color="indigo">{t(property.type)}</Badge></div>
+    <Card className="overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300 cursor-pointer group">
+      <div
+        onClick={onClick}
+        className="relative aspect-[4/3] overflow-hidden bg-bg-section dark:bg-card"
+      >
+        <img
+          src={property.image}
+          alt={property.title}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        />
+        {property.verified && (
+          <div className="absolute top-3 left-3">
+            <Badge color="green">
+              <BadgeCheck className="w-3 h-3" />
+              {t("verified")}
+            </Badge>
+          </div>
+        )}
+        <div className="absolute top-3 right-3">
+          <Badge color="indigo">{t(property.type)}</Badge>
+        </div>
       </div>
       <div className="p-4" onClick={onClick}>
         <h3 className="font-semibold text-text-primary">{property.title}</h3>
-        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-3 h-3" />{property.location}</p>
+        <p className="mt-1 text-sm text-text-muted flex items-center gap-1">
+          <MapPin className="w-3 h-3" />
+          {property.location}
+        </p>
         <div className="mt-3 flex items-baseline gap-1">
-          <span className="text-xl font-bold text-teal-700 dark:text-teal-400">{formatTsh(property.price)}</span>
-          <span className="text-xs text-slate-500">{t("perMonth")}</span>
+          <span className="text-xl font-bold text-primary dark:text-secondary-sky">
+            {formatTsh(property.price)}
+          </span>
+          <span className="text-xs text-text-muted">{t("perMonth")}</span>
         </div>
         <div className="mt-3 flex flex-wrap gap-1">
-          {property.amenities.slice(0, 3).map((a) => <Badge key={a} color="indigo">{t(a as any)}</Badge>)}
+          {property.amenities.slice(0, 3).map((a) => (
+            <Badge key={a} color="indigo">
+              {t(a as TKey)}
+            </Badge>
+          ))}
         </div>
       </div>
     </Card>
@@ -787,39 +1325,78 @@ function PropertyDetails() {
   const [bookOpen, setBookOpen] = useState(false);
   if (!property) return null;
   const images = property.images ?? [property.image];
-  const amenityIcons: Record<string, any> = { waterAvailable: Droplet, subMeter: Zap, parking: Car, security: Shield };
+  const amenityIcons: Record<string, React.ComponentType<{ className?: string }>> = {
+    waterAvailable: Droplet,
+    subMeter: Zap,
+    parking: Car,
+    security: Shield,
+  };
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
-      <button onClick={() => setView("properties")} className="text-sm text-teal-700 hover:underline flex items-center gap-1 mb-4"><ChevronLeft className="w-4 h-4" />{t("properties")}</button>
+      <button
+        onClick={() => setView("properties")}
+        className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
+      >
+        <ChevronLeft className="w-4 h-4" />
+        {t("properties")}
+      </button>
       <Card className="overflow-hidden">
-        <div className="relative aspect-[16/9] bg-slate-100 dark:bg-slate-800">
+        <div className="relative aspect-[16/9] bg-bg-section dark:bg-card">
           <img src={images[imgIdx]} alt={property.title} className="w-full h-full object-cover" />
           {images.length > 1 && (
             <>
-              <button onClick={() => setImgIdx((i) => (i - 1 + images.length) % images.length)} className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"><ChevronLeft className="w-5 h-5" /></button>
-              <button onClick={() => setImgIdx((i) => (i + 1) % images.length)} className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"><ChevronRight className="w-5 h-5" /></button>
+              <button
+                onClick={() => setImgIdx((i) => (i - 1 + images.length) % images.length)}
+                className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => setImgIdx((i) => (i + 1) % images.length)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
-                {images.map((_, i) => <button key={i} onClick={() => setImgIdx(i)} className={`w-2 h-2 rounded-full ${i === imgIdx ? "bg-white" : "bg-white/50"}`} />)}
+                {images.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setImgIdx(i)}
+                    className={`w-2 h-2 rounded-full ${i === imgIdx ? "bg-white" : "bg-white/50"}`}
+                  />
+                ))}
               </div>
             </>
           )}
-          {property.verified && <div className="absolute top-4 left-4"><Badge color="green"><BadgeCheck className="w-3 h-3" />{t("verified")}</Badge></div>}
+          {property.verified && (
+            <div className="absolute top-4 left-4">
+              <Badge color="green">
+                <BadgeCheck className="w-3 h-3" />
+                {t("verified")}
+              </Badge>
+            </div>
+          )}
         </div>
         <div className="p-6">
           <div className="flex items-start justify-between flex-wrap gap-4">
             <div>
               <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{property.title}</h1>
-              <p className="mt-1 text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin className="w-4 h-4" />{property.location}</p>
+              <p className="mt-1 text-text-muted flex items-center gap-1">
+                <MapPin className="w-4 h-4" />
+                {property.location}
+              </p>
             </div>
             <div className="text-right">
-              <div className="text-3xl font-bold text-teal-700 dark:text-teal-400">{formatTsh(property.price)}</div>
-              <div className="text-xs text-slate-500">{t("perMonth")}</div>
+              <div className="text-3xl font-bold text-primary dark:text-secondary-sky">
+                {formatTsh(property.price)}
+              </div>
+              <div className="text-xs text-text-muted">{t("perMonth")}</div>
             </div>
           </div>
           <div className="mt-6">
             <h3 className="font-semibold text-text-primary">{t("description")}</h3>
-            <p className="mt-2 text-slate-600 dark:text-slate-300">{property.description}</p>
+            <p className="mt-2 text-text-secondary">{property.description}</p>
           </div>
           <div className="mt-6">
             <h3 className="font-semibold text-text-primary">{t("amenities")}</h3>
@@ -827,17 +1404,26 @@ function PropertyDetails() {
               {property.amenities.map((a) => {
                 const Icon = amenityIcons[a] ?? CheckCircle2;
                 return (
-                  <div key={a} className="flex items-center gap-2 p-3 rounded-lg bg-slate-50 dark:bg-slate-800">
-                    <Icon className="w-5 h-5 text-teal-700" />
-                    <span className="text-sm text-slate-700 dark:text-slate-200">{t(a as any)}</span>
+                  <div
+                    key={a}
+                    className="flex items-center gap-2 p-3 rounded-lg bg-bg-section dark:bg-card"
+                  >
+                    <Icon className="w-5 h-5 text-primary" />
+                    <span className="text-sm text-text-secondary">{t(a as TKey)}</span>
                   </div>
                 );
               })}
             </div>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button onClick={() => setBookOpen(true)}><Calendar className="w-4 h-4" />{t("bookViewing")}</Button>
-            <Button variant="outline" onClick={() => setContactOpen(true)}><Phone className="w-4 h-4" />{t("contactLandlord")}</Button>
+            <Button onClick={() => setBookOpen(true)}>
+              <Calendar className="w-4 h-4" />
+              {t("bookViewing")}
+            </Button>
+            <Button variant="outline" onClick={() => setContactOpen(true)}>
+              <Phone className="w-4 h-4" />
+              {t("contactLandlord")}
+            </Button>
           </div>
         </div>
       </Card>
@@ -848,25 +1434,64 @@ function PropertyDetails() {
   );
 }
 
-function ContactModal({ open, onClose, property }: { open: boolean; onClose: () => void; property: Property }) {
+function ContactModal({
+  open,
+  onClose,
+  property,
+}: {
+  open: boolean;
+  onClose: () => void;
+  property: Property;
+}) {
   const { t } = useApp();
   const [sent, setSent] = useState(false);
   return (
-    <Modal open={open} onClose={() => { setSent(false); onClose(); }} title={t("contactLandlord")}>
+    <Modal
+      open={open}
+      onClose={() => {
+        setSent(false);
+        onClose();
+      }}
+      title={t("contactLandlord")}
+    >
       {sent ? (
         <div className="text-center py-6">
           <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
           <p className="mt-3 font-medium text-text-primary">{t("sendMessage")} ✓</p>
-          <p className="mt-1 text-sm text-slate-500">{property.landlordName} · {property.landlordPhone}</p>
+          <p className="mt-1 text-sm text-text-muted">
+            {property.landlordName} · {property.landlordPhone}
+          </p>
         </div>
       ) : (
-        <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-3">
-          <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourName")}</label><Input required /></div>
-          <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourPhone")}</label><Input required type="tel" /></div>
-          <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("yourMessage")}</label>
-            <textarea required rows={3} className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSent(true);
+          }}
+          className="space-y-3"
+        >
+          <div>
+            <label className="text-xs text-text-muted">{t("yourName")}</label>
+            <Input required />
           </div>
-          <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={onClose}>{t("cancel")}</Button><Button type="submit">{t("sendMessage")}</Button></div>
+          <div>
+            <label className="text-xs text-text-muted">{t("yourPhone")}</label>
+            <Input required type="tel" />
+          </div>
+          <div>
+            <label className="text-xs text-text-muted">{t("yourMessage")}</label>
+            <textarea
+              required
+              rows={3}
+              className="w-full px-3 py-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" type="button" onClick={onClose}>
+              {t("cancel")}
+            </Button>
+            <Button type="submit">{t("sendMessage")}</Button>
+          </div>
         </form>
       )}
     </Modal>
@@ -878,16 +1503,40 @@ function BookViewingModal({ open, onClose }: { open: boolean; onClose: () => voi
   const [date, setDate] = useState("");
   const [done, setDone] = useState(false);
   return (
-    <Modal open={open} onClose={() => { setDone(false); onClose(); }} title={t("bookViewing")}>
+    <Modal
+      open={open}
+      onClose={() => {
+        setDone(false);
+        onClose();
+      }}
+      title={t("bookViewing")}
+    >
       {done ? (
         <div className="text-center py-6">
           <CheckCircle2 className="w-14 h-14 text-emerald-500 mx-auto" />
           <p className="mt-3 font-medium text-text-primary">Booked for {date}</p>
         </div>
       ) : (
-        <form onSubmit={(e) => { e.preventDefault(); setDone(true); }} className="space-y-3">
-          <Input type="date" required value={date} onChange={(e) => setDate(e.target.value)} min={new Date().toISOString().slice(0, 10)} />
-          <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={onClose}>{t("cancel")}</Button><Button type="submit">{t("save")}</Button></div>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            setDone(true);
+          }}
+          className="space-y-3"
+        >
+          <Input
+            type="date"
+            required
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            min={new Date().toISOString().slice(0, 10)}
+          />
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" type="button" onClick={onClose}>
+              {t("cancel")}
+            </Button>
+            <Button type="submit">{t("save")}</Button>
+          </div>
         </form>
       )}
     </Modal>
@@ -902,15 +1551,27 @@ function Dashboard() {
   return <TenantDashboard />;
 }
 
-function MetricCard({ icon: Icon, label, value, color }: { icon: any; label: string; value: string; color: string }) {
+function MetricCard({
+  icon: Icon,
+  label,
+  value,
+  color,
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+  label: string;
+  value: string;
+  color: string;
+}) {
   return (
     <Card className="p-5 hover:-translate-y-0.5 transition-transform">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-xs uppercase tracking-wide text-slate-500 dark:text-slate-400">{label}</p>
+          <p className="text-xs uppercase tracking-wide text-text-muted">{label}</p>
           <p className="mt-2 text-2xl font-bold text-text-primary">{value}</p>
         </div>
-        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}><Icon className="w-6 h-6" /></div>
+        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
+          <Icon className="w-6 h-6" />
+        </div>
       </div>
     </Card>
   );
@@ -928,31 +1589,63 @@ function LandlordDashboard() {
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("landlord")} {t("dashboard")}</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm">Karibu Juma Hassan</p>
+        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">
+          {t("landlord")} {t("dashboard")}
+        </h1>
+        <p className="text-text-muted text-sm">Karibu Juma Hassan</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard icon={TrendingUp} label={t("totalRevenue")} value={formatTsh(revenue)} color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30" />
-        <MetricCard icon={Users} label={t("activeTenants")} value={String(active)} color="bg-teal-100 text-teal-700 dark:bg-teal-950/30" />
-        <MetricCard icon={DoorOpen} label={t("vacantUnits")} value={String(vacant)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
-        <MetricCard icon={AlertCircle} label={t("overduePayments")} value={String(overdue)} color="bg-red-100 text-red-600 dark:bg-red-900/30" />
+        <MetricCard
+          icon={TrendingUp}
+          label={t("totalRevenue")}
+          value={formatTsh(revenue)}
+          color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30"
+        />
+        <MetricCard
+          icon={Users}
+          label={t("activeTenants")}
+          value={String(active)}
+          color="bg-teal-100 text-primary dark:bg-teal-950/30"
+        />
+        <MetricCard
+          icon={DoorOpen}
+          label={t("vacantUnits")}
+          value={String(vacant)}
+          color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
+        />
+        <MetricCard
+          icon={AlertCircle}
+          label={t("overduePayments")}
+          value={String(overdue)}
+          color="bg-red-100 text-red-600 dark:bg-red-900/30"
+        />
       </div>
 
       <Card className="p-5">
         <div className="flex items-center justify-between mb-4">
           <h2 className="font-semibold text-text-primary">{t("myProperties")}</h2>
-          <Button onClick={() => setAddOpen(true)}><Plus className="w-4 h-4" />{t("addProperty")}</Button>
+          <Button onClick={() => setAddOpen(true)}>
+            <Plus className="w-4 h-4" />
+            {t("addProperty")}
+          </Button>
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {myProps.map((p) => (
-            <div key={p.id} className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden">
+            <div
+              key={p.id}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden"
+            >
               <img src={p.image} className="w-full h-32 object-cover" alt={p.title} />
               <div className="p-3">
                 <p className="font-medium text-sm text-text-primary truncate">{p.title}</p>
-                <p className="text-xs text-slate-500">{p.location}</p>
+                <p className="text-xs text-text-muted">{p.location}</p>
                 <div className="mt-2 flex items-center justify-between">
-                  <span className="text-sm font-semibold text-teal-700">{formatTsh(p.price)}</span>
-                  {p.vacant ? <Badge color="amber">Vacant</Badge> : <Badge color="green">Occupied</Badge>}
+                  <span className="text-sm font-semibold text-primary">{formatTsh(p.price)}</span>
+                  {p.vacant ? (
+                    <Badge color="amber">Vacant</Badge>
+                  ) : (
+                    <Badge color="green">Occupied</Badge>
+                  )}
                 </div>
               </div>
             </div>
@@ -965,7 +1658,7 @@ function LandlordDashboard() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-xs uppercase text-slate-500 border-b border-slate-200 dark:border-slate-700">
+              <tr className="text-left text-xs uppercase text-text-muted border-b border-slate-200 dark:border-slate-700">
                 <th className="py-2 pr-3">{t("tenantName")}</th>
                 <th className="py-2 pr-3">{t("unit")}</th>
                 <th className="py-2 pr-3">{t("rentCycle")}</th>
@@ -977,14 +1670,24 @@ function LandlordDashboard() {
             </thead>
             <tbody>
               {invoices.map((i) => (
-                <tr key={i.id} className="border-b border-slate-100 dark:border-slate-800">
+                <tr key={i.id} className="border-b border-border dark:border-border">
                   <td className="py-3 pr-3 text-text-primary">{i.tenantName}</td>
-                  <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.unit}</td>
-                  <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.cycle}</td>
-                  <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{i.dueDate}</td>
-                  <td className="py-3 pr-3 text-slate-600 dark:text-slate-300">{formatTsh(i.amount)}</td>
-                  <td className="py-3 pr-3"><StatusBadge status={i.status} /></td>
-                  <td className="py-3"><Button variant="outline" className="!py-1 !text-xs" onClick={() => addInvoice(i.tenantName, i.unit, i.amount)}>{t("generateInvoice")}</Button></td>
+                  <td className="py-3 pr-3 text-text-secondary">{i.unit}</td>
+                  <td className="py-3 pr-3 text-text-secondary">{i.cycle}</td>
+                  <td className="py-3 pr-3 text-text-secondary">{i.dueDate}</td>
+                  <td className="py-3 pr-3 text-text-secondary">{formatTsh(i.amount)}</td>
+                  <td className="py-3 pr-3">
+                    <StatusBadge status={i.status} />
+                  </td>
+                  <td className="py-3">
+                    <Button
+                      variant="outline"
+                      className="!py-1 !text-xs"
+                      onClick={() => addInvoice(i.tenantName, i.unit, i.amount)}
+                    >
+                      {t("generateInvoice")}
+                    </Button>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -992,38 +1695,123 @@ function LandlordDashboard() {
         </div>
       </Card>
 
-      <AddPropertyModal open={addOpen} onClose={() => setAddOpen(false)} onAdd={(p) => { addProperty(p); setAddOpen(false); }} />
+      <AddPropertyModal
+        open={addOpen}
+        onClose={() => setAddOpen(false)}
+        onAdd={(p) => {
+          addProperty(p);
+          setAddOpen(false);
+        }}
+      />
     </div>
   );
 }
 
 function StatusBadge({ status }: { status: Invoice["status"] }) {
   const { t } = useApp();
-  if (status === "paid") return <Badge color="green"><CheckCircle2 className="w-3 h-3" />{t("paid")}</Badge>;
-  if (status === "overdue") return <Badge color="red"><AlertCircle className="w-3 h-3" />{t("overdue")}</Badge>;
-  return <Badge color="amber"><Clock className="w-3 h-3" />{t("pending")}</Badge>;
+  if (status === "paid")
+    return (
+      <Badge color="green">
+        <CheckCircle2 className="w-3 h-3" />
+        {t("paid")}
+      </Badge>
+    );
+  if (status === "overdue")
+    return (
+      <Badge color="red">
+        <AlertCircle className="w-3 h-3" />
+        {t("overdue")}
+      </Badge>
+    );
+  return (
+    <Badge color="amber">
+      <Clock className="w-3 h-3" />
+      {t("pending")}
+    </Badge>
+  );
 }
 
-function AddPropertyModal({ open, onClose, onAdd }: { open: boolean; onClose: () => void; onAdd: (p: any) => void }) {
+function AddPropertyModal({
+  open,
+  onClose,
+  onAdd,
+}: {
+  open: boolean;
+  onClose: () => void;
+  onAdd: (
+    p: Omit<
+      Property,
+      "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant"
+    >,
+  ) => void;
+}) {
   const { t } = useApp();
-  const [form, setForm] = useState({ title: "", price: 300000, location: "", type: "apartment", image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800" });
+  const [form, setForm] = useState({
+    title: "",
+    price: 300000,
+    location: "",
+    type: "apartment" as "apartment" | "room" | "commercial",
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
+  });
   return (
     <Modal open={open} onClose={onClose} title={t("addProperty")}>
-      <form onSubmit={(e) => { e.preventDefault(); onAdd({ ...form, amenities: ["waterAvailable", "subMeter"], description: form.title }); }} className="space-y-3">
-        <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("title")}</label><Input required value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} /></div>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          onAdd({ ...form, amenities: ["waterAvailable", "subMeter"], description: form.title });
+        }}
+        className="space-y-3"
+      >
+        <div>
+          <label className="text-xs text-text-muted">{t("title")}</label>
+          <Input
+            required
+            value={form.title}
+            onChange={(e) => setForm({ ...form, title: e.target.value })}
+          />
+        </div>
         <div className="grid grid-cols-2 gap-3">
-          <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("price")}</label><Input required type="number" value={form.price} onChange={(e) => setForm({ ...form, price: +e.target.value })} /></div>
-          <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("propertyType")}</label>
-            <Select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+          <div>
+            <label className="text-xs text-text-muted">{t("price")}</label>
+            <Input
+              required
+              type="number"
+              value={form.price}
+              onChange={(e) => setForm({ ...form, price: +e.target.value })}
+            />
+          </div>
+          <div>
+            <label className="text-xs text-text-muted">{t("propertyType")}</label>
+            <Select
+              value={form.type}
+              onChange={(e) =>
+                setForm({ ...form, type: e.target.value as "apartment" | "room" | "commercial" })
+              }
+            >
               <option value="apartment">{t("apartment")}</option>
               <option value="room">{t("room")}</option>
               <option value="commercial">{t("commercial")}</option>
             </Select>
           </div>
         </div>
-        <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("location")}</label><Input required value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} /></div>
-        <div><label className="text-xs text-slate-600 dark:text-slate-400">{t("imageUrl")}</label><Input value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} /></div>
-        <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={onClose}>{t("cancel")}</Button><Button type="submit">{t("save")}</Button></div>
+        <div>
+          <label className="text-xs text-text-muted">{t("location")}</label>
+          <Input
+            required
+            value={form.location}
+            onChange={(e) => setForm({ ...form, location: e.target.value })}
+          />
+        </div>
+        <div>
+          <label className="text-xs text-text-muted">{t("imageUrl")}</label>
+          <Input value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })} />
+        </div>
+        <div className="flex justify-end gap-2">
+          <Button variant="outline" type="button" onClick={onClose}>
+            {t("cancel")}
+          </Button>
+          <Button type="submit">{t("save")}</Button>
+        </div>
       </form>
     </Modal>
   );
@@ -1039,28 +1827,39 @@ function TenantDashboard() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
       <div>
-        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("tenant")} {t("dashboard")}</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm">Karibu Asha Mwinyi</p>
+        <h1 className="text-2xl md:text-3xl font-bold text-text-primary">
+          {t("tenant")} {t("dashboard")}
+        </h1>
+        <p className="text-text-muted text-sm">Karibu Asha Mwinyi</p>
       </div>
 
       {activeProp && (
         <Card className="overflow-hidden">
           <div className="md:flex">
-            <img src={activeProp.image} alt={activeProp.title} className="md:w-64 h-48 md:h-auto w-full object-cover" />
+            <img
+              src={activeProp.image}
+              alt={activeProp.title}
+              className="md:w-64 h-48 md:h-auto w-full object-cover"
+            />
             <div className="p-5 flex-1">
-              <p className="text-xs uppercase tracking-wide text-teal-700 font-semibold">{t("activeTenancy")}</p>
+              <p className="text-xs uppercase tracking-wide text-primary font-semibold">
+                {t("activeTenancy")}
+              </p>
               <h2 className="mt-1 text-xl font-bold text-text-primary">{activeProp.title}</h2>
-              <p className="text-sm text-slate-500 flex items-center gap-1 mt-1"><MapPin className="w-3 h-3" />{activeProp.location}</p>
+              <p className="text-sm text-text-muted flex items-center gap-1 mt-1">
+                <MapPin className="w-3 h-3" />
+                {activeProp.location}
+              </p>
               <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-xs text-slate-500">{t("landlordContact")}</p>
+                  <p className="text-xs text-text-muted">{t("landlordContact")}</p>
                   <p className="font-medium text-text-primary">{activeProp.landlordName}</p>
-                  <p className="text-slate-600 dark:text-slate-300">{activeProp.landlordPhone}</p>
+                  <p className="text-text-secondary">{activeProp.landlordPhone}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-slate-500">{t("contractDuration")}</p>
+                  <p className="text-xs text-text-muted">{t("contractDuration")}</p>
                   <p className="font-medium text-text-primary">12 months</p>
-                  <p className="text-slate-600 dark:text-slate-300">Jan 2026 – Dec 2026</p>
+                  <p className="text-text-secondary">Jan 2026 – Dec 2026</p>
                 </div>
               </div>
             </div>
@@ -1072,14 +1871,26 @@ function TenantDashboard() {
         <h2 className="font-semibold text-text-primary mb-4">{t("invoices")}</h2>
         <div className="space-y-3">
           {myInvoices.map((i) => (
-            <div key={i.id} className="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+            <div
+              key={i.id}
+              className="flex items-center justify-between p-4 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition"
+            >
               <div>
-                <p className="font-medium text-text-primary">{i.propertyTitle} — {i.unit}</p>
-                <p className="text-xs text-slate-500">Due {i.dueDate} · {formatTsh(i.amount)}</p>
+                <p className="font-medium text-text-primary">
+                  {i.propertyTitle} — {i.unit}
+                </p>
+                <p className="text-xs text-text-muted">
+                  Due {i.dueDate} · {formatTsh(i.amount)}
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <StatusBadge status={i.status} />
-                {i.status !== "paid" && <Button onClick={() => setPayInvoice(i)}><Smartphone className="w-4 h-4" />{t("payWithPhone")}</Button>}
+                {i.status !== "paid" && (
+                  <Button onClick={() => setPayInvoice(i)}>
+                    <Smartphone className="w-4 h-4" />
+                    {t("payWithPhone")}
+                  </Button>
+                )}
               </div>
             </div>
           ))}
@@ -1099,17 +1910,28 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const reset = () => { setProvider(""); setPhone(""); setError(""); setLoading(false); setSuccess(false); };
-  const close = () => { reset(); onClose(); };
+  const reset = () => {
+    setProvider("");
+    setPhone("");
+    setError("");
+    setLoading(false);
+    setSuccess(false);
+  };
+  const close = () => {
+    reset();
+    onClose();
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (!provider) return setError(t("requiredField"));
     if (!/^0[67]\d{8}$/.test(phone)) return setError(t("invalidPhone"));
-    setError(""); setLoading(true);
+    setError("");
+    setLoading(true);
     setTimeout(() => {
       if (invoice) payInvoice(invoice.id);
-      setLoading(false); setSuccess(true);
+      setLoading(false);
+      setSuccess(true);
       setTimeout(close, 1800);
     }, 3000);
   };
@@ -1129,33 +1951,67 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
             <CheckCircle2 className="w-12 h-12 text-emerald-600" />
           </div>
           <p className="mt-4 text-lg font-semibold text-text-primary">{t("paymentSuccess")}</p>
-          <p className="mt-1 text-sm text-slate-500">{invoice && formatTsh(invoice.amount)}</p>
+          <p className="mt-1 text-sm text-text-muted">{invoice && formatTsh(invoice.amount)}</p>
         </div>
       ) : loading ? (
         <div className="text-center py-10">
-          <Loader2 className="w-12 h-12 text-teal-700 mx-auto animate-spin" />
-          <p className="mt-4 text-slate-700 dark:text-slate-200">{t("waitingPin")}</p>
+          <Loader2 className="w-12 h-12 text-primary mx-auto animate-spin" />
+          <p className="mt-4 text-text-secondary">{t("waitingPin")}</p>
         </div>
       ) : (
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t("selectProvider")}</p>
+            <p className="text-sm font-medium text-text-secondary dark:text-text-muted mb-2">
+              {t("selectProvider")}
+            </p>
             <div className="grid grid-cols-2 gap-2">
               {providers.map((p) => (
-                <button type="button" key={p.id} onClick={() => setProvider(p.id)} className={`p-3 rounded-lg border-2 transition flex items-center gap-2 ${provider === p.id ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
-                  <div className={`w-8 h-8 rounded-full ${p.color} flex items-center justify-center text-white text-xs font-bold`}>{p.name.charAt(0)}</div>
+                <button
+                  type="button"
+                  key={p.id}
+                  onClick={() => setProvider(p.id)}
+                  className={`p-3 rounded-lg border-2 transition flex items-center gap-2 ${provider === p.id ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}
+                >
+                  <div
+                    className={`w-8 h-8 rounded-full ${p.color} flex items-center justify-center text-white text-xs font-bold`}
+                  >
+                    {p.name.charAt(0)}
+                  </div>
                   <span className="text-sm font-medium text-text-primary">{p.name}</span>
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 block">{t("enterPhone")}</label>
-            <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="0712345678" inputMode="numeric" maxLength={10} />
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1 block">
+              {t("enterPhone")}
+            </label>
+            <Input
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="0712345678"
+              inputMode="numeric"
+              maxLength={10}
+            />
           </div>
-          {error && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2"><AlertCircle className="w-4 h-4" />{error}</div>}
-          {invoice && <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800 flex justify-between text-sm"><span className="text-slate-600 dark:text-slate-400">Amount</span><span className="font-semibold text-text-primary">{formatTsh(invoice.amount)}</span></div>}
-          <div className="flex justify-end gap-2"><Button variant="outline" type="button" onClick={close}>{t("cancel")}</Button><Button type="submit">{t("pay")}</Button></div>
+          {error && (
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2">
+              <AlertCircle className="w-4 h-4" />
+              {error}
+            </div>
+          )}
+          {invoice && (
+            <div className="p-3 rounded-lg bg-bg-section dark:bg-card flex justify-between text-sm">
+              <span className="text-text-muted">Amount</span>
+              <span className="font-semibold text-text-primary">{formatTsh(invoice.amount)}</span>
+            </div>
+          )}
+          <div className="flex justify-end gap-2">
+            <Button variant="outline" type="button" onClick={close}>
+              {t("cancel")}
+            </Button>
+            <Button type="submit">{t("pay")}</Button>
+          </div>
         </form>
       )}
     </Modal>
@@ -1165,18 +2021,40 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
 /* ---------- Admin ---------- */
 function AdminDashboard() {
   const { t, properties, invoices } = useApp();
-  const totalPayments = invoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
+  const totalPayments = invoices
+    .filter((i) => i.status === "paid")
+    .reduce((s, i) => s + i.amount, 0);
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 space-y-8">
       <div>
         <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("systemOverview")}</h1>
-        <p className="text-slate-500 dark:text-slate-400 text-sm">{t("admin")}</p>
+        <p className="text-text-muted text-sm">{t("admin")}</p>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard icon={Users} label={t("totalUsers")} value="248" color="bg-teal-100 text-teal-700 dark:bg-teal-950/30" />
-        <MetricCard icon={Building2} label={t("totalProperties")} value={String(properties.length)} color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30" />
-        <MetricCard icon={Wallet} label={t("totalPayments")} value={formatTsh(totalPayments)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
-        <MetricCard icon={BadgeCheck} label={t("verified")} value={String(properties.filter((p) => p.verified).length)} color="bg-amber-100 text-amber-600 dark:bg-amber-900/30" />
+        <MetricCard
+          icon={Users}
+          label={t("totalUsers")}
+          value="248"
+          color="bg-teal-100 text-primary dark:bg-teal-950/30"
+        />
+        <MetricCard
+          icon={Building2}
+          label={t("totalProperties")}
+          value={String(properties.length)}
+          color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30"
+        />
+        <MetricCard
+          icon={Wallet}
+          label={t("totalPayments")}
+          value={formatTsh(totalPayments)}
+          color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
+        />
+        <MetricCard
+          icon={BadgeCheck}
+          label={t("verified")}
+          value={String(properties.filter((p) => p.verified).length)}
+          color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
+        />
       </div>
       <Card className="p-5">
         <h2 className="font-semibold text-text-primary mb-4">{t("recentActivity")}</h2>
@@ -1185,10 +2063,12 @@ function AdminDashboard() {
             <li key={i.id} className="py-3 flex items-center justify-between text-sm">
               <div>
                 <p className="font-medium text-text-primary">{i.tenantName}</p>
-                <p className="text-xs text-slate-500">{i.propertyTitle} · {i.unit}</p>
+                <p className="text-xs text-text-muted">
+                  {i.propertyTitle} · {i.unit}
+                </p>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-slate-600 dark:text-slate-300">{formatTsh(i.amount)}</span>
+                <span className="text-text-secondary">{formatTsh(i.amount)}</span>
                 <StatusBadge status={i.status} />
               </div>
             </li>
@@ -1210,21 +2090,53 @@ function Footer() {
   ];
   return (
     <footer className="relative mt-20 bg-slate-900 text-slate-300 overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "28px 28px" }} />
+      <div
+        className="absolute inset-0 opacity-[0.04]"
+        style={{
+          backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+          backgroundSize: "28px 28px",
+        }}
+      />
       <div className="absolute -top-40 left-1/4 w-96 h-96 rounded-full bg-teal-700/20 blur-3xl" />
       <div className="relative max-w-7xl mx-auto px-4 py-14">
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2 font-bold text-xl text-white">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-500 to-amber-600 flex items-center justify-center"><Home className="w-4 h-4" /></div>
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-secondary-sky to-accent flex items-center justify-center">
+                <Home className="w-4 h-4" />
+              </div>
               DalaliMkononi
             </div>
-            <p className="mt-4 text-sm max-w-xs">{t("footerTagline")} Tanzania's modern digital property marketplace.</p>
-            <form onSubmit={(e) => { e.preventDefault(); if (email) { toast.success("Subscribed!"); setEmail(""); } }} className="mt-6 max-w-sm">
-              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">Newsletter</label>
+            <p className="mt-4 text-sm max-w-xs">
+              {t("footerTagline")} Tanzania's modern digital property marketplace.
+            </p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (email) {
+                  toast.success("Subscribed!");
+                  setEmail("");
+                }
+              }}
+              className="mt-6 max-w-sm"
+            >
+              <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Newsletter
+              </label>
               <div className="mt-2 flex gap-2">
-                <input value={email} onChange={(e) => setEmail(e.target.value)} type="email" placeholder="you@example.com" className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-500" />
-                <button type="submit" className="px-4 rounded-lg bg-gradient-to-r from-teal-500 to-amber-600 text-white font-semibold text-sm hover:from-teal-700 hover:to-teal-800 transition"><Send className="w-4 h-4" /></button>
+                <input
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  type="email"
+                  placeholder="you@example.com"
+                  className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-sm text-white placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+                <button
+                  type="submit"
+                  className="px-4 rounded-lg bg-gradient-to-r from-secondary-sky to-accent text-white font-semibold text-sm hover:from-teal-700 hover:to-teal-800 transition"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
               </div>
             </form>
             <div className="mt-5 flex gap-2">
@@ -1233,7 +2145,12 @@ function Footer() {
                 { Icon: Instagram, label: "Instagram" },
                 { Icon: Linkedin, label: "LinkedIn" },
               ].map(({ Icon, label }) => (
-                <a key={label} href="#" title={label} className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-teal-700 flex items-center justify-center transition-colors">
+                <a
+                  key={label}
+                  href="#"
+                  title={label}
+                  className="w-9 h-9 rounded-lg bg-slate-800 hover:bg-teal-700 flex items-center justify-center transition-colors"
+                >
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
@@ -1244,7 +2161,11 @@ function Footer() {
               <h4 className="text-sm font-bold text-white uppercase tracking-wider">{s.title}</h4>
               <ul className="mt-4 space-y-2 text-sm">
                 {s.links.map((l) => (
-                  <li key={l}><a href="#" className="hover:text-white transition-colors">{l}</a></li>
+                  <li key={l}>
+                    <a href="#" className="hover:text-white transition-colors">
+                      {l}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </div>
@@ -1252,18 +2173,45 @@ function Footer() {
           <div>
             <h4 className="text-sm font-bold text-white uppercase tracking-wider">Account</h4>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><button onClick={() => setView("login")} className="hover:text-white transition-colors">Login</button></li>
-              <li><button onClick={() => setView("register")} className="hover:text-white transition-colors">Register</button></li>
-              <li><button onClick={() => setView("dashboard")} className="hover:text-white transition-colors">My Account</button></li>
+              <li>
+                <button
+                  onClick={() => setView("login")}
+                  className="hover:text-white transition-colors"
+                >
+                  Login
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setView("register")}
+                  className="hover:text-white transition-colors"
+                >
+                  Register
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setView("dashboard")}
+                  className="hover:text-white transition-colors"
+                >
+                  My Account
+                </button>
+              </li>
             </ul>
           </div>
         </div>
-        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-text-muted">
           <p>© 2026 DalaliMkononi. All rights reserved.</p>
           <div className="flex gap-5">
-            <a href="#" className="hover:text-white">Privacy</a>
-            <a href="#" className="hover:text-white">Terms</a>
-            <a href="#" className="hover:text-white">Cookies</a>
+            <a href="#" className="hover:text-white">
+              Privacy
+            </a>
+            <a href="#" className="hover:text-white">
+              Terms
+            </a>
+            <a href="#" className="hover:text-white">
+              Cookies
+            </a>
           </div>
         </div>
       </div>
@@ -1272,14 +2220,30 @@ function Footer() {
 }
 
 /* ---------- Shell + Protected Routes ---------- */
-function AuthLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle: string }) {
+function AuthLayout({
+  children,
+  title,
+  subtitle,
+}: {
+  children: ReactNode;
+  title: string;
+  subtitle: string;
+}) {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
       <div className="hidden lg:flex relative bg-gradient-to-br from-teal-700 via-teal-800 to-teal-800 text-white p-12 flex-col justify-between overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)", backgroundSize: "32px 32px" }} />
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
+            backgroundSize: "32px 32px",
+          }}
+        />
         <div className="relative">
           <div className="flex items-center gap-2 font-bold text-xl">
-            <div className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center"><Home className="w-5 h-5" /></div>
+            <div className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center">
+              <Home className="w-5 h-5" />
+            </div>
             DalaliMkononi
           </div>
         </div>
@@ -1293,8 +2257,12 @@ function AuthLayout({ children, title, subtitle }: { children: ReactNode; title:
               { icon: Shield, label: "Secure" },
               { icon: Wallet, label: "No Fees" },
             ].map((f, i) => (
-              <div key={i} className="flex items-center gap-2 p-3 rounded-lg bg-white/10 backdrop-blur">
-                <f.icon className="w-5 h-5" /><span className="text-sm">{f.label}</span>
+              <div
+                key={i}
+                className="flex items-center gap-2 p-3 rounded-lg bg-white/10 backdrop-blur"
+              >
+                <f.icon className="w-5 h-5" />
+                <span className="text-sm">{f.label}</span>
               </div>
             ))}
           </div>
@@ -1308,7 +2276,15 @@ function AuthLayout({ children, title, subtitle }: { children: ReactNode; title:
   );
 }
 
-function PasswordInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+function PasswordInput({
+  value,
+  onChange,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+}) {
   const [show, setShow] = useState(false);
   return (
     <div className="relative">
@@ -1320,25 +2296,42 @@ function PasswordInput({ value, onChange, placeholder }: { value: string; onChan
         placeholder={placeholder}
         className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
       />
-      <button type="button" onClick={() => setShow((s) => !s)} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+      <button
+        type="button"
+        onClick={() => setShow((s) => !s)}
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+      >
         {show ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
       </button>
     </div>
   );
 }
 
-function IconInput({ icon: Icon, ...rest }: { icon: any } & React.InputHTMLAttributes<HTMLInputElement>) {
+function IconInput({
+  icon: Icon,
+  ...rest
+}: {
+  icon: React.ComponentType<{ className?: string }>;
+} & React.InputHTMLAttributes<HTMLInputElement>) {
   return (
     <div className="relative">
       <Icon className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-      <input {...rest} className={`w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition ${rest.className ?? ""}`} />
+      <input
+        {...rest}
+        className={`w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition ${rest.className ?? ""}`}
+      />
     </div>
   );
 }
 
 function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
-  return <p className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 animate-[fadeIn_0.2s_ease-out]"><AlertCircle className="w-3 h-3" />{msg}</p>;
+  return (
+    <p className="mt-1 text-xs text-red-600 dark:text-red-400 flex items-center gap-1 animate-[fadeIn_0.2s_ease-out]">
+      <AlertCircle className="w-3 h-3" />
+      {msg}
+    </p>
+  );
 }
 
 function LoginPage({ onSwitch }: { onSwitch: () => void }) {
@@ -1352,12 +2345,19 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setErr("");
-    if (!identifier.trim() || !password) { setErr(t("requiredField")); return; }
+    if (!identifier.trim() || !password) {
+      setErr(t("requiredField"));
+      return;
+    }
     setLoading(true);
     setTimeout(() => {
       const res = login(identifier, password, remember);
       setLoading(false);
-      if (!res.ok) { setErr(t(res.error as any)); toast.error(t(res.error as any)); return; }
+      if (!res.ok) {
+        setErr(t(res.error as TKey));
+        toast.error(t(res.error as TKey));
+        return;
+      }
       toast.success(`${t("welcome")}, ${t(res.role)}!`);
     }, 700);
   };
@@ -1367,35 +2367,59 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
       <div className="space-y-6 animate-[fadeIn_0.3s_ease-out]">
         <div>
           <h1 className="text-2xl font-bold text-text-primary">{t("signIn")}</h1>
-          <p className="mt-1 text-sm text-slate-500">{t("signInSubtitle")}</p>
+          <p className="mt-1 text-sm text-text-muted">{t("signInSubtitle")}</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("emailOrPhone")}</label>
-            <IconInput icon={Mail} value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="you@email.com or 07XXXXXXXX" autoComplete="username" />
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("emailOrPhone")}
+            </label>
+            <IconInput
+              icon={Mail}
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              placeholder="you@email.com or 07XXXXXXXX"
+              autoComplete="username"
+            />
           </div>
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("password")}</label>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("password")}
+            </label>
             <PasswordInput value={password} onChange={setPassword} placeholder="••••••••" />
           </div>
           <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
-              <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="rounded accent-teal-700" />
+            <label className="flex items-center gap-2 cursor-pointer text-text-secondary dark:text-text-muted">
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+                className="rounded accent-teal-700"
+              />
               {t("rememberMe")}
             </label>
-            <button type="button" className="text-teal-700 hover:underline">{t("forgotPassword")}</button>
+            <button type="button" className="text-primary hover:underline">
+              {t("forgotPassword")}
+            </button>
           </div>
-          {err && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2 animate-[fadeIn_0.2s_ease-out]"><AlertCircle className="w-4 h-4" />{err}</div>}
+          {err && (
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2 animate-[fadeIn_0.2s_ease-out]">
+              <AlertCircle className="w-4 h-4" />
+              {err}
+            </div>
+          )}
           <Button type="submit" disabled={loading} className="w-full !py-2.5">
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <LogIn className="w-4 h-4" />}
             {loading ? "..." : t("signIn")}
           </Button>
         </form>
-        <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+        <div className="text-center text-sm text-text-muted">
           {t("noAccount")}{" "}
-          <button onClick={onSwitch} className="text-teal-700 hover:underline font-medium">{t("signUp")}</button>
+          <button onClick={onSwitch} className="text-primary hover:underline font-medium">
+            {t("signUp")}
+          </button>
         </div>
-        <div className="text-xs text-slate-500 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+        <div className="text-xs text-text-muted p-3 rounded-lg bg-bg-section dark:bg-card/50 border border-slate-200 dark:border-slate-700">
           <p className="font-semibold mb-1">Demo accounts:</p>
           <p>Tenant: asha@dalali.tz / tenant123</p>
           <p>Landlord: juma@dalali.tz / landlord123</p>
@@ -1408,7 +2432,14 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
 
 function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
   const { t, register } = useApp();
-  const [form, setForm] = useState({ fullName: "", email: "", phone: "", password: "", confirm: "", role: "tenant" as Role });
+  const [form, setForm] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    password: "",
+    confirm: "",
+    role: "tenant" as Role,
+  });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState("");
@@ -1427,11 +2458,22 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
     e.preventDefault();
     setTouched({ fullName: true, email: true, phone: true, password: true, confirm: true });
     if (Object.keys(errors).length) return;
-    setErr(""); setLoading(true);
+    setErr("");
+    setLoading(true);
     setTimeout(() => {
-      const res = register({ fullName: form.fullName, email: form.email, phone: form.phone, password: form.password, role: form.role });
+      const res = register({
+        fullName: form.fullName,
+        email: form.email,
+        phone: form.phone,
+        password: form.password,
+        role: form.role,
+      });
       setLoading(false);
-      if (!res.ok) { setErr(t(res.error as any)); toast.error(t(res.error as any)); return; }
+      if (!res.ok) {
+        setErr(t(res.error as TKey));
+        toast.error(t(res.error as TKey));
+        return;
+      }
       toast.success(`${t("welcome")}, ${form.fullName}!`);
     }, 700);
   };
@@ -1443,21 +2485,29 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
       <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
         <div>
           <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</h1>
-          <p className="mt-1 text-sm text-slate-500">{t("signUpSubtitle")}</p>
+          <p className="mt-1 text-sm text-text-muted">{t("signUpSubtitle")}</p>
         </div>
 
         <div>
-          <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">{t("chooseRole")}</p>
+          <p className="text-sm font-medium text-text-secondary dark:text-text-muted mb-2">
+            {t("chooseRole")}
+          </p>
           <div className="grid grid-cols-2 gap-3">
-            {([
+            {[
               { role: "tenant" as Role, icon: UserIcon, desc: t("tenantRoleDesc") },
               { role: "landlord" as Role, icon: Building2, desc: t("landlordRoleDesc") },
-            ]).map((r) => (
-              <button key={r.role} type="button" onClick={() => setForm({ ...form, role: r.role })}
-                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}>
-                <r.icon className={`w-6 h-6 ${form.role === r.role ? "text-teal-700" : "text-slate-500"}`} />
+            ].map((r) => (
+              <button
+                key={r.role}
+                type="button"
+                onClick={() => setForm({ ...form, role: r.role })}
+                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}
+              >
+                <r.icon
+                  className={`w-6 h-6 ${form.role === r.role ? "text-primary" : "text-text-muted"}`}
+                />
                 <p className="mt-2 font-semibold text-sm text-text-primary">{t(r.role)}</p>
-                <p className="text-xs text-slate-500 mt-0.5">{r.desc}</p>
+                <p className="text-xs text-text-muted mt-0.5">{r.desc}</p>
               </button>
             ))}
           </div>
@@ -1465,42 +2515,99 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
 
         <form onSubmit={submit} className="space-y-3">
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("fullName")}</label>
-            <IconInput icon={UserIcon} value={form.fullName} onChange={(e) => setForm({ ...form, fullName: e.target.value })} onBlur={() => setTouched({ ...touched, fullName: true })} placeholder="Juma Hassan" />
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("fullName")}
+            </label>
+            <IconInput
+              icon={UserIcon}
+              value={form.fullName}
+              onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+              onBlur={() => setTouched({ ...touched, fullName: true })}
+              placeholder="Juma Hassan"
+            />
             <FieldError msg={show("fullName") ? errors.fullName : ""} />
           </div>
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("email")}</label>
-            <IconInput icon={Mail} type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} onBlur={() => setTouched({ ...touched, email: true })} placeholder="you@email.com" />
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("email")}
+            </label>
+            <IconInput
+              icon={Mail}
+              type="email"
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              onBlur={() => setTouched({ ...touched, email: true })}
+              placeholder="you@email.com"
+            />
             <FieldError msg={show("email") ? errors.email : ""} />
           </div>
           <div>
-            <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("phoneNumber")}</label>
-            <IconInput icon={Phone} type="tel" inputMode="numeric" maxLength={10} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} onBlur={() => setTouched({ ...touched, phone: true })} placeholder="0712345678" />
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("phoneNumber")}
+            </label>
+            <IconInput
+              icon={Phone}
+              type="tel"
+              inputMode="numeric"
+              maxLength={10}
+              value={form.phone}
+              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              onBlur={() => setTouched({ ...touched, phone: true })}
+              placeholder="0712345678"
+            />
             <FieldError msg={show("phone") ? errors.phone : ""} />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("password")}</label>
-              <PasswordInput value={form.password} onChange={(v) => { setForm({ ...form, password: v }); setTouched({ ...touched, password: true }); }} placeholder="••••••••" />
+              <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+                {t("password")}
+              </label>
+              <PasswordInput
+                value={form.password}
+                onChange={(v) => {
+                  setForm({ ...form, password: v });
+                  setTouched({ ...touched, password: true });
+                }}
+                placeholder="••••••••"
+              />
               <FieldError msg={show("password") ? errors.password : ""} />
             </div>
             <div>
-              <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">{t("confirmPassword")}</label>
-              <PasswordInput value={form.confirm} onChange={(v) => { setForm({ ...form, confirm: v }); setTouched({ ...touched, confirm: true }); }} placeholder="••••••••" />
+              <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+                {t("confirmPassword")}
+              </label>
+              <PasswordInput
+                value={form.confirm}
+                onChange={(v) => {
+                  setForm({ ...form, confirm: v });
+                  setTouched({ ...touched, confirm: true });
+                }}
+                placeholder="••••••••"
+              />
               <FieldError msg={show("confirm") ? errors.confirm : ""} />
             </div>
           </div>
-          {err && <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2"><AlertCircle className="w-4 h-4" />{err}</div>}
+          {err && (
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2">
+              <AlertCircle className="w-4 h-4" />
+              {err}
+            </div>
+          )}
           <Button type="submit" disabled={loading} className="w-full !py-2.5">
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <KeyRound className="w-4 h-4" />
+            )}
             {loading ? "..." : t("createAccount")}
           </Button>
         </form>
 
-        <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+        <div className="text-center text-sm text-text-muted">
           {t("haveAccount")}{" "}
-          <button onClick={onSwitch} className="text-teal-700 hover:underline font-medium">{t("signIn")}</button>
+          <button onClick={onSwitch} className="text-primary hover:underline font-medium">
+            {t("signIn")}
+          </button>
         </div>
       </div>
     </AuthLayout>
@@ -1514,7 +2621,8 @@ function Shell() {
 
   let content: ReactNode;
   if (effectiveView === "login") content = <LoginPage onSwitch={() => setView("register")} />;
-  else if (effectiveView === "register") content = <RegisterPage onSwitch={() => setView("login")} />;
+  else if (effectiveView === "register")
+    content = <RegisterPage onSwitch={() => setView("login")} />;
   else if (effectiveView === "home") content = <Landing />;
   else if (effectiveView === "properties") content = <PropertiesPage />;
   else if (effectiveView === "property") content = <PropertyDetails />;

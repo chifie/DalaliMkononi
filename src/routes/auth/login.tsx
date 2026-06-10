@@ -70,7 +70,7 @@ function LoginPage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
       {/* Left decorative panel */}
-      <div className="hidden lg:flex relative bg-gradient-to-br from-teal-700 via-teal-800 to-teal-800 text-white p-12 flex-col justify-between overflow-hidden">
+      <div className="hidden lg:flex relative bg-gradient-to-br from-primary-deep via-blue-900 to-blue-900 text-white p-12 flex-col justify-between overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
           style={{
@@ -91,7 +91,7 @@ function LoginPage() {
         </div>
         <div className="relative space-y-4">
           <h2 className="text-4xl font-bold leading-tight">{t("welcomeBack")}</h2>
-          <p className="text-teal-100 text-lg">{t("signInSubtitle")}</p>
+          <p className="text-blue-100 text-lg">{t("signInSubtitle")}</p>
           <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
             {[
               { icon: BadgeCheck, label: t("verified") },
@@ -109,55 +109,57 @@ function LoginPage() {
             ))}
           </div>
         </div>
-        <p className="relative text-xs text-teal-200">&copy; 2026 DalaliMkononi</p>
+        <p className="relative text-xs text-blue-200">&copy; 2026 DalaliMkononi</p>
       </div>
 
       {/* Right form panel */}
-      <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-950">
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-bg-main">
         <div className="w-full max-w-md">
           <div className="space-y-6 animate-[fadeIn_0.3s_ease-out]">
             <div>
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white">{t("signIn")}</h1>
-              <p className="mt-1 text-sm text-slate-500">{t("signInSubtitle")}</p>
+              <h1 className="text-2xl font-bold text-text-primary dark:text-text-primary">
+                {t("signIn")}
+              </h1>
+              <p className="mt-1 text-sm text-text-muted">{t("signInSubtitle")}</p>
             </div>
 
             <form onSubmit={submit} className="space-y-4">
               {/* Identifier (email or phone) */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("emailOrPhone")}
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type="text"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="you@email.com or 0712345678"
                     autoComplete="username"
-                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
               </div>
 
               {/* Password */}
               <div>
-                <label className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 block">
+                <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
                   {t("password")}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
                   <input
                     type={showPassword ? "text" : "password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
+                    className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -166,16 +168,16 @@ function LoginPage() {
 
               {/* Remember me & Forgot password */}
               <div className="flex items-center justify-between text-sm">
-                <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
+                <label className="flex items-center gap-2 cursor-pointer text-text-secondary dark:text-text-secondary">
                   <input
                     type="checkbox"
                     checked={remember}
                     onChange={(e) => setRemember(e.target.checked)}
-                    className="rounded accent-teal-700"
+                    className="rounded accent-primary-deep"
                   />
                   {t("rememberMe")}
                 </label>
-                <button type="button" className="text-teal-700 hover:underline">
+                <button type="button" className="text-primary-deep hover:underline">
                   {t("forgotPassword")}
                 </button>
               </div>
@@ -192,7 +194,7 @@ function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm bg-teal-700 hover:bg-teal-800 text-white shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm bg-primary-deep hover:bg-primary-deep/80 text-white shadow-sm hover:shadow-md transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -204,15 +206,15 @@ function LoginPage() {
             </form>
 
             {/* Switch to register */}
-            <div className="text-center text-sm text-slate-600 dark:text-slate-400">
+            <div className="text-center text-sm text-text-secondary dark:text-text-muted">
               {t("noAccount")}{" "}
-              <Link to="/auth/register" className="text-teal-700 hover:underline font-medium">
+              <Link to="/auth/register" className="text-primary-deep hover:underline font-medium">
                 {t("signUp")}
               </Link>
             </div>
 
             {/* Demo accounts */}
-            <div className="text-xs text-slate-500 p-3 rounded-lg bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+            <div className="text-xs text-text-muted p-3 rounded-lg bg-bg-section dark:bg-card/50 border border-border dark:border-border">
               <p className="font-semibold mb-1">Demo accounts:</p>
               <p>Tenant: asha@dalali.tz / tenant123</p>
               <p>Landlord: juma@dalali.tz / landlord123</p>

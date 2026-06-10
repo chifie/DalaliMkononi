@@ -126,7 +126,8 @@ export const translations = {
     landlord: "Mwenye Nyumba",
     admin: "Msimamizi",
     heroTitle: "Tafuta Nyumba au Fremu Bila Usumbufu wa Madalali",
-    heroSubtitle: "Matangazo yaliyothibitishwa, malipo ya moja kwa moja kwa simu, hakuna ada za siri.",
+    heroSubtitle:
+      "Matangazo yaliyothibitishwa, malipo ya moja kwa moja kwa simu, hakuna ada za siri.",
     searchLocation: "Mahali (Sinza, Masaki, Dodoma...)",
     budget: "Bajeti (Tsh)",
     propertyType: "Aina ya Nyumba",
@@ -226,4 +227,4 @@ export const translations = {
   },
 } as const;
 
-export type TKey = keyof typeof translations["en"];
+export type TKey = keyof (typeof translations)["en"];

@@ -2,13 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { translations, type Lang, type TKey } from "./translations";
 
 export type Role = "tenant" | "landlord" | "admin";
-export type View =
-  | "home"
-  | "properties"
-  | "dashboard"
-  | "property"
-  | "login"
-  | "register";
+export type View = "home" | "properties" | "dashboard" | "property" | "login" | "register";
 
 export type User = {
   id: string;
@@ -64,10 +58,19 @@ type AppState = {
   setRole: (r: Role) => void;
   setView: (v: View) => void;
   openProperty: (id: string) => void;
-  addProperty: (p: Omit<Property, "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant">) => void;
+  addProperty: (
+    p: Omit<
+      Property,
+      "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant"
+    >,
+  ) => void;
   payInvoice: (id: string) => void;
   addInvoice: (tenantName: string, unit: string, amount: number) => void;
-  login: (identifier: string, password: string, remember: boolean) => { ok: true; role: Role } | { ok: false; error: string };
+  login: (
+    identifier: string,
+    password: string,
+    remember: boolean,
+  ) => { ok: true; role: Role } | { ok: false; error: string };
   register: (data: Omit<User, "id">) => { ok: true; role: Role } | { ok: false; error: string };
   logout: () => void;
   t: (k: TKey) => string;
@@ -90,7 +93,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "subMeter", "parking", "security"],
-    description: "Spacious 2-bedroom apartment with sea view, fully furnished, in the heart of Masaki.",
+    description:
+      "Spacious 2-bedroom apartment with sea view, fully furnished, in the heart of Masaki.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -174,16 +178,81 @@ const seedProperties: Property[] = [
 ];
 
 const seedInvoices: Invoice[] = [
-  { id: "i1", tenantId: "t1", tenantName: "Asha Mwinyi", landlordId: "l1", propertyTitle: "Modern 2BR Apartment", unit: "A-101", cycle: "Monthly", dueDate: "2026-06-30", amount: 850000, status: "pending" },
-  { id: "i2", tenantId: "t1", tenantName: "Asha Mwinyi", landlordId: "l1", propertyTitle: "Modern 2BR Apartment", unit: "A-101", cycle: "Monthly", dueDate: "2026-05-30", amount: 850000, status: "overdue" },
-  { id: "i3", tenantId: "t2", tenantName: "Baraka John", landlordId: "l1", propertyTitle: "Cozy 1BR Apartment", unit: "B-204", cycle: "Monthly", dueDate: "2026-05-15", amount: 450000, status: "paid" },
-  { id: "i4", tenantId: "t2", tenantName: "Baraka John", landlordId: "l1", propertyTitle: "Cozy 1BR Apartment", unit: "B-204", cycle: "Monthly", dueDate: "2026-06-15", amount: 450000, status: "pending" },
+  {
+    id: "i1",
+    tenantId: "t1",
+    tenantName: "Asha Mwinyi",
+    landlordId: "l1",
+    propertyTitle: "Modern 2BR Apartment",
+    unit: "A-101",
+    cycle: "Monthly",
+    dueDate: "2026-06-30",
+    amount: 850000,
+    status: "pending",
+  },
+  {
+    id: "i2",
+    tenantId: "t1",
+    tenantName: "Asha Mwinyi",
+    landlordId: "l1",
+    propertyTitle: "Modern 2BR Apartment",
+    unit: "A-101",
+    cycle: "Monthly",
+    dueDate: "2026-05-30",
+    amount: 850000,
+    status: "overdue",
+  },
+  {
+    id: "i3",
+    tenantId: "t2",
+    tenantName: "Baraka John",
+    landlordId: "l1",
+    propertyTitle: "Cozy 1BR Apartment",
+    unit: "B-204",
+    cycle: "Monthly",
+    dueDate: "2026-05-15",
+    amount: 450000,
+    status: "paid",
+  },
+  {
+    id: "i4",
+    tenantId: "t2",
+    tenantName: "Baraka John",
+    landlordId: "l1",
+    propertyTitle: "Cozy 1BR Apartment",
+    unit: "B-204",
+    cycle: "Monthly",
+    dueDate: "2026-06-15",
+    amount: 450000,
+    status: "pending",
+  },
 ];
 
 const seedUsers: User[] = [
-  { id: "u-admin", fullName: "System Admin", email: "admin@dalali.tz", phone: "0700000000", password: "admin123", role: "admin" },
-  { id: "u-landlord", fullName: "Juma Hassan", email: "juma@dalali.tz", phone: "0712345678", password: "landlord123", role: "landlord" },
-  { id: "u-tenant", fullName: "Asha Mwinyi", email: "asha@dalali.tz", phone: "0765432100", password: "tenant123", role: "tenant" },
+  {
+    id: "u-admin",
+    fullName: "System Admin",
+    email: "admin@dalali.tz",
+    phone: "0700000000",
+    password: "admin123",
+    role: "admin",
+  },
+  {
+    id: "u-landlord",
+    fullName: "Juma Hassan",
+    email: "juma@dalali.tz",
+    phone: "0712345678",
+    password: "landlord123",
+    role: "landlord",
+  },
+  {
+    id: "u-tenant",
+    fullName: "Asha Mwinyi",
+    email: "asha@dalali.tz",
+    phone: "0765432100",
+    password: "tenant123",
+    role: "tenant",
+  },
 ];
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -206,7 +275,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try {
       const savedUsers = localStorage.getItem("dm_users");
       if (savedUsers) setUsers(JSON.parse(savedUsers));
-      const savedSession = localStorage.getItem("dm_session") || sessionStorage.getItem("dm_session");
+      const savedSession =
+        localStorage.getItem("dm_session") || sessionStorage.getItem("dm_session");
       if (savedSession) {
         const u: User = JSON.parse(savedSession);
         setCurrentUser(u);
@@ -230,99 +300,104 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (typeof window !== "undefined") localStorage.setItem("dm_users", JSON.stringify(users));
   }, [users]);
 
-  const value = useMemo<AppState>(() => ({
-    lang,
-    theme,
-    role,
-    view,
-    selectedPropertyId,
-    properties,
-    invoices,
-    currentUser,
-    users,
-    setLang,
-    toggleTheme: () => setTheme((t) => (t === "light" ? "dark" : "light")),
-    setRole,
-    setView,
-    openProperty: (id) => {
-      setSelectedPropertyId(id);
-      setView("property");
-    },
-    addProperty: (p) => {
-      setProperties((prev) => [
-        ...prev,
-        {
-          ...p,
-          id: `p${Date.now()}`,
-          landlordId: "l1",
-          landlordName: "Juma Hassan",
-          landlordPhone: "+255712345678",
-          verified: false,
-          vacant: true,
-        },
-      ]);
-    },
-    payInvoice: (id) => {
-      setInvoices((prev) => prev.map((i) => (i.id === id ? { ...i, status: "paid" } : i)));
-    },
-    addInvoice: (tenantName, unit, amount) => {
-      setInvoices((prev) => [
-        ...prev,
-        {
-          id: `i${Date.now()}`,
-          tenantId: "t-new",
-          tenantName,
-          landlordId: "l1",
-          propertyTitle: "—",
-          unit,
-          cycle: "Monthly",
-          dueDate: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
-          amount,
-          status: "pending",
-        },
-      ]);
-    },
-    login: (identifier, password, remember) => {
-      const id = identifier.trim().toLowerCase();
-      const user = users.find(
-        (u) => (u.email.toLowerCase() === id || u.phone === identifier.trim()) && u.password === password
-      );
-      if (!user) return { ok: false, error: "invalidCredentials" };
-      setCurrentUser(user);
-      setRole(user.role);
-      setView("dashboard");
-      if (typeof window !== "undefined") {
-        const store = remember ? localStorage : sessionStorage;
-        store.setItem("dm_session", JSON.stringify(user));
-        (remember ? sessionStorage : localStorage).removeItem("dm_session");
-      }
-      return { ok: true, role: user.role };
-    },
-    register: (data) => {
-      if (data.role === "admin") return { ok: false, error: "invalidCredentials" };
-      if (users.some((u) => u.email.toLowerCase() === data.email.toLowerCase())) {
-        return { ok: false, error: "emailTaken" };
-      }
-      const newUser: User = { ...data, id: `u${Date.now()}` };
-      setUsers((prev) => [...prev, newUser]);
-      setCurrentUser(newUser);
-      setRole(newUser.role);
-      setView("dashboard");
-      if (typeof window !== "undefined") {
-        localStorage.setItem("dm_session", JSON.stringify(newUser));
-      }
-      return { ok: true, role: newUser.role };
-    },
-    logout: () => {
-      setCurrentUser(null);
-      setView("home");
-      if (typeof window !== "undefined") {
-        localStorage.removeItem("dm_session");
-        sessionStorage.removeItem("dm_session");
-      }
-    },
-    t: (k) => translations[lang][k] ?? translations.en[k] ?? k,
-  }), [lang, theme, role, view, selectedPropertyId, properties, invoices, currentUser, users]);
+  const value = useMemo<AppState>(
+    () => ({
+      lang,
+      theme,
+      role,
+      view,
+      selectedPropertyId,
+      properties,
+      invoices,
+      currentUser,
+      users,
+      setLang,
+      toggleTheme: () => setTheme((t) => (t === "light" ? "dark" : "light")),
+      setRole,
+      setView,
+      openProperty: (id) => {
+        setSelectedPropertyId(id);
+        setView("property");
+      },
+      addProperty: (p) => {
+        setProperties((prev) => [
+          ...prev,
+          {
+            ...p,
+            id: `p${Date.now()}`,
+            landlordId: "l1",
+            landlordName: "Juma Hassan",
+            landlordPhone: "+255712345678",
+            verified: false,
+            vacant: true,
+          },
+        ]);
+      },
+      payInvoice: (id) => {
+        setInvoices((prev) => prev.map((i) => (i.id === id ? { ...i, status: "paid" } : i)));
+      },
+      addInvoice: (tenantName, unit, amount) => {
+        setInvoices((prev) => [
+          ...prev,
+          {
+            id: `i${Date.now()}`,
+            tenantId: "t-new",
+            tenantName,
+            landlordId: "l1",
+            propertyTitle: "—",
+            unit,
+            cycle: "Monthly",
+            dueDate: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
+            amount,
+            status: "pending",
+          },
+        ]);
+      },
+      login: (identifier, password, remember) => {
+        const id = identifier.trim().toLowerCase();
+        const user = users.find(
+          (u) =>
+            (u.email.toLowerCase() === id || u.phone === identifier.trim()) &&
+            u.password === password,
+        );
+        if (!user) return { ok: false, error: "invalidCredentials" };
+        setCurrentUser(user);
+        setRole(user.role);
+        setView("dashboard");
+        if (typeof window !== "undefined") {
+          const store = remember ? localStorage : sessionStorage;
+          store.setItem("dm_session", JSON.stringify(user));
+          (remember ? sessionStorage : localStorage).removeItem("dm_session");
+        }
+        return { ok: true, role: user.role };
+      },
+      register: (data) => {
+        if (data.role === "admin") return { ok: false, error: "invalidCredentials" };
+        if (users.some((u) => u.email.toLowerCase() === data.email.toLowerCase())) {
+          return { ok: false, error: "emailTaken" };
+        }
+        const newUser: User = { ...data, id: `u${Date.now()}` };
+        setUsers((prev) => [...prev, newUser]);
+        setCurrentUser(newUser);
+        setRole(newUser.role);
+        setView("dashboard");
+        if (typeof window !== "undefined") {
+          localStorage.setItem("dm_session", JSON.stringify(newUser));
+        }
+        return { ok: true, role: newUser.role };
+      },
+      logout: () => {
+        setCurrentUser(null);
+        setView("home");
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("dm_session");
+          sessionStorage.removeItem("dm_session");
+        }
+      },
+      t: (k) => translations[lang][k] ?? translations.en[k] ?? k,
+    }),
+    [lang, theme, role, view, selectedPropertyId, properties, invoices, currentUser, users],
+  );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

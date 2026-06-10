@@ -5,9 +5,15 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "DalaliMkononi — Tanzania Real Estate & Rental Management" },
-      { name: "description", content: "Verified listings, direct mobile money rent payments, and no broker fees." },
+      {
+        name: "description",
+        content: "Verified listings, direct mobile money rent payments, and no broker fees.",
+      },
       { property: "og:title", content: "DalaliMkononi" },
-      { property: "og:description", content: "Tanzania's broker-free real estate and rental management platform." },
+      {
+        property: "og:description",
+        content: "Tanzania's broker-free real estate and rental management platform.",
+      },
     ],
   }),
   component: Index,

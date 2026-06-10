@@ -12,4 +12,4 @@
 5. **GitHub Release**: Go to the GitHub repository and draft a new release using the tag created. Copy the relevant section from the CHANGELOG.md into the release description.
 6. **Announce**: Use the generated GitHub release link to announce the update to the team.
 
-*This role follows the date-fns release standard.*
+_This role follows the date-fns release standard._
