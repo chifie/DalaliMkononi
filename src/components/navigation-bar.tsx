@@ -1,14 +1,16 @@
-import * as React from 'react';
-import { Link } from '@tanstack/react-router';
-import * as NavigationMenu from '@radix-ui/react-navigation-menu';
-import { Home, Search, ChevronDown, Menu } from 'lucide-react';
-
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import * as NavigationMenu from "@radix-ui/react-navigation-menu";
+import { Home, Search, ChevronDown, Menu } from "lucide-react";
 
 export const NavigationBar = () => {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between">
-        <Link to="/" className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-80 transition-opacity">
+        <Link
+          to="/"
+          className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-80 transition-opacity"
+        >
           <div className="bg-primary text-primary-foreground p-1 rounded">
             <Home size={20} />
           </div>
@@ -25,7 +27,9 @@ export const NavigationBar = () => {
                     className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                     activeProps={{ className: "bg-accent text-accent-foreground" }}
                   >
-                    <span className="mr-2"><Home size={16} /></span>
+                    <span className="mr-2">
+                      <Home size={16} />
+                    </span>
                     Home
                   </Link>
                 </NavigationMenu.Link>
@@ -38,7 +42,9 @@ export const NavigationBar = () => {
                     className="group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none"
                     activeProps={{ className: "bg-accent text-accent-foreground" }}
                   >
-                    <span className="mr-2"><Search size={16} /></span>
+                    <span className="mr-2">
+                      <Search size={16} />
+                    </span>
                     Properties
                   </Link>
                 </NavigationMenu.Link>
@@ -91,7 +97,10 @@ export const NavigationBar = () => {
           <button className="md:hidden p-2 rounded-md hover:bg-accent" aria-label="Toggle Menu">
             <Menu size={24} />
           </button>
-          <Link to="/auth/login" className="hidden md:inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring">
+          <Link
+            to="/auth/login"
+            className="hidden md:inline-flex h-10 items-center justify-center rounded-md bg-primary px-6 py-2 text-sm font-medium text-primary-foreground shadow transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+          >
             Get Started
           </Link>
         </div>
@@ -99,4 +108,3 @@ export const NavigationBar = () => {
     </header>
   );
 };
-

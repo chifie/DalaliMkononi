@@ -4,7 +4,10 @@ export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
       { title: "About Us — DalaliMkononi" },
-      { name: "description", content: "Learn about our mission to digitize real estate in Tanzania." },
+      {
+        name: "description",
+        content: "Learn about our mission to digitize real estate in Tanzania.",
+      },
     ],
   }),
   component: AboutPage,
