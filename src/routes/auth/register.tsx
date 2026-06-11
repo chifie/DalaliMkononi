@@ -248,7 +248,7 @@ function RegisterPage() {
               {/* Phone */}
               <div>
                 <label className="text-sm font-medium text-text-secondary dark:text-text-secondary mb-1.5 block">
-                  {t("phone")}
+                  {t("yourPhone")}
                 </label>
                 <div className="relative">
                   <Phone className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
