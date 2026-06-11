@@ -2627,6 +2627,7 @@ function Shell() {
     content = <RegisterPage onSwitch={() => setView("login")} />;
   else if (effectiveView === "home") content = <Landing />;
   else if (effectiveView === "properties") content = <PropertiesPage />;
+  else if (effectiveView === "resources") content = <ResourcesPage />;
   else if (effectiveView === "property") content = <PropertyDetails />;
   else if (effectiveView === "dashboard") content = <Dashboard />;
 
