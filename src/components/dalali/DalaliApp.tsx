@@ -59,6 +59,7 @@ import {
   MessageCircle,
   Headphones,
   Building,
+  BookOpen,
 } from "lucide-react";
 import {
   AppProvider,
@@ -198,6 +199,7 @@ function Navbar() {
   }[] = [
     { key: "home", label: t("home"), icon: Home },
     { key: "properties", label: t("properties"), icon: Building2 },
+    { key: "resources" as const, label: "Resources", icon: BookOpen },
     ...(currentUser
       ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }]
       : []),
@@ -988,35 +990,23 @@ function WhyChooseUs() {
 }
 
 function AgentsSection() {
-  const agents = [
-    {
-      name: "Juma Hassan",
-      role: "Senior Agent · Dar",
-      listings: 42,
-      rating: 4.9,
-      img: "https://i.pravatar.cc/200?img=12",
-    },
-    {
-      name: "Asha Mwinyi",
-      role: "Top Agent · Arusha",
-      listings: 31,
-      rating: 4.8,
-      img: "https://i.pravatar.cc/200?img=47",
-    },
-    {
-      name: "Baraka John",
-      role: "Verified · Mwanza",
-      listings: 28,
-      rating: 4.9,
-      img: "https://i.pravatar.cc/200?img=33",
-    },
-    {
-      name: "Neema Said",
-      role: "Expert · Zanzibar",
-      listings: 36,
-      rating: 5.0,
-      img: "https://i.pravatar.cc/200?img=45",
-    },
+  const experts: { name: string; role: string; city: string; rating: number }[] = [
+    { name: "Levina", role: "Senior Agent", city: "Dar es Salaam", rating: 4.9 },
+    { name: "George", role: "Property Advisor", city: "Arusha", rating: 4.8 },
+    { name: "Fetty", role: "Rentals Specialist", city: "Mwanza", rating: 4.9 },
+    { name: "Winnie", role: "Luxury Homes", city: "Zanzibar", rating: 5.0 },
+    { name: "Stellah", role: "Verified Agent", city: "Dodoma", rating: 4.7 },
+    { name: "Elbarick", role: "Commercial Lead", city: "Mbeya", rating: 4.8 },
+    { name: "John", role: "Top Broker", city: "Morogoro", rating: 4.9 },
+  ];
+  const gradients = [
+    "from-teal-500 to-emerald-500",
+    "from-amber-500 to-orange-500",
+    "from-sky-500 to-indigo-500",
+    "from-rose-500 to-pink-500",
+    "from-violet-500 to-fuchsia-500",
+    "from-cyan-500 to-teal-500",
+    "from-orange-500 to-red-500",
   ];
   return (
     <section className="bg-slate-100/60 dark:bg-slate-900/40 py-16">
@@ -1026,39 +1016,30 @@ function AgentsSection() {
           title="Trusted Real Estate Experts"
           subtitle="Work with handpicked agents across Tanzania."
         />
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {agents.map((a, i) => (
-            <Reveal key={a.name} delay={i * 80}>
-              <Card className="p-6 text-center group hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
-                <div className="absolute inset-x-0 -top-20 h-32 bg-gradient-to-br from-secondary-sky to-accent opacity-0 group-hover:opacity-100 transition-opacity blur-2xl" />
-                <div className="relative">
-                  <div className="relative inline-block">
-                    <img
-                      src={a.img}
-                      alt={a.name}
-                      className="w-20 h-20 rounded-full mx-auto object-cover ring-4 ring-white dark:ring-slate-800 shadow-lg group-hover:scale-105 transition-transform"
-                    />
-                    <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-800 flex items-center justify-center">
-                      <BadgeCheck className="w-3.5 h-3.5 text-white" />
-                    </div>
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {experts.map((e, i) => (
+            <Reveal key={e.name} delay={i * 60}>
+              <Card className="p-4 flex items-center gap-3 group hover:-translate-y-1 hover:shadow-xl transition-all duration-300 relative overflow-hidden">
+                <div
+                  className={`w-12 h-12 shrink-0 rounded-full bg-gradient-to-br ${gradients[i % gradients.length]} text-white font-bold text-lg flex items-center justify-center shadow-md ring-2 ring-white dark:ring-slate-800`}
+                  aria-hidden
+                >
+                  {e.name.charAt(0)}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="font-bold text-sm text-text-primary truncate">{e.name}</h3>
+                    <BadgeCheck className="w-3.5 h-3.5 text-teal-500 shrink-0" />
                   </div>
-                  <h3 className="mt-4 font-bold text-text-primary">{a.name}</h3>
-                  <p className="text-xs text-text-muted">{a.role}</p>
-                  <div className="mt-3 flex items-center justify-center gap-1 text-amber-500">
-                    {Array.from({ length: 5 }).map((_, k) => (
-                      <Star
-                        key={k}
-                        className={`w-3.5 h-3.5 ${k < Math.round(a.rating) ? "fill-current" : ""}`}
-                      />
-                    ))}
-                    <span className="ml-1 text-xs font-semibold text-text-secondary dark:text-text-muted">
-                      {a.rating.toFixed(1)}
+                  <p className="text-[11px] text-text-muted truncate">{e.role}</p>
+                  <div className="mt-1 flex items-center gap-2 text-[11px] text-text-secondary">
+                    <span className="inline-flex items-center gap-0.5">
+                      <MapPin className="w-3 h-3" /> {e.city}
+                    </span>
+                    <span className="inline-flex items-center gap-0.5 text-amber-500 font-semibold">
+                      <Star className="w-3 h-3 fill-current" /> {e.rating.toFixed(1)}
                     </span>
                   </div>
-                  <div className="mt-3 text-xs text-text-muted">{a.listings} active listings</div>
-                  <button className="mt-4 w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-sm font-semibold text-primary dark:text-secondary-sky hover:bg-teal-50 dark:hover:bg-teal-950/30 transition">
-                    <Phone className="w-3.5 h-3.5" /> Contact
-                  </button>
                 </div>
               </Card>
             </Reveal>
@@ -2615,6 +2596,70 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
 }
 
 function Shell() {
+  return <ShellInner />;
+}
+
+function ResourcesPage() {
+  const items = [
+    {
+      icon: BookOpen,
+      title: "Buying Guide",
+      desc: "Step-by-step roadmap to buying property safely in Tanzania.",
+    },
+    {
+      icon: Wallet,
+      title: "Financing & Mortgages",
+      desc: "Compare loan options, deposits, and repayment plans.",
+    },
+    {
+      icon: Shield,
+      title: "Legal & Title Checks",
+      desc: "Understand title deeds, contracts, and verification.",
+    },
+    {
+      icon: TrendingUp,
+      title: "Market Insights",
+      desc: "Latest price trends across Dar, Arusha, Mwanza & more.",
+    },
+    {
+      icon: Building2,
+      title: "Landlord Playbook",
+      desc: "List, screen tenants, collect rent — the smart way.",
+    },
+    {
+      icon: HeartHandshake,
+      title: "Tenant Rights",
+      desc: "Know your rights, responsibilities, and protections.",
+    },
+  ];
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <SectionHeading
+        eyebrow="Resources"
+        title="Learn, decide, and move with confidence"
+        subtitle="Guides, tools and market data for tenants, landlords and agents."
+      />
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {items.map((it, i) => (
+          <Reveal key={it.title} delay={i * 60}>
+            <Card className="p-6 group hover:-translate-y-1 hover:shadow-xl transition-all">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-300 flex items-center justify-center">
+                <it.icon className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-bold text-text-primary">{it.title}</h3>
+              <p className="mt-1.5 text-sm text-text-muted">{it.desc}</p>
+              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2 transition-all">
+                Read more <ArrowRight className="w-4 h-4" />
+              </button>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ShellInner() {
   const { view, currentUser, setView } = useApp();
   const protectedViews: View[] = ["dashboard"];
   const effectiveView: View = !currentUser && protectedViews.includes(view) ? "login" : view;
@@ -2625,6 +2670,7 @@ function Shell() {
     content = <RegisterPage onSwitch={() => setView("login")} />;
   else if (effectiveView === "home") content = <Landing />;
   else if (effectiveView === "properties") content = <PropertiesPage />;
+  else if (effectiveView === "resources") content = <ResourcesPage />;
   else if (effectiveView === "property") content = <PropertyDetails />;
   else if (effectiveView === "dashboard") content = <Dashboard />;
 
