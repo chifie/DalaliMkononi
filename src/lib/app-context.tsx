@@ -2,7 +2,16 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { translations, type Lang, type TKey } from "./translations";
 
 export type Role = "tenant" | "landlord" | "admin";
-export type View = "home" | "properties" | "resources" | "dashboard" | "property" | "login" | "register";
+export type View =
+  | "home"
+  | "properties"
+  | "agents"
+  | "resources"
+  | "contact"
+  | "dashboard"
+  | "property"
+  | "login"
+  | "register";
 
 export type User = {
   id: string;

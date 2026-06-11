@@ -77,14 +77,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "DalaliMkononi — Tanzania Real Estate & Rental Management" },
+      {
+        name: "description",
+        content:
+          "Tanzania's broker-free real estate and rental management platform. Verified listings, direct mobile money rent payments, and no broker fees.",
+      },
+      { name: "author", content: "DalaliMkononi" },
+      { property: "og:title", content: "DalaliMkononi" },
+      {
+        property: "og:description",
+        content: "Tanzania's broker-free real estate and rental management platform.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@DalaliMkononi" },
     ],
     links: [
       {

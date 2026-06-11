@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Force the Vercel preset when building outside a Lovable context (e.g. on Vercel CI).
+  // Inside a Lovable build this is ignored and Cloudflare is used.
+  nitro: {
+    preset: "vercel",
+  },
 });

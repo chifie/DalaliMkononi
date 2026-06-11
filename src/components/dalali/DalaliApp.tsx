@@ -2062,10 +2062,31 @@ function AdminDashboard() {
 function Footer() {
   const { t, setView } = useApp();
   const [email, setEmail] = useState("");
-  const sections = [
-    { title: "Company", links: ["About Us", "Careers", "Blog"] },
-    { title: "Properties", links: ["Buy", "Rent", "Sell"] },
-    { title: "Support", links: ["Contact", "FAQ", "Help Center"] },
+  const sections: { title: string; links: { label: string; view: View }[] }[] = [
+    {
+      title: "Company",
+      links: [
+        { label: "About Us", view: "resources" },
+        { label: "Agents", view: "agents" },
+        { label: "Resources", view: "resources" },
+      ],
+    },
+    {
+      title: "Properties",
+      links: [
+        { label: "Browse All", view: "properties" },
+        { label: "For Rent", view: "properties" },
+        { label: "Commercial", view: "properties" },
+      ],
+    },
+    {
+      title: "Support",
+      links: [
+        { label: "Contact", view: "contact" },
+        { label: "Resources", view: "resources" },
+        { label: "Help Center", view: "contact" },
+      ],
+    },
   ];
   return (
     <footer className="relative mt-20 bg-slate-900 text-slate-300 overflow-hidden">
@@ -2140,10 +2161,13 @@ function Footer() {
               <h4 className="text-sm font-bold text-white uppercase tracking-wider">{s.title}</h4>
               <ul className="mt-4 space-y-2 text-sm">
                 {s.links.map((l) => (
-                  <li key={l}>
-                    <a href="#" className="hover:text-white transition-colors">
-                      {l}
-                    </a>
+                  <li key={l.label}>
+                    <button
+                      onClick={() => setView(l.view)}
+                      className="text-left hover:text-white transition-colors"
+                    >
+                      {l.label}
+                    </button>
                   </li>
                 ))}
               </ul>
@@ -2198,61 +2222,206 @@ function Footer() {
   );
 }
 
-/* ---------- Shell + Protected Routes ---------- */
-function AuthLayout({
-  children,
-  title,
-  subtitle,
-}: {
-  children: ReactNode;
-  title: string;
-  subtitle: string;
-}) {
+/* ---------- Agents Page ---------- */
+function AgentsPage() {
+  const { setView } = useApp();
+  const experts: {
+    name: string;
+    role: string;
+    city: string;
+    rating: number;
+    deals: number;
+    phone: string;
+  }[] = [
+    { name: "Levina", role: "Senior Agent", city: "Dar es Salaam", rating: 4.9, deals: 124, phone: "+255712000001" },
+    { name: "George", role: "Property Advisor", city: "Arusha", rating: 4.8, deals: 98, phone: "+255712000002" },
+    { name: "Fetty", role: "Rentals Specialist", city: "Mwanza", rating: 4.9, deals: 110, phone: "+255712000003" },
+    { name: "Winnie", role: "Luxury Homes", city: "Zanzibar", rating: 5.0, deals: 87, phone: "+255712000004" },
+    { name: "Stellah", role: "Verified Agent", city: "Dodoma", rating: 4.7, deals: 76, phone: "+255712000005" },
+    { name: "Elbarick", role: "Commercial Lead", city: "Mbeya", rating: 4.8, deals: 64, phone: "+255712000006" },
+    { name: "John", role: "Top Broker", city: "Morogoro", rating: 4.9, deals: 132, phone: "+255712000007" },
+    { name: "Neema", role: "Residential Expert", city: "Tanga", rating: 4.8, deals: 71, phone: "+255712000008" },
+  ];
+  const gradients = [
+    "from-teal-500 to-emerald-500",
+    "from-amber-500 to-orange-500",
+    "from-sky-500 to-indigo-500",
+    "from-rose-500 to-pink-500",
+    "from-cyan-500 to-teal-500",
+    "from-orange-500 to-red-500",
+  ];
   return (
-    <div className="min-h-[calc(100vh-4rem)] grid lg:grid-cols-2">
-      <div className="hidden lg:flex relative bg-gradient-to-br from-teal-700 via-teal-800 to-teal-800 text-white p-12 flex-col justify-between overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, white 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="relative">
-          <div className="flex items-center gap-2 font-bold text-xl">
-            <div className="w-9 h-9 rounded-lg bg-white/20 backdrop-blur flex items-center justify-center">
-              <Home className="w-5 h-5" />
-            </div>
-            DalaliMkononi
-          </div>
-        </div>
-        <div className="relative space-y-4">
-          <h2 className="text-4xl font-bold leading-tight">{title}</h2>
-          <p className="text-teal-100 text-lg">{subtitle}</p>
-          <div className="grid grid-cols-2 gap-3 mt-8 max-w-md">
-            {[
-              { icon: BadgeCheck, label: "Verified" },
-              { icon: Smartphone, label: "Mobile Money" },
-              { icon: Shield, label: "Secure" },
-              { icon: Wallet, label: "No Fees" },
-            ].map((f, i) => (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <SectionHeading
+        eyebrow="Our Agents"
+        title="Meet Tanzania's Trusted Real Estate Experts"
+        subtitle="Every agent is verified, vetted and rated by real clients. Connect directly — no broker fees."
+      />
+      <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {experts.map((e, i) => (
+          <Reveal key={e.name} delay={i * 50}>
+            <Card className="p-5 flex flex-col items-center text-center group hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
               <div
-                key={i}
-                className="flex items-center gap-2 p-3 rounded-lg bg-white/10 backdrop-blur"
+                className={`w-16 h-16 rounded-full bg-gradient-to-br ${gradients[i % gradients.length]} text-white font-bold text-2xl flex items-center justify-center shadow-md ring-2 ring-white dark:ring-slate-800`}
+                aria-hidden
               >
-                <f.icon className="w-5 h-5" />
-                <span className="text-sm">{f.label}</span>
+                {e.name.charAt(0)}
               </div>
-            ))}
-          </div>
-        </div>
-        <p className="relative text-xs text-teal-200">© 2026 DalaliMkononi</p>
+              <div className="mt-3 flex items-center gap-1.5">
+                <h3 className="font-bold text-text-primary">{e.name}</h3>
+                <BadgeCheck className="w-4 h-4 text-teal-500" />
+              </div>
+              <p className="text-xs text-text-muted">{e.role}</p>
+              <div className="mt-2 flex items-center gap-3 text-xs text-text-secondary">
+                <span className="inline-flex items-center gap-0.5">
+                  <MapPin className="w-3 h-3" /> {e.city}
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-amber-500 font-semibold">
+                  <Star className="w-3 h-3 fill-current" /> {e.rating.toFixed(1)}
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] text-text-muted">{e.deals} deals closed</p>
+              <div className="mt-4 flex w-full gap-2">
+                <a
+                  href={`tel:${e.phone}`}
+                  className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-border px-3 py-2 text-xs font-semibold text-text-secondary hover:bg-bg-hover transition"
+                >
+                  <Phone className="w-3.5 h-3.5" /> Call
+                </a>
+                <button
+                  onClick={() => setView("contact")}
+                  className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white hover:bg-primary/90 transition"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" /> Message
+                </button>
+              </div>
+            </Card>
+          </Reveal>
+        ))}
       </div>
-      <div className="flex items-center justify-center p-6 sm:p-12 bg-slate-50 dark:bg-slate-950">
-        <div className="w-full max-w-md">{children}</div>
+      <div className="mt-14 rounded-2xl bg-gradient-to-br from-primary-deep to-secondary-sky p-8 sm:p-10 text-center text-white">
+        <h3 className="text-2xl font-bold">Are you a real estate agent?</h3>
+        <p className="mt-2 text-white/80 max-w-lg mx-auto">
+          Join DalaliMkononi and reach thousands of verified buyers and tenants across Tanzania.
+        </p>
+        <button
+          onClick={() => setView("register")}
+          className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary-deep shadow-soft transition hover:bg-white/90 active:scale-95"
+        >
+          <UserPlus className="w-4 h-4" /> Become an Agent
+        </button>
       </div>
     </div>
   );
+}
+
+/* ---------- Contact Page ---------- */
+function ContactPage() {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [sending, setSending] = useState(false);
+  const channels = [
+    { icon: Phone, label: "Call us", value: "+255 712 000 000", href: "tel:+255712000000" },
+    { icon: Mail, label: "Email", value: "hello@dalali.tz", href: "mailto:hello@dalali.tz" },
+    { icon: MessageCircle, label: "WhatsApp", value: "+255 712 000 000", href: "https://wa.me/255712000000" },
+    { icon: MapPin, label: "Office", value: "Masaki, Dar es Salaam", href: "#" },
+  ];
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.message) {
+      toast.error("Please fill in your name, email and message.");
+      return;
+    }
+    setSending(true);
+    setTimeout(() => {
+      setSending(false);
+      setForm({ name: "", email: "", subject: "", message: "" });
+      toast.success("Message sent! Our team will get back to you shortly.");
+    }, 900);
+  };
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <SectionHeading
+        eyebrow="Contact"
+        title="Get in touch with our team"
+        subtitle="Questions, feedback or partnership ideas? We'd love to hear from you."
+      />
+      <div className="mt-10 grid lg:grid-cols-5 gap-6">
+        <div className="lg:col-span-2 space-y-4">
+          {channels.map((c, i) => (
+            <Reveal key={c.label} delay={i * 60}>
+              <a
+                href={c.href}
+                className="flex items-center gap-4 rounded-xl border border-border bg-card p-4 hover:-translate-y-0.5 hover:shadow-md transition-all"
+              >
+                <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-300 flex items-center justify-center">
+                  <c.icon className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
+                    {c.label}
+                  </p>
+                  <p className="font-semibold text-text-primary">{c.value}</p>
+                </div>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+        <Card className="lg:col-span-3 p-6">
+          <form onSubmit={submit} className="space-y-4">
+            <div className="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label className="text-sm font-medium text-text-secondary">Full name</label>
+                <Input
+                  className="mt-1.5"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="Your name"
+                />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-text-secondary">Email</label>
+                <Input
+                  className="mt-1.5"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setForm({ ...form, email: e.target.value })}
+                  placeholder="you@example.com"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="text-sm font-medium text-text-secondary">Subject</label>
+              <Input
+                className="mt-1.5"
+                value={form.subject}
+                onChange={(e) => setForm({ ...form, subject: e.target.value })}
+                placeholder="How can we help?"
+              />
+            </div>
+            <div>
+              <label className="text-sm font-medium text-text-secondary">Message</label>
+              <textarea
+                value={form.message}
+                onChange={(e) => setForm({ ...form, message: e.target.value })}
+                placeholder="Write your message..."
+                rows={5}
+                className="mt-1.5 w-full px-3 py-2 rounded-lg bg-bg-section border border-border text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none"
+              />
+            </div>
+            <Button type="submit" disabled={sending} className="w-full">
+              {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+              {sending ? "Sending..." : "Send message"}
+            </Button>
+          </form>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Shell + Protected Routes ---------- */
+function Shell() {
+  return <ShellInner />;
 }
 
 function PasswordInput({
@@ -2593,10 +2762,6 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
   );
 }
 
-function Shell() {
-  return <ShellInner />;
-}
-
 function ResourcesPage() {
   const items = [
     {
@@ -2668,6 +2833,8 @@ function ShellInner() {
     content = <RegisterPage onSwitch={() => setView("login")} />;
   else if (effectiveView === "home") content = <Landing />;
   else if (effectiveView === "properties") content = <PropertiesPage />;
+  else if (effectiveView === "agents") content = <AgentsPage />;
+  else if (effectiveView === "contact") content = <ContactPage />;
   else if (effectiveView === "resources") content = <ResourcesPage />;
   else if (effectiveView === "property") content = <PropertyDetails />;
   else if (effectiveView === "dashboard") content = <Dashboard />;
