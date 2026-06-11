@@ -59,6 +59,7 @@ import {
   MessageCircle,
   Headphones,
   Building,
+  BookOpen,
 } from "lucide-react";
 import {
   AppProvider,
