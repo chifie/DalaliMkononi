@@ -631,14 +631,22 @@ function StatsStrip() {
 }
 
 function CategoriesSection() {
+  const { browseCategory } = useApp();
   const cats = [
-    { icon: Home, label: "Houses", color: "from-secondary-sky to-primary" },
-    { icon: Building, label: "Apartments", color: "from-amber-500 to-amber-500" },
-    { icon: Award, label: "Villas", color: "from-amber-500 to-orange-600" },
-    { icon: Trees, label: "Land", color: "from-emerald-500 to-green-600" },
-    { icon: Warehouse, label: "Commercial", color: "from-amber-500 to-pink-600" },
-    { icon: Briefcase, label: "Offices", color: "from-secondary-sky to-primary" },
-    { icon: Store, label: "Shops", color: "from-yellow-500 to-amber-600" },
+
+
+
+
+
+
+
+    { icon: Home, label: "Houses", id: "houses", color: "from-secondary-sky to-primary", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" },
+    { icon: Building, label: "Apartments", id: "apartments", color: "from-amber-500 to-amber-500", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600" },
+    { icon: Award, label: "Villas", id: "villas", color: "from-amber-500 to-orange-600", img: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=600" },
+    { icon: Trees, label: "Land", id: "land", color: "from-emerald-500 to-green-600", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" },
+    { icon: Warehouse, label: "Commercial", id: "commercial", color: "from-amber-500 to-pink-600", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" },
+    { icon: Briefcase, label: "Offices", id: "offices", color: "from-secondary-sky to-primary", img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600" },
+    { icon: Store, label: "Shops", id: "shops", color: "from-yellow-500 to-amber-600", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" },
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
@@ -650,14 +658,34 @@ function CategoriesSection() {
       <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
         {cats.map((c, i) => (
           <Reveal key={c.label} delay={i * 50}>
-            <button className="w-full group">
-              <Card className="p-5 flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-secondary-sky dark:hover:border-primary">
-                <div
-                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform`}
-                >
-                  <c.icon className="w-6 h-6" />
+
+
+
+
+
+
+            <button
+              onClick={() => browseCategory(c.id)}
+              className="w-full group"
+            >
+              <Card className="relative p-0 overflow-hidden flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-secondary-sky dark:hover:border-primary">
+                <div className="w-full h-24 overflow-hidden">
+                  <img
+                    src={c.img}
+                    alt={c.label}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
                 </div>
-                <div className="mt-3 text-sm font-semibold text-text-primary">{c.label}</div>
+
+                <div className="absolute bottom-0 left-0 right-0 p-3 flex flex-col items-center">
+                  <div
+                    className={`w-10 h-10 rounded-xl bg-gradient-to-br ${c.color} flex items-center justify-center text-white shadow-lg group-hover:scale-110 group-hover:rotate-3 transition-transform mb-1`}
+                  >
+                    <c.icon className="w-5 h-5" />
+                  </div>
+                  <div className="text-sm font-bold text-white drop-shadow-lg">{c.label}</div>
+                </div>
               </Card>
             </button>
           </Reveal>
@@ -777,7 +805,7 @@ function FeaturedProperties({
                       <Bath className="w-3.5 h-3.5" /> 1 bath
                     </span>
                     <span className="flex items-center gap-1">
-                      <Maximize2 className="w-3.5 h-3.5" /> 85 m²
+                      <Maximize2 className="w-3.5 h-3.5" /> 85 m&sup2;
                     </span>
                   </div>
                   <div className="mt-4 flex items-end justify-between border-t border-border dark:border-border pt-4">
@@ -1866,7 +1894,7 @@ function TenantDashboard() {
                 <StatusBadge status={i.status} />
                 {i.status !== "paid" && (
                   <Button onClick={() => setPayInvoice(i)}>
-                    <Smartphone className="w-4 h-4" />
+                    <Smartphone className="w-5 h-5" />
                     {t("payWithPhone")}
                   </Button>
                 )}
@@ -2632,238 +2660,239 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
     <AuthLayout title={t("createAccount")} subtitle={t("signUpSubtitle")}>
       <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
         <div>
-          <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</h1>
-          <p className="mt-1 text-sm text-text-muted">{t("signUpSubtitle")}</p>
-        </div>
 
-        <div>
-          <p className="text-sm font-medium text-text-secondary dark:text-text-muted mb-2">
-            {t("chooseRole")}
-          </p>
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              { role: "tenant" as Role, icon: UserIcon, desc: t("tenantRoleDesc") },
-              { role: "landlord" as Role, icon: Building2, desc: t("landlordRoleDesc") },
-            ].map((r) => (
-              <button
-                key={r.role}
-                type="button"
-                onClick={() => setForm({ ...form, role: r.role })}
-                className={`p-4 rounded-xl border-2 text-left transition-all ${form.role === r.role ? "border-teal-700 bg-teal-50 dark:bg-teal-950/20 shadow-sm" : "border-slate-200 dark:border-slate-700 hover:border-slate-300"}`}
-              >
-                <r.icon
-                  className={`w-6 h-6 ${form.role === r.role ? "text-primary" : "text-text-muted"}`}
-                />
-                <p className="mt-2 font-semibold text-sm text-text-primary">{t(r.role)}</p>
-                <p className="text-xs text-text-muted mt-0.5">{r.desc}</p>
-              </button>
-            ))}
-          </div>
-        </div>
 
-        <form onSubmit={submit} className="space-y-3">
-          <div>
-            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
-              {t("fullName")}
-            </label>
-            <IconInput
-              icon={UserIcon}
-              value={form.fullName}
-              onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-              onBlur={() => setTouched({ ...touched, fullName: true })}
-              placeholder="Juma Hassan"
-            />
-            <FieldError msg={show("fullName") ? errors.fullName : ""} />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
-              {t("email")}
-            </label>
-            <IconInput
-              icon={Mail}
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              onBlur={() => setTouched({ ...touched, email: true })}
-              placeholder="you@email.com"
-            />
-            <FieldError msg={show("email") ? errors.email : ""} />
-          </div>
-          <div>
-            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
-              {t("phoneNumber")}
-            </label>
-            <IconInput
-              icon={Phone}
-              type="tel"
-              inputMode="numeric"
-              maxLength={10}
-              value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
-              onBlur={() => setTouched({ ...touched, phone: true })}
-              placeholder="0712345678"
-            />
-            <FieldError msg={show("phone") ? errors.phone : ""} />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
-                {t("password")}
-              </label>
-              <PasswordInput
-                value={form.password}
-                onChange={(v) => {
-                  setForm({ ...form, password: v });
-                  setTouched({ ...touched, password: true });
-                }}
-                placeholder="••••••••"
-              />
-              <FieldError msg={show("password") ? errors.password : ""} />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
-                {t("confirmPassword")}
-              </label>
-              <PasswordInput
-                value={form.confirm}
-                onChange={(v) => {
-                  setForm({ ...form, confirm: v });
-                  setTouched({ ...touched, confirm: true });
-                }}
-                placeholder="••••••••"
-              />
-              <FieldError msg={show("confirm") ? errors.confirm : ""} />
-            </div>
-          </div>
-          {err && (
-            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2">
-              <AlertCircle className="w-4 h-4" />
-              {err}
-            </div>
-          )}
-          <Button type="submit" disabled={loading} className="w-full !py-2.5">
-            {loading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <KeyRound className="w-4 h-4" />
-            )}
-            {loading ? "..." : t("createAccount")}
-          </Button>
-        </form>
 
-        <div className="text-center text-sm text-text-muted">
-          {t("haveAccount")}{" "}
-          <button onClick={onSwitch} className="text-primary hover:underline font-medium">
-            {t("signIn")}
-          </button>
-        </div>
-      </div>
-    </AuthLayout>
-  );
-}
 
-function ResourcesPage() {
-  const items = [
-    {
-      icon: BookOpen,
-      title: "Buying Guide",
-      desc: "Step-by-step roadmap to buying property safely in Tanzania.",
-    },
-    {
-      icon: Wallet,
-      title: "Financing & Mortgages",
-      desc: "Compare loan options, deposits, and repayment plans.",
-    },
-    {
-      icon: Shield,
-      title: "Legal & Title Checks",
-      desc: "Understand title deeds, contracts, and verification.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Market Insights",
-      desc: "Latest price trends across Dar, Arusha, Mwanza & more.",
-    },
-    {
-      icon: Building2,
-      title: "Landlord Playbook",
-      desc: "List, screen tenants, collect rent — the smart way.",
-    },
-    {
-      icon: HeartHandshake,
-      title: "Tenant Rights",
-      desc: "Know your rights, responsibilities, and protections.",
-    },
-  ];
-  return (
-    <div className="max-w-7xl mx-auto px-4 py-12">
-      <SectionHeading
-        eyebrow="Resources"
-        title="Learn, decide, and move with confidence"
-        subtitle="Guides, tools and market data for tenants, landlords and agents."
-      />
-      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {items.map((it, i) => (
-          <Reveal key={it.title} delay={i * 60}>
-            <Card className="p-6 group hover:-translate-y-1 hover:shadow-xl transition-all">
-              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-300 flex items-center justify-center">
-                <it.icon className="w-5 h-5" />
-              </div>
-              <h3 className="mt-4 font-bold text-text-primary">{it.title}</h3>
-              <p className="mt-1.5 text-sm text-text-muted">{it.desc}</p>
-              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2 transition-all">
-                Read more <ArrowRight className="w-4 h-4" />
-              </button>
-            </Card>
-          </Reveal>
-        ))}
-      </div>
-    </div>
-  );
-}
 
-function ShellInner() {
-  const { view, currentUser, setView } = useApp();
-  const protectedViews: View[] = ["dashboard"];
-  const effectiveView: View = !currentUser && protectedViews.includes(view) ? "login" : view;
 
-  let content: ReactNode;
-  if (effectiveView === "login") content = <LoginPage onSwitch={() => setView("register")} />;
-  else if (effectiveView === "register")
-    content = <RegisterPage onSwitch={() => setView("login")} />;
-  else if (effectiveView === "home") content = <Landing />;
-  else if (effectiveView === "properties") content = <PropertiesPage />;
-  else if (effectiveView === "agents") content = <AgentsPage />;
-  else if (effectiveView === "contact") content = <ContactPage />;
-  else if (effectiveView === "resources") content = <ResourcesPage />;
-  else if (effectiveView === "property") content = <PropertyDetails />;
-  else if (effectiveView === "dashboard") content = <Dashboard />;
-  else content = (
-    <div className="py-20 text-center animate-[fadeIn_0.3s_ease-out]">
-      <h2 className="text-3xl font-bold text-text-primary">
-        {effectiveView.charAt(0).toUpperCase() + effectiveView.slice(1)} Page
-      </h2>
-      <p className="text-text-muted mt-3">We're working hard to bring this feature to you. Please check back later!</p>
-      <Button className="mt-8" onClick={() => setView("home")}>
-        Return to Home
-      </Button>
-    </div>
-  );
 
-  return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
-      <Navbar />
-      <main className="flex-1">{content}</main>
-      <Footer />
-      <Toaster position="top-right" richColors closeButton />
-    </div>
-  );
-}
 
-export default function DalaliApp() {
-  return (
-    <AppProvider>
-      <Shell />
-    </AppProvider>
-  );
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</

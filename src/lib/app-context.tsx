@@ -11,7 +11,8 @@ export type View =
   | "dashboard"
   | "property"
   | "login"
-  | "register";
+  | "register"
+  | "category";
 
 export type User = {
   id: string;
@@ -28,6 +29,7 @@ export type Property = {
   location: string;
   price: number;
   type: "apartment" | "room" | "commercial";
+  category: "houses" | "apartments" | "villas" | "land" | "commercial" | "offices" | "shops";
   image: string;
   images?: string[];
   verified: boolean;
@@ -58,6 +60,7 @@ type AppState = {
   role: Role;
   view: View;
   selectedPropertyId: string | null;
+  categoryFilter: string | null;
   properties: Property[];
   invoices: Invoice[];
   currentUser: User | null;
@@ -67,6 +70,7 @@ type AppState = {
   setRole: (r: Role) => void;
   setView: (v: View) => void;
   openProperty: (id: string) => void;
+  browseCategory: (category: string) => void;
   addProperty: (
     p: Omit<
       Property,
@@ -94,6 +98,7 @@ const seedProperties: Property[] = [
     location: "Masaki, Dar es Salaam",
     price: 850000,
     type: "apartment",
+    category: "apartments",
     image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
     images: [
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200",
@@ -115,7 +120,13 @@ const seedProperties: Property[] = [
     location: "Sinza, Dar es Salaam",
     price: 180000,
     type: "room",
+    category: "apartments",
     image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200",
+      "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1200",
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200",
+    ],
     verified: true,
     amenities: ["waterAvailable", "subMeter"],
     description: "Clean, well-ventilated single room. Shared bathroom. Quiet neighborhood.",
@@ -130,7 +141,13 @@ const seedProperties: Property[] = [
     location: "Dodoma CBD",
     price: 1200000,
     type: "commercial",
+    category: "commercial",
     image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
+    ],
     verified: true,
     amenities: ["security", "parking"],
     description: "Prime commercial space, ground floor, perfect for retail or office.",
@@ -145,7 +162,13 @@ const seedProperties: Property[] = [
     location: "Mikocheni, Dar es Salaam",
     price: 450000,
     type: "apartment",
+    category: "apartments",
     image: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200",
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
+    ],
     verified: true,
     amenities: ["waterAvailable", "subMeter", "security"],
     description: "Bright 1-bedroom with balcony, modern kitchen, secure compound.",
@@ -160,7 +183,13 @@ const seedProperties: Property[] = [
     location: "Mbezi Beach",
     price: 1500000,
     type: "apartment",
+    category: "houses",
     image: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
+      "https://images.unsplash.com/photo-1575517111839-3a3843a7f794?w=1200",
+      "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1200",
+    ],
     verified: false,
     amenities: ["waterAvailable", "parking", "security"],
     description: "4-bedroom standalone house with garden and parking for two cars.",
@@ -176,9 +205,334 @@ const seedProperties: Property[] = [
     price: 120000,
     type: "room",
     image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200",
+    ],
     verified: true,
     amenities: ["waterAvailable"],
     description: "Affordable room near UDSM, ideal for students.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  // Houses
+  {
+    id: "p7",
+    title: "3BR Bungalow with Garden",
+    location: "Mikocheni, Dar es Salaam",
+    price: 1200000,
+    type: "apartment",
+    category: "houses",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
+      "https://images.unsplash.com/photo-1575517111839-3a3843a7f794?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "parking", "security"],
+    description: "Beautiful 3-bedroom bungalow with spacious garden, modern kitchen, and secure compound in a quiet neighborhood.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p8",
+    title: "4BR Executive House",
+    location: "Mbezi Beach, Dar es Salaam",
+    price: 2500000,
+    type: "apartment",
+    category: "houses",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "parking", "security"],
+    description: "Luxurious 4-bedroom executive house with swimming pool, fitted kitchen, and 24-hour security.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p9",
+    title: "2BR Modern House",
+    location: "Sinza, Dar es Salaam",
+    price: 650000,
+    type: "apartment",
+    category: "houses",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
+    ],
+    verified: false,
+    amenities: ["waterAvailable", "parking"],
+    description: "Modern 2-bedroom house with tiled floors, built-in wardrobes, and a small backyard.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  // Villas
+  {
+    id: "p10",
+    title: "Luxury Beachfront Villa",
+    location: "Kunduchi, Dar es Salaam",
+    price: 5000000,
+    type: "apartment",
+    category: "villas",
+    image: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200",
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "parking", "security"],
+    description: "Exquisite beachfront villa with private pool, panoramic ocean views, and premium finishes throughout.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p11",
+    title: "Hilltop Luxury Villa",
+    location: "Arusha",
+    price: 3500000,
+    type: "apartment",
+    category: "villas",
+    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
+      "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "parking", "security"],
+    description: "Stunning hilltop villa in Arusha with panoramic views of Mount Meru, infinity pool, and lush gardens.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p12",
+    title: "Beachside Villa with Pool",
+    location: "Zanzibar",
+    price: 6000000,
+    type: "apartment",
+    category: "villas",
+    image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "parking", "security"],
+    description: "Beautiful beachside villa in Zanzibar with private pool, traditional Swahili architecture, and modern amenities.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  // Land
+  {
+    id: "p13",
+    title: "Prime Residential Plot",
+    location: "Mikocheni, Dar es Salaam",
+    price: 80000000,
+    type: "commercial",
+    category: "land",
+    image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable", "security"],
+    description: "Prime residential plot in Mikocheni, 500 sqm, with title deed, ready for construction.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p14",
+    title: "Agricultural Land",
+    location: "Morogoro",
+    price: 25000000,
+    type: "commercial",
+    category: "land",
+    image: "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
+    ],
+    verified: true,
+    amenities: ["waterAvailable"],
+    description: "Fertile agricultural land in Morogoro, 5 acres, with water access and road frontage.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p15",
+    title: "Commercial Plot CBD",
+    location: "Dodoma",
+    price: 120000000,
+    type: "commercial",
+    category: "land",
+    image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
+    ],
+    verified: true,
+    amenities: ["security", "parking"],
+    description: "Commercial plot in Dodoma CBD, 1,000 sqm, ideal for office building or retail development.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  // Offices
+  {
+    id: "p16",
+    title: "Modern Office Space",
+    location: "Masaki, Dar es Salaam",
+    price: 2000000,
+    type: "commercial",
+    category: "offices",
+    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
+    ],
+    verified: true,
+    amenities: ["security", "parking"],
+    description: "Fully furnished modern office space in Masaki, open-plan layout with meeting rooms and high-speed internet.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p17",
+    title: "Executive Office Suite",
+    location: "Upanga, Dar es Salaam",
+    price: 1500000,
+    type: "commercial",
+    category: "offices",
+    image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
+    ],
+    verified: true,
+    amenities: ["security", "parking"],
+    description: "Executive office suite in Upanga, private offices with reception area and boardroom.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p18",
+    title: "Co-working Space Desks",
+    location: "Kijitonyama, Dar es Salaam",
+    price: 350000,
+    type: "commercial",
+    category: "offices",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
+    ],
+    verified: false,
+    amenities: ["security"],
+    description: "Affordable co-working space with dedicated desks, high-speed WiFi, and meeting room access.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  // Shops
+  {
+    id: "p19",
+    title: "Retail Shop Space",
+    location: "Mlimani City, Dar es Salaam",
+    price: 1800000,
+    type: "commercial",
+    category: "shops",
+    image: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
+      "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
+    ],
+    verified: true,
+    amenities: ["security", "parking"],
+    description: "Prime retail shop in Mlimani City, high foot traffic area, perfect for fashion or electronics.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p20",
+    title: "Corner Shop Space",
+    location: "Kariakoo, Dar es Salaam",
+    price: 850000,
+    type: "commercial",
+    category: "shops",
+    image: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
+    ],
+    verified: true,
+    amenities: ["security"],
+    description: "Busy corner shop in Kariakoo market area, high visibility and foot traffic daily.",
+    landlordId: "l1",
+    landlordName: "Juma Hassan",
+    landlordPhone: "+255712345678",
+    vacant: true,
+  },
+  {
+    id: "p21",
+    title: "Boutique Store Front",
+    location: "Msasani, Dar es Salaam",
+    price: 1200000,
+    type: "commercial",
+    category: "shops",
+    image: "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=800",
+    images: [
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
+      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
+      "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
+    ],
+    verified: true,
+    amenities: ["security", "parking"],
+    description: "Charming boutique store front in Msasani, ideal for fashion, gifts, or a café.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -270,6 +624,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role>("tenant");
   const [view, setView] = useState<View>("home");
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
+  const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [properties, setProperties] = useState<Property[]>(seedProperties);
   const [invoices, setInvoices] = useState<Invoice[]>(seedInvoices);
   const [users, setUsers] = useState<User[]>(seedUsers);
@@ -316,6 +671,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       role,
       view,
       selectedPropertyId,
+      categoryFilter,
       properties,
       invoices,
       currentUser,
@@ -327,6 +683,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       openProperty: (id) => {
         setSelectedPropertyId(id);
         setView("property");
+      },
+      browseCategory: (category) => {
+        setCategoryFilter(category);
+        setView("category");
       },
       addProperty: (p) => {
         setProperties((prev) => [
