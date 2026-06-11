@@ -199,6 +199,7 @@ function Navbar() {
   }[] = [
     { key: "home", label: t("home"), icon: Home },
     { key: "properties", label: t("properties"), icon: Building2 },
+    { key: "resources" as const, label: "Resources", icon: BookOpen },
     ...(currentUser
       ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }]
       : []),
