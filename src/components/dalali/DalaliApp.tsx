@@ -2596,6 +2596,70 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
 }
 
 function Shell() {
+  return <ShellInner />;
+}
+
+function ResourcesPage() {
+  const items = [
+    {
+      icon: BookOpen,
+      title: "Buying Guide",
+      desc: "Step-by-step roadmap to buying property safely in Tanzania.",
+    },
+    {
+      icon: Wallet,
+      title: "Financing & Mortgages",
+      desc: "Compare loan options, deposits, and repayment plans.",
+    },
+    {
+      icon: Shield,
+      title: "Legal & Title Checks",
+      desc: "Understand title deeds, contracts, and verification.",
+    },
+    {
+      icon: TrendingUp,
+      title: "Market Insights",
+      desc: "Latest price trends across Dar, Arusha, Mwanza & more.",
+    },
+    {
+      icon: Building2,
+      title: "Landlord Playbook",
+      desc: "List, screen tenants, collect rent — the smart way.",
+    },
+    {
+      icon: HeartHandshake,
+      title: "Tenant Rights",
+      desc: "Know your rights, responsibilities, and protections.",
+    },
+  ];
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <SectionHeading
+        eyebrow="Resources"
+        title="Learn, decide, and move with confidence"
+        subtitle="Guides, tools and market data for tenants, landlords and agents."
+      />
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {items.map((it, i) => (
+          <Reveal key={it.title} delay={i * 60}>
+            <Card className="p-6 group hover:-translate-y-1 hover:shadow-xl transition-all">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-teal-600 dark:text-teal-300 flex items-center justify-center">
+                <it.icon className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-bold text-text-primary">{it.title}</h3>
+              <p className="mt-1.5 text-sm text-text-muted">{it.desc}</p>
+              <button className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:gap-2 transition-all">
+                Read more <ArrowRight className="w-4 h-4" />
+              </button>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ShellInner() {
   const { view, currentUser, setView } = useApp();
   const protectedViews: View[] = ["dashboard"];
   const effectiveView: View = !currentUser && protectedViews.includes(view) ? "login" : view;
