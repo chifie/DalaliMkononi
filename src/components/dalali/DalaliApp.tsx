@@ -195,11 +195,9 @@ function Navbar() {
   const navItems = [
     { key: "home" as View, label: t("home"), icon: Home },
     { key: "properties" as View, label: t("properties"), icon: Building2 },
-    { key: "about" as View, label: "About Us", icon: Building },
-    { key: "services" as View, label: "Services", icon: Briefcase },
-    { key: "contact" as View, label: "Contacts", icon: Headphones },
     { key: "agents" as View, label: "Agents", icon: Users },
     { key: "resources" as View, label: "Resources", icon: BookOpen },
+    { key: "contact" as View, label: "Contact", icon: Headphones },
     ...(currentUser
       ? [{ key: "dashboard" as View, label: t("dashboard"), icon: LayoutDashboard }]
       : []),
