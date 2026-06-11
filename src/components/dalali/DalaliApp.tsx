@@ -192,16 +192,16 @@ function Badge({
 function Navbar() {
   const { t, lang, setLang, theme, toggleTheme, view, setView, currentUser, logout } = useApp();
   const [open, setOpen] = useState(false);
-  const navItems: {
-    key: typeof view;
-    label: string;
-    icon: React.ComponentType<{ className?: string }>;
-  }[] = [
-    { key: "home", label: t("home"), icon: Home },
-    { key: "properties", label: t("properties"), icon: Building2 },
-    { key: "resources" as const, label: "Resources", icon: BookOpen },
+  const navItems = [
+    { key: "home" as View, label: t("home"), icon: Home },
+    { key: "properties" as View, label: t("properties"), icon: Building2 },
+    { key: "about" as View, label: "About Us", icon: Building },
+    { key: "services" as View, label: "Services", icon: Briefcase },
+    { key: "contact" as View, label: "Contacts", icon: Headphones },
+    { key: "agents" as View, label: "Agents", icon: Users },
+    { key: "resources" as View, label: "Resources", icon: BookOpen },
     ...(currentUser
-      ? [{ key: "dashboard" as const, label: t("dashboard"), icon: LayoutDashboard }]
+      ? [{ key: "dashboard" as View, label: t("dashboard"), icon: LayoutDashboard }]
       : []),
   ];
   return (
@@ -216,12 +216,12 @@ function Navbar() {
           </div>
           DalaliMkononi
         </button>
-        <nav className="hidden md:flex items-center gap-1">
+        <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
           {navItems.map((n) => (
             <button
               key={n.key}
               onClick={() => setView(n.key)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}
+              className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition whitespace-nowrap ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}
             >
               <n.icon className="w-4 h-4" />
               {n.label}
@@ -276,7 +276,7 @@ function Navbar() {
             </div>
           )}
           <button
-            className="md:hidden p-2 rounded-lg hover:bg-bg-hover"
+            className="lg:hidden p-2 rounded-lg hover:bg-bg-hover"
             onClick={() => setOpen(!open)}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -284,7 +284,7 @@ function Navbar() {
         </div>
       </div>
       {open && (
-        <div className="md:hidden border-t border-border px-4 py-3 space-y-2 bg-card">
+        <div className="lg:hidden border-t border-border px-4 py-3 space-y-2 bg-card">
           {navItems.map((n) => (
             <button
               key={n.key}
@@ -2673,6 +2673,17 @@ function ShellInner() {
   else if (effectiveView === "resources") content = <ResourcesPage />;
   else if (effectiveView === "property") content = <PropertyDetails />;
   else if (effectiveView === "dashboard") content = <Dashboard />;
+  else content = (
+    <div className="py-20 text-center animate-[fadeIn_0.3s_ease-out]">
+      <h2 className="text-3xl font-bold text-text-primary">
+        {effectiveView.charAt(0).toUpperCase() + effectiveView.slice(1)} Page
+      </h2>
+      <p className="text-text-muted mt-3">We're working hard to bring this feature to you. Please check back later!</p>
+      <Button className="mt-8" onClick={() => setView("home")}>
+        Return to Home
+      </Button>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
