@@ -235,7 +235,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Beautiful 3-bedroom bungalow with spacious garden, modern kitchen, and secure compound in a quiet neighborhood.",
+    description:
+      "Beautiful 3-bedroom bungalow with spacious garden, modern kitchen, and secure compound in a quiet neighborhood.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -256,7 +257,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Luxurious 4-bedroom executive house with swimming pool, fitted kitchen, and 24-hour security.",
+    description:
+      "Luxurious 4-bedroom executive house with swimming pool, fitted kitchen, and 24-hour security.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -277,7 +279,8 @@ const seedProperties: Property[] = [
     ],
     verified: false,
     amenities: ["waterAvailable", "parking"],
-    description: "Modern 2-bedroom house with tiled floors, built-in wardrobes, and a small backyard.",
+    description:
+      "Modern 2-bedroom house with tiled floors, built-in wardrobes, and a small backyard.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -299,7 +302,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Exquisite beachfront villa with private pool, panoramic ocean views, and premium finishes throughout.",
+    description:
+      "Exquisite beachfront villa with private pool, panoramic ocean views, and premium finishes throughout.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -320,7 +324,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Stunning hilltop villa in Arusha with panoramic views of Mount Meru, infinity pool, and lush gardens.",
+    description:
+      "Stunning hilltop villa in Arusha with panoramic views of Mount Meru, infinity pool, and lush gardens.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -341,7 +346,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Beautiful beachside villa in Zanzibar with private pool, traditional Swahili architecture, and modern amenities.",
+    description:
+      "Beautiful beachside villa in Zanzibar with private pool, traditional Swahili architecture, and modern amenities.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -363,7 +369,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable", "security"],
-    description: "Prime residential plot in Mikocheni, 500 sqm, with title deed, ready for construction.",
+    description:
+      "Prime residential plot in Mikocheni, 500 sqm, with title deed, ready for construction.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -384,7 +391,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["waterAvailable"],
-    description: "Fertile agricultural land in Morogoro, 5 acres, with water access and road frontage.",
+    description:
+      "Fertile agricultural land in Morogoro, 5 acres, with water access and road frontage.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -405,7 +413,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Commercial plot in Dodoma CBD, 1,000 sqm, ideal for office building or retail development.",
+    description:
+      "Commercial plot in Dodoma CBD, 1,000 sqm, ideal for office building or retail development.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -427,7 +436,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Fully furnished modern office space in Masaki, open-plan layout with meeting rooms and high-speed internet.",
+    description:
+      "Fully furnished modern office space in Masaki, open-plan layout with meeting rooms and high-speed internet.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -448,7 +458,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Executive office suite in Upanga, private offices with reception area and boardroom.",
+    description:
+      "Executive office suite in Upanga, private offices with reception area and boardroom.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -469,7 +480,8 @@ const seedProperties: Property[] = [
     ],
     verified: false,
     amenities: ["security"],
-    description: "Affordable co-working space with dedicated desks, high-speed WiFi, and meeting room access.",
+    description:
+      "Affordable co-working space with dedicated desks, high-speed WiFi, and meeting room access.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -491,7 +503,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Prime retail shop in Mlimani City, high foot traffic area, perfect for fashion or electronics.",
+    description:
+      "Prime retail shop in Mlimani City, high foot traffic area, perfect for fashion or electronics.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
@@ -512,7 +525,8 @@ const seedProperties: Property[] = [
     ],
     verified: true,
     amenities: ["security"],
-    description: "Busy corner shop in Kariakoo market area, high visibility and foot traffic daily.",
+    description:
+      "Busy corner shop in Kariakoo market area, high visibility and foot traffic daily.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
