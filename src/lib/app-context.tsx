@@ -662,7 +662,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setRole(u.role);
         setView("dashboard");
       }
-    } catch {}
+    } catch {
+      // session data is corrupt; reset silently
+    }
   }, []);
 
   useEffect(() => {
@@ -780,18 +782,31 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       t: (k) => translations[lang][k] ?? translations.en[k] ?? k,
     }),
-    [lang, theme, role, view, selectedPropertyId, properties, invoices, currentUser, users],
+    [
+      lang,
+      theme,
+      role,
+      view,
+      selectedPropertyId,
+      categoryFilter,
+      properties,
+      invoices,
+      currentUser,
+      users,
+    ],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useApp() {
   const ctx = useContext(AppCtx);
   if (!ctx) throw new Error("useApp must be used within AppProvider");
   return ctx;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function formatTsh(n: number) {
   return n.toLocaleString("en-US") + " Tsh";
 }
