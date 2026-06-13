@@ -634,20 +634,55 @@ function StatsStrip() {
 function CategoriesSection() {
   const { browseCategory } = useApp();
   const cats = [
-
-
-
-
-
-
-
-    { icon: Home, label: "Houses", id: "houses", color: "from-secondary-sky to-primary", img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600" },
-    { icon: Building, label: "Apartments", id: "apartments", color: "from-amber-500 to-amber-500", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600" },
-    { icon: Award, label: "Villas", id: "villas", color: "from-amber-500 to-orange-600", img: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=600" },
-    { icon: Trees, label: "Land", id: "land", color: "from-emerald-500 to-green-600", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600" },
-    { icon: Warehouse, label: "Commercial", id: "commercial", color: "from-amber-500 to-pink-600", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" },
-    { icon: Briefcase, label: "Offices", id: "offices", color: "from-secondary-sky to-primary", img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600" },
-    { icon: Store, label: "Shops", id: "shops", color: "from-yellow-500 to-amber-600", img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600" },
+    {
+      icon: Home,
+      label: "Houses",
+      id: "houses",
+      color: "from-secondary-sky to-primary",
+      img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600",
+    },
+    {
+      icon: Building,
+      label: "Apartments",
+      id: "apartments",
+      color: "from-amber-500 to-amber-500",
+      img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600",
+    },
+    {
+      icon: Award,
+      label: "Villas",
+      id: "villas",
+      color: "from-amber-500 to-orange-600",
+      img: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=600",
+    },
+    {
+      icon: Trees,
+      label: "Land",
+      id: "land",
+      color: "from-emerald-500 to-green-600",
+      img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600",
+    },
+    {
+      icon: Warehouse,
+      label: "Commercial",
+      id: "commercial",
+      color: "from-amber-500 to-pink-600",
+      img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600",
+    },
+    {
+      icon: Briefcase,
+      label: "Offices",
+      id: "offices",
+      color: "from-secondary-sky to-primary",
+      img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600",
+    },
+    {
+      icon: Store,
+      label: "Shops",
+      id: "shops",
+      color: "from-yellow-500 to-amber-600",
+      img: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600",
+    },
   ];
   return (
     <section className="max-w-7xl mx-auto px-4 py-16">
@@ -659,16 +694,7 @@ function CategoriesSection() {
       <div className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
         {cats.map((c, i) => (
           <Reveal key={c.label} delay={i * 50}>
-
-
-
-
-
-
-            <button
-              onClick={() => browseCategory(c.id)}
-              className="w-full group"
-            >
+            <button onClick={() => browseCategory(c.id)} className="w-full group">
               <Card className="relative p-0 overflow-hidden flex flex-col items-center text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300 border-transparent hover:border-secondary-sky dark:hover:border-primary">
                 <div className="w-full h-24 overflow-hidden">
                   <img
@@ -1767,7 +1793,12 @@ function AddPropertyModal({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          onAdd({ ...form, amenities: ["waterAvailable", "subMeter"], description: form.title, category: form.category });
+          onAdd({
+            ...form,
+            amenities: ["waterAvailable", "subMeter"],
+            description: form.title,
+            category: form.category,
+          });
         }}
         className="space-y-3"
       >
@@ -1815,9 +1846,7 @@ function AddPropertyModal({
           <label className="text-xs text-text-muted">Category</label>
           <Select
             value={form.category}
-            onChange={(e) =>
-              setForm({ ...form, category: e.target.value as Property["category"] })
-            }
+            onChange={(e) => setForm({ ...form, category: e.target.value as Property["category"] })}
           >
             <option value="houses">Houses</option>
             <option value="apartments">Apartments</option>
@@ -2280,14 +2309,70 @@ function AgentsPage() {
     deals: number;
     phone: string;
   }[] = [
-    { name: "Levina", role: "Senior Agent", city: "Dar es Salaam", rating: 4.9, deals: 124, phone: "+255712000001" },
-    { name: "George", role: "Property Advisor", city: "Arusha", rating: 4.8, deals: 98, phone: "+255712000002" },
-    { name: "Fetty", role: "Rentals Specialist", city: "Mwanza", rating: 4.9, deals: 110, phone: "+255712000003" },
-    { name: "Winnie", role: "Luxury Homes", city: "Zanzibar", rating: 5.0, deals: 87, phone: "+255712000004" },
-    { name: "Stellah", role: "Verified Agent", city: "Dodoma", rating: 4.7, deals: 76, phone: "+255712000005" },
-    { name: "Elbarick", role: "Commercial Lead", city: "Mbeya", rating: 4.8, deals: 64, phone: "+255712000006" },
-    { name: "John", role: "Top Broker", city: "Morogoro", rating: 4.9, deals: 132, phone: "+255712000007" },
-    { name: "Neema", role: "Residential Expert", city: "Tanga", rating: 4.8, deals: 71, phone: "+255712000008" },
+    {
+      name: "Levina",
+      role: "Senior Agent",
+      city: "Dar es Salaam",
+      rating: 4.9,
+      deals: 124,
+      phone: "+255712000001",
+    },
+    {
+      name: "George",
+      role: "Property Advisor",
+      city: "Arusha",
+      rating: 4.8,
+      deals: 98,
+      phone: "+255712000002",
+    },
+    {
+      name: "Fetty",
+      role: "Rentals Specialist",
+      city: "Mwanza",
+      rating: 4.9,
+      deals: 110,
+      phone: "+255712000003",
+    },
+    {
+      name: "Winnie",
+      role: "Luxury Homes",
+      city: "Zanzibar",
+      rating: 5.0,
+      deals: 87,
+      phone: "+255712000004",
+    },
+    {
+      name: "Stellah",
+      role: "Verified Agent",
+      city: "Dodoma",
+      rating: 4.7,
+      deals: 76,
+      phone: "+255712000005",
+    },
+    {
+      name: "Elbarick",
+      role: "Commercial Lead",
+      city: "Mbeya",
+      rating: 4.8,
+      deals: 64,
+      phone: "+255712000006",
+    },
+    {
+      name: "John",
+      role: "Top Broker",
+      city: "Morogoro",
+      rating: 4.9,
+      deals: 132,
+      phone: "+255712000007",
+    },
+    {
+      name: "Neema",
+      role: "Residential Expert",
+      city: "Tanga",
+      rating: 4.8,
+      deals: 71,
+      phone: "+255712000008",
+    },
   ];
   const gradients = [
     "from-teal-500 to-emerald-500",
@@ -2369,7 +2454,12 @@ function ContactPage() {
   const channels = [
     { icon: Phone, label: "Call us", value: "+255 712 000 000", href: "tel:+255712000000" },
     { icon: Mail, label: "Email", value: "hello@dalali.tz", href: "mailto:hello@dalali.tz" },
-    { icon: MessageCircle, label: "WhatsApp", value: "+255 712 000 000", href: "https://wa.me/255712000000" },
+    {
+      icon: MessageCircle,
+      label: "WhatsApp",
+      value: "+255 712 000 000",
+      href: "https://wa.me/255712000000",
+    },
     { icon: MapPin, label: "Office", value: "Masaki, Dar es Salaam", href: "#" },
   ];
   const submit = (e: FormEvent) => {
@@ -2456,7 +2546,11 @@ function ContactPage() {
               />
             </div>
             <Button type="submit" disabled={sending} className="w-full">
-              {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+              {sending ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Send className="w-4 h-4" />
+              )}
               {sending ? "Sending..." : "Send message"}
             </Button>
           </form>
@@ -2694,7 +2788,10 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
             <IconInput
               icon={UserIcon}
               value={form.fullName}
-              onChange={(e) => { setForm({ ...form, fullName: e.target.value }); setTouched({ ...touched, fullName: true }); }}
+              onChange={(e) => {
+                setForm({ ...form, fullName: e.target.value });
+                setTouched({ ...touched, fullName: true });
+              }}
               placeholder="Juma Hassan"
               autoComplete="name"
             />
@@ -2708,7 +2805,10 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
               icon={Mail}
               type="email"
               value={form.email}
-              onChange={(e) => { setForm({ ...form, email: e.target.value }); setTouched({ ...touched, email: true }); }}
+              onChange={(e) => {
+                setForm({ ...form, email: e.target.value });
+                setTouched({ ...touched, email: true });
+              }}
               placeholder="you@email.com"
               autoComplete="email"
             />
@@ -2722,7 +2822,10 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
               icon={Phone}
               type="tel"
               value={form.phone}
-              onChange={(e) => { setForm({ ...form, phone: e.target.value }); setTouched({ ...touched, phone: true }); }}
+              onChange={(e) => {
+                setForm({ ...form, phone: e.target.value });
+                setTouched({ ...touched, phone: true });
+              }}
               placeholder="0712345678"
               autoComplete="tel"
             />
@@ -2732,14 +2835,28 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
             <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
               {t("password")}
             </label>
-            <PasswordInput value={form.password} onChange={(v) => { setForm({ ...form, password: v }); setTouched({ ...touched, password: true }); }} placeholder="••••••••" />
+            <PasswordInput
+              value={form.password}
+              onChange={(v) => {
+                setForm({ ...form, password: v });
+                setTouched({ ...touched, password: true });
+              }}
+              placeholder="••••••••"
+            />
             <FieldError msg={show("password") ? errors.password : undefined} />
           </div>
           <div>
             <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
               {t("confirmPassword")}
             </label>
-            <PasswordInput value={form.confirm} onChange={(v) => { setForm({ ...form, confirm: v }); setTouched({ ...touched, confirm: true }); }} placeholder="••••••••" />
+            <PasswordInput
+              value={form.confirm}
+              onChange={(v) => {
+                setForm({ ...form, confirm: v });
+                setTouched({ ...touched, confirm: true });
+              }}
+              placeholder="••••••••"
+            />
             <FieldError msg={show("confirm") ? errors.confirm : undefined} />
           </div>
           <div>
@@ -2754,13 +2871,27 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
                   onClick={() => setForm({ ...form, role: r })}
                   className={`p-3 rounded-lg border-2 text-sm font-semibold transition ${form.role === r ? "border-primary bg-bg-section text-primary" : "border-border text-text-muted hover:border-slate-400"}`}
                 >
-                  {r === "tenant" ? <><UserIcon className="w-4 h-4 inline mr-1" />{t("tenant")}</> : <><Building2 className="w-4 h-4 inline mr-1" />{t("landlord")}</>}
+                  {r === "tenant" ? (
+                    <>
+                      <UserIcon className="w-4 h-4 inline mr-1" />
+                      {t("tenant")}
+                    </>
+                  ) : (
+                    <>
+                      <Building2 className="w-4 h-4 inline mr-1" />
+                      {t("landlord")}
+                    </>
+                  )}
                 </button>
               ))}
             </div>
           </div>
           <Button type="submit" disabled={loading} className="w-full !py-2.5">
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
+            {loading ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
+            ) : (
+              <UserPlus className="w-4 h-4" />
+            )}
             {loading ? "..." : t("signUp")}
           </Button>
         </form>
@@ -2776,20 +2907,29 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
 }
 
 /* ---------- Auth Layout ---------- */
-function AuthLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle?: string }) {
+function AuthLayout({
+  children,
+  title,
+  subtitle,
+}: {
+  children: ReactNode;
+  title: string;
+  subtitle?: string;
+}) {
   const { setView } = useApp();
   return (
     <div className="min-h-[90vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-bg-section via-background to-bg-section dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <div className="w-full max-w-md">
-        <button onClick={() => setView("home")} className="flex items-center gap-2 mx-auto mb-8 text-text-primary font-bold text-lg">
+        <button
+          onClick={() => setView("home")}
+          className="flex items-center gap-2 mx-auto mb-8 text-text-primary font-bold text-lg"
+        >
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white">
             <Home className="w-4 h-4" />
           </div>
           DalaliMkononi
         </button>
-        <Card className="p-6 sm:p-8 shadow-xl">
-          {children}
-        </Card>
+        <Card className="p-6 sm:p-8 shadow-xl">{children}</Card>
       </div>
     </div>
   );
@@ -2798,12 +2938,36 @@ function AuthLayout({ children, title, subtitle }: { children: ReactNode; title:
 /* ---------- Resources Page ---------- */
 function ResourcesPage() {
   const articles = [
-    { title: "How to Rent Your First Apartment in Tanzania", desc: "A step-by-step guide for first-time renters.", icon: BookOpen },
-    { title: "Understanding Property Taxes in Tanzania", desc: "What every landlord and tenant should know.", icon: FileText },
-    { title: "Top 10 Neighborhoods in Dar es Salaam", desc: "Find the best area for your lifestyle and budget.", icon: MapPin },
-    { title: "Smart Home Technology for Tanzanian Homes", desc: "Upgrade your property with modern tech.", icon: Zap },
-    { title: "Guide to Mobile Money Rent Payments", desc: "How to pay rent safely via M-Pesa and Tigo Pesa.", icon: Smartphone },
-    { title: "Tips for First-Time Home Buyers", desc: "Everything you need to know before purchasing.", icon: Home },
+    {
+      title: "How to Rent Your First Apartment in Tanzania",
+      desc: "A step-by-step guide for first-time renters.",
+      icon: BookOpen,
+    },
+    {
+      title: "Understanding Property Taxes in Tanzania",
+      desc: "What every landlord and tenant should know.",
+      icon: FileText,
+    },
+    {
+      title: "Top 10 Neighborhoods in Dar es Salaam",
+      desc: "Find the best area for your lifestyle and budget.",
+      icon: MapPin,
+    },
+    {
+      title: "Smart Home Technology for Tanzanian Homes",
+      desc: "Upgrade your property with modern tech.",
+      icon: Zap,
+    },
+    {
+      title: "Guide to Mobile Money Rent Payments",
+      desc: "How to pay rent safely via M-Pesa and Tigo Pesa.",
+      icon: Smartphone,
+    },
+    {
+      title: "Tips for First-Time Home Buyers",
+      desc: "Everything you need to know before purchasing.",
+      icon: Home,
+    },
   ];
   return (
     <div className="max-w-7xl mx-auto px-4 py-12">
@@ -2819,7 +2983,9 @@ function ResourcesPage() {
               <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-primary dark:text-secondary-sky flex items-center justify-center">
                 <a.icon className="w-5 h-5" />
               </div>
-              <h3 className="mt-4 font-semibold text-text-primary group-hover:text-primary transition-colors">{a.title}</h3>
+              <h3 className="mt-4 font-semibold text-text-primary group-hover:text-primary transition-colors">
+                {a.title}
+              </h3>
               <p className="mt-2 text-sm text-text-muted">{a.desc}</p>
               <div className="mt-4 text-xs font-semibold text-primary dark:text-secondary-sky inline-flex items-center gap-1 group-hover:gap-2 transition-all">
                 Read more <ArrowRight className="w-3 h-3" />
@@ -2837,14 +3003,65 @@ function CategoryPage() {
   const { categoryFilter, properties, t, setView, openProperty } = useApp();
   const [liked, setLiked] = useState<Record<string, boolean>>({});
 
-  const categoryConfig: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; desc: string; color: string; heroImg: string }> = {
-    houses: { label: "Houses", icon: Home, desc: "Beautiful standalone homes for families and individuals.", color: "from-secondary-sky to-primary", heroImg: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200" },
-    apartments: { label: "Apartments", icon: Building, desc: "Modern flats and apartments in prime locations.", color: "from-amber-500 to-amber-600", heroImg: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200" },
-    villas: { label: "Villas", icon: Award, desc: "Luxury villas with premium amenities and stunning views.", color: "from-amber-500 to-orange-600", heroImg: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200" },
-    land: { label: "Land", icon: Trees, desc: "Plots and acreage for building your dream property.", color: "from-emerald-500 to-green-600", heroImg: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200" },
-    commercial: { label: "Commercial", icon: Warehouse, desc: "Commercial spaces for retail, warehousing and more.", color: "from-purple-500 to-pink-600", heroImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200" },
-    offices: { label: "Offices", icon: Briefcase, desc: "Professional office spaces in business districts.", color: "from-sky-500 to-indigo-600", heroImg: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200" },
-    shops: { label: "Shops", icon: Store, desc: "Retail shop spaces in high-traffic areas.", color: "from-yellow-500 to-amber-600", heroImg: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" },
+  const categoryConfig: Record<
+    string,
+    {
+      label: string;
+      icon: React.ComponentType<{ className?: string }>;
+      desc: string;
+      color: string;
+      heroImg: string;
+    }
+  > = {
+    houses: {
+      label: "Houses",
+      icon: Home,
+      desc: "Beautiful standalone homes for families and individuals.",
+      color: "from-secondary-sky to-primary",
+      heroImg: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
+    },
+    apartments: {
+      label: "Apartments",
+      icon: Building,
+      desc: "Modern flats and apartments in prime locations.",
+      color: "from-amber-500 to-amber-600",
+      heroImg: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200",
+    },
+    villas: {
+      label: "Villas",
+      icon: Award,
+      desc: "Luxury villas with premium amenities and stunning views.",
+      color: "from-amber-500 to-orange-600",
+      heroImg: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200",
+    },
+    land: {
+      label: "Land",
+      icon: Trees,
+      desc: "Plots and acreage for building your dream property.",
+      color: "from-emerald-500 to-green-600",
+      heroImg: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
+    },
+    commercial: {
+      label: "Commercial",
+      icon: Warehouse,
+      desc: "Commercial spaces for retail, warehousing and more.",
+      color: "from-purple-500 to-pink-600",
+      heroImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
+    },
+    offices: {
+      label: "Offices",
+      icon: Briefcase,
+      desc: "Professional office spaces in business districts.",
+      color: "from-sky-500 to-indigo-600",
+      heroImg: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
+    },
+    shops: {
+      label: "Shops",
+      icon: Store,
+      desc: "Retail shop spaces in high-traffic areas.",
+      color: "from-yellow-500 to-amber-600",
+      heroImg: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
+    },
   };
 
   const config = categoryFilter ? categoryConfig[categoryFilter] : null;
@@ -2854,7 +3071,10 @@ function CategoryPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-text-primary">Category not found</h1>
-        <button onClick={() => setView("home")} className="mt-4 text-primary hover:underline inline-flex items-center gap-1">
+        <button
+          onClick={() => setView("home")}
+          className="mt-4 text-primary hover:underline inline-flex items-center gap-1"
+        >
           <ChevronLeft className="w-4 h-4" /> Back to Home
         </button>
       </div>
@@ -2878,7 +3098,9 @@ function CategoryPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
           <div className="flex items-center gap-3">
-            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${config.color} flex items-center justify-center text-white shadow-lg`}>
+            <div
+              className={`w-12 h-12 rounded-xl bg-gradient-to-br ${config.color} flex items-center justify-center text-white shadow-lg`}
+            >
               <config.icon className="w-6 h-6" />
             </div>
             <div>
@@ -2930,22 +3152,39 @@ function CategoryPage() {
                   </button>
                   {p.images && p.images.length > 1 && (
                     <div className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-black/50 backdrop-blur text-white text-[10px] font-medium flex items-center gap-1">
-                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21" strokeWidth="2"/></svg>
+                      <svg
+                        className="w-3 h-3"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="2" />
+                        <circle cx="8.5" cy="8.5" r="1.5" />
+                        <path d="m21 15-5-5L5 21" strokeWidth="2" />
+                      </svg>
                       {p.images.length} photos
                     </div>
                   )}
                 </div>
                 {/* Details */}
                 <div className="p-5" onClick={() => openProperty(p.id)}>
-                  <h3 className="font-bold text-text-primary group-hover:text-primary transition-colors">{p.title}</h3>
+                  <h3 className="font-bold text-text-primary group-hover:text-primary transition-colors">
+                    {p.title}
+                  </h3>
                   <p className="mt-1 text-sm text-text-muted flex items-center gap-1">
                     <MapPin className="w-3 h-3" />
                     {p.location}
                   </p>
                   <div className="mt-3 flex items-center gap-3 text-xs text-text-muted">
-                    <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> 2-4 beds</span>
-                    <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5" /> 1-3 baths</span>
-                    <span className="flex items-center gap-1"><Maximize2 className="w-3.5 h-3.5" /> Varies</span>
+                    <span className="flex items-center gap-1">
+                      <Bed className="w-3.5 h-3.5" /> 2-4 beds
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Bath className="w-3.5 h-3.5" /> 1-3 baths
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Maximize2 className="w-3.5 h-3.5" /> Varies
+                    </span>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-1">
                     {p.amenities.slice(0, 3).map((a) => (
@@ -2975,9 +3214,12 @@ function CategoryPage() {
           <div className="w-20 h-20 mx-auto rounded-full bg-bg-section dark:bg-card flex items-center justify-center">
             <Search className="w-8 h-8 text-text-muted" />
           </div>
-          <h3 className="mt-4 text-lg font-semibold text-text-primary">No {config.label.toLowerCase()} available</h3>
+          <h3 className="mt-4 text-lg font-semibold text-text-primary">
+            No {config.label.toLowerCase()} available
+          </h3>
           <p className="mt-1 text-text-muted text-sm max-w-md mx-auto">
-            We don't have any {config.label.toLowerCase()} listings at the moment. Check back soon or browse other categories.
+            We don't have any {config.label.toLowerCase()} listings at the moment. Check back soon
+            or browse other categories.
           </p>
           <button
             onClick={() => setView("home")}
