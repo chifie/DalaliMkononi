@@ -1352,7 +1352,7 @@ function PropertyCard({ property, onClick }: { property: Property; onClick: () =
 
 /* ---------- Property Details ---------- */
 function PropertyDetails() {
-  const { properties, selectedPropertyId, setView, t } = useApp();
+  const { properties, selectedPropertyId, setView, goBack, t } = useApp();
   const property = properties.find((p) => p.id === selectedPropertyId);
   const [imgIdx, setImgIdx] = useState(0);
   const [contactOpen, setContactOpen] = useState(false);
@@ -1369,7 +1369,7 @@ function PropertyDetails() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <button
-        onClick={() => setView("properties")}
+        onClick={goBack}
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
         <ChevronLeft className="w-4 h-4" />
@@ -3000,7 +3000,7 @@ function ResourcesPage() {
 
 /* ---------- Category Page ---------- */
 function CategoryPage() {
-  const { categoryFilter, properties, t, setView, openProperty } = useApp();
+  const { categoryFilter, properties, t, setView, goBack, openProperty } = useApp();
   const [liked, setLiked] = useState<Record<string, boolean>>({});
 
   const categoryConfig: Record<
@@ -3072,10 +3072,10 @@ function CategoryPage() {
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
         <h1 className="text-2xl font-bold text-text-primary">Category not found</h1>
         <button
-          onClick={() => setView("home")}
+          onClick={goBack}
           className="mt-4 text-primary hover:underline inline-flex items-center gap-1"
         >
-          <ChevronLeft className="w-4 h-4" /> Back to Home
+          <ChevronLeft className="w-4 h-4" /> Back
         </button>
       </div>
     );
@@ -3085,7 +3085,7 @@ function CategoryPage() {
     <div className="max-w-7xl mx-auto px-4 py-6">
       {/* Back button */}
       <button
-        onClick={() => setView("home")}
+        onClick={goBack}
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
         <ChevronLeft className="w-4 h-4" />
@@ -3222,7 +3222,7 @@ function CategoryPage() {
             or browse other categories.
           </p>
           <button
-            onClick={() => setView("home")}
+            onClick={goBack}
             className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition"
           >
             <ChevronLeft className="w-4 h-4" /> Browse All Properties
