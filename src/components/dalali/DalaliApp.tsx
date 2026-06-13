@@ -2765,7 +2765,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
           </Button>
         </form>
         <div className="text-center text-sm text-text-muted">
-          {t("noAccount")}{" "}
+          {t("haveAccount")}{" "}
           <button onClick={onSwitch} className="text-primary hover:underline font-medium">
             {t("signIn")}
           </button>
