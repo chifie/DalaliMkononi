@@ -60,6 +60,7 @@ import {
   Headphones,
   Building,
   BookOpen,
+  FileText,
 } from "lucide-react";
 import {
   AppProvider,
@@ -1758,6 +1759,7 @@ function AddPropertyModal({
     price: 300000,
     location: "",
     type: "apartment" as "apartment" | "room" | "commercial",
+    category: "apartments" as Property["category"],
     image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800",
   });
   return (
@@ -1765,7 +1767,7 @@ function AddPropertyModal({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          onAdd({ ...form, amenities: ["waterAvailable", "subMeter"], description: form.title });
+          onAdd({ ...form, amenities: ["waterAvailable", "subMeter"], description: form.title, category: form.category });
         }}
         className="space-y-3"
       >
@@ -1808,6 +1810,23 @@ function AddPropertyModal({
             value={form.location}
             onChange={(e) => setForm({ ...form, location: e.target.value })}
           />
+        </div>
+        <div>
+          <label className="text-xs text-text-muted">Category</label>
+          <Select
+            value={form.category}
+            onChange={(e) =>
+              setForm({ ...form, category: e.target.value as Property["category"] })
+            }
+          >
+            <option value="houses">Houses</option>
+            <option value="apartments">Apartments</option>
+            <option value="villas">Villas</option>
+            <option value="land">Land</option>
+            <option value="commercial">Commercial</option>
+            <option value="offices">Offices</option>
+            <option value="shops">Shops</option>
+          </Select>
         </div>
         <div>
           <label className="text-xs text-text-muted">{t("imageUrl")}</label>
@@ -2659,240 +2678,347 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
   return (
     <AuthLayout title={t("createAccount")} subtitle={t("signUpSubtitle")}>
       <div className="space-y-5 animate-[fadeIn_0.3s_ease-out]">
-        <div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-          <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</
+        <h1 className="text-2xl font-bold text-text-primary">{t("createAccount")}</h1>
+        <p className="text-sm text-text-muted">{t("signUpSubtitle")}</p>
+        {err && (
+          <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 text-sm flex items-center gap-2 animate-[fadeIn_0.2s_ease-out]">
+            <AlertCircle className="w-4 h-4" />
+            {err}
+          </div>
+        )}
+        <form onSubmit={submit} className="space-y-3" noValidate>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("fullName")}
+            </label>
+            <IconInput
+              icon={UserIcon}
+              value={form.fullName}
+              onChange={(e) => { setForm({ ...form, fullName: e.target.value }); setTouched({ ...touched, fullName: true }); }}
+              placeholder="Juma Hassan"
+              autoComplete="name"
+            />
+            <FieldError msg={show("fullName") ? errors.fullName : undefined} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("email")}
+            </label>
+            <IconInput
+              icon={Mail}
+              type="email"
+              value={form.email}
+              onChange={(e) => { setForm({ ...form, email: e.target.value }); setTouched({ ...touched, email: true }); }}
+              placeholder="you@email.com"
+              autoComplete="email"
+            />
+            <FieldError msg={show("email") ? errors.email : undefined} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("phoneNumber")}
+            </label>
+            <IconInput
+              icon={Phone}
+              type="tel"
+              value={form.phone}
+              onChange={(e) => { setForm({ ...form, phone: e.target.value }); setTouched({ ...touched, phone: true }); }}
+              placeholder="0712345678"
+              autoComplete="tel"
+            />
+            <FieldError msg={show("phone") ? errors.phone : undefined} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("password")}
+            </label>
+            <PasswordInput value={form.password} onChange={(v) => { setForm({ ...form, password: v }); setTouched({ ...touched, password: true }); }} placeholder="••••••••" />
+            <FieldError msg={show("password") ? errors.password : undefined} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("confirmPassword")}
+            </label>
+            <PasswordInput value={form.confirm} onChange={(v) => { setForm({ ...form, confirm: v }); setTouched({ ...touched, confirm: true }); }} placeholder="••••••••" />
+            <FieldError msg={show("confirm") ? errors.confirm : undefined} />
+          </div>
+          <div>
+            <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
+              {t("role")}
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              {(["tenant", "landlord"] as Role[]).map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setForm({ ...form, role: r })}
+                  className={`p-3 rounded-lg border-2 text-sm font-semibold transition ${form.role === r ? "border-primary bg-bg-section text-primary" : "border-border text-text-muted hover:border-slate-400"}`}
+                >
+                  {r === "tenant" ? <><UserIcon className="w-4 h-4 inline mr-1" />{t("tenant")}</> : <><Building2 className="w-4 h-4 inline mr-1" />{t("landlord")}</>}
+                </button>
+              ))}
+            </div>
+          </div>
+          <Button type="submit" disabled={loading} className="w-full !py-2.5">
+            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <UserPlus className="w-4 h-4" />}
+            {loading ? "..." : t("signUp")}
+          </Button>
+        </form>
+        <div className="text-center text-sm text-text-muted">
+          {t("noAccount")}{" "}
+          <button onClick={onSwitch} className="text-primary hover:underline font-medium">
+            {t("signIn")}
+          </button>
+        </div>
+      </div>
+    </AuthLayout>
+  );
+}
+
+/* ---------- Auth Layout ---------- */
+function AuthLayout({ children, title, subtitle }: { children: ReactNode; title: string; subtitle?: string }) {
+  const { setView } = useApp();
+  return (
+    <div className="min-h-[90vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-bg-section via-background to-bg-section dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
+      <div className="w-full max-w-md">
+        <button onClick={() => setView("home")} className="flex items-center gap-2 mx-auto mb-8 text-text-primary font-bold text-lg">
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white">
+            <Home className="w-4 h-4" />
+          </div>
+          DalaliMkononi
+        </button>
+        <Card className="p-6 sm:p-8 shadow-xl">
+          {children}
+        </Card>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Resources Page ---------- */
+function ResourcesPage() {
+  const articles = [
+    { title: "How to Rent Your First Apartment in Tanzania", desc: "A step-by-step guide for first-time renters.", icon: BookOpen },
+    { title: "Understanding Property Taxes in Tanzania", desc: "What every landlord and tenant should know.", icon: FileText },
+    { title: "Top 10 Neighborhoods in Dar es Salaam", desc: "Find the best area for your lifestyle and budget.", icon: MapPin },
+    { title: "Smart Home Technology for Tanzanian Homes", desc: "Upgrade your property with modern tech.", icon: Zap },
+    { title: "Guide to Mobile Money Rent Payments", desc: "How to pay rent safely via M-Pesa and Tigo Pesa.", icon: Smartphone },
+    { title: "Tips for First-Time Home Buyers", desc: "Everything you need to know before purchasing.", icon: Home },
+  ];
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-12">
+      <SectionHeading
+        eyebrow="Resources"
+        title="Helpful Guides & Tips"
+        subtitle="Expert advice for renters, buyers, landlords and agents in Tanzania."
+      />
+      <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {articles.map((a, i) => (
+          <Reveal key={i} delay={i * 70}>
+            <Card className="p-6 h-full hover:-translate-y-1 hover:shadow-xl transition-all duration-300 group cursor-pointer">
+              <div className="w-11 h-11 rounded-xl bg-teal-50 dark:bg-teal-950/40 text-primary dark:text-secondary-sky flex items-center justify-center">
+                <a.icon className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-semibold text-text-primary group-hover:text-primary transition-colors">{a.title}</h3>
+              <p className="mt-2 text-sm text-text-muted">{a.desc}</p>
+              <div className="mt-4 text-xs font-semibold text-primary dark:text-secondary-sky inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                Read more <ArrowRight className="w-3 h-3" />
+              </div>
+            </Card>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Category Page ---------- */
+function CategoryPage() {
+  const { categoryFilter, properties, t, setView, openProperty } = useApp();
+  const [liked, setLiked] = useState<Record<string, boolean>>({});
+
+  const categoryConfig: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; desc: string; color: string; heroImg: string }> = {
+    houses: { label: "Houses", icon: Home, desc: "Beautiful standalone homes for families and individuals.", color: "from-secondary-sky to-primary", heroImg: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200" },
+    apartments: { label: "Apartments", icon: Building, desc: "Modern flats and apartments in prime locations.", color: "from-amber-500 to-amber-600", heroImg: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200" },
+    villas: { label: "Villas", icon: Award, desc: "Luxury villas with premium amenities and stunning views.", color: "from-amber-500 to-orange-600", heroImg: "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200" },
+    land: { label: "Land", icon: Trees, desc: "Plots and acreage for building your dream property.", color: "from-emerald-500 to-green-600", heroImg: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200" },
+    commercial: { label: "Commercial", icon: Warehouse, desc: "Commercial spaces for retail, warehousing and more.", color: "from-purple-500 to-pink-600", heroImg: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200" },
+    offices: { label: "Offices", icon: Briefcase, desc: "Professional office spaces in business districts.", color: "from-sky-500 to-indigo-600", heroImg: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200" },
+    shops: { label: "Shops", icon: Store, desc: "Retail shop spaces in high-traffic areas.", color: "from-yellow-500 to-amber-600", heroImg: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200" },
+  };
+
+  const config = categoryFilter ? categoryConfig[categoryFilter] : null;
+  const filtered = categoryFilter ? properties.filter((p) => p.category === categoryFilter) : [];
+
+  if (!config) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-20 text-center">
+        <h1 className="text-2xl font-bold text-text-primary">Category not found</h1>
+        <button onClick={() => setView("home")} className="mt-4 text-primary hover:underline inline-flex items-center gap-1">
+          <ChevronLeft className="w-4 h-4" /> Back to Home
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-6">
+      {/* Back button */}
+      <button
+        onClick={() => setView("home")}
+        className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
+      >
+        <ChevronLeft className="w-4 h-4" />
+        Back to Home
+      </button>
+
+      {/* Hero banner */}
+      <div className="relative rounded-2xl overflow-hidden h-56 md:h-72 mb-10">
+        <img src={config.heroImg} alt={config.label} className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8">
+          <div className="flex items-center gap-3">
+            <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${config.color} flex items-center justify-center text-white shadow-lg`}>
+              <config.icon className="w-6 h-6" />
+            </div>
+            <div>
+              <h1 className="text-2xl md:text-4xl font-extrabold text-white">{config.label}</h1>
+              <p className="mt-1 text-white/80 text-sm md:text-base">{config.desc}</p>
+            </div>
+          </div>
+          <p className="mt-3 text-white/60 text-sm">
+            {filtered.length} {filtered.length === 1 ? "property" : "properties"} found
+          </p>
+        </div>
+      </div>
+
+      {/* Property grid */}
+      {filtered.length > 0 ? (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((p, i) => (
+            <Reveal key={p.id} delay={i * 80}>
+              <Card className="overflow-hidden group cursor-pointer hover:-translate-y-2 hover:shadow-2xl transition-all duration-500">
+                {/* Image gallery */}
+                <div
+                  className="relative aspect-[4/3] overflow-hidden bg-bg-section dark:bg-card"
+                  onClick={() => openProperty(p.id)}
+                >
+                  <img
+                    src={p.image}
+                    alt={p.title}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[1200ms]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  {p.verified && (
+                    <div className="absolute top-3 left-3">
+                      <Badge color="green">
+                        <BadgeCheck className="w-3 h-3" />
+                        {t("verified")}
+                      </Badge>
+                    </div>
+                  )}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setLiked((l) => ({ ...l, [p.id]: !l[p.id] }));
+                    }}
+                    className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${liked[p.id] ? "fill-rose-500 text-rose-500" : "text-text-secondary dark:text-text-muted"}`}
+                    />
+                  </button>
+                  {p.images && p.images.length > 1 && (
+                    <div className="absolute bottom-3 left-3 px-2 py-0.5 rounded-md bg-black/50 backdrop-blur text-white text-[10px] font-medium flex items-center gap-1">
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" strokeWidth="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21" strokeWidth="2"/></svg>
+                      {p.images.length} photos
+                    </div>
+                  )}
+                </div>
+                {/* Details */}
+                <div className="p-5" onClick={() => openProperty(p.id)}>
+                  <h3 className="font-bold text-text-primary group-hover:text-primary transition-colors">{p.title}</h3>
+                  <p className="mt-1 text-sm text-text-muted flex items-center gap-1">
+                    <MapPin className="w-3 h-3" />
+                    {p.location}
+                  </p>
+                  <div className="mt-3 flex items-center gap-3 text-xs text-text-muted">
+                    <span className="flex items-center gap-1"><Bed className="w-3.5 h-3.5" /> 2-4 beds</span>
+                    <span className="flex items-center gap-1"><Bath className="w-3.5 h-3.5" /> 1-3 baths</span>
+                    <span className="flex items-center gap-1"><Maximize2 className="w-3.5 h-3.5" /> Varies</span>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1">
+                    {p.amenities.slice(0, 3).map((a) => (
+                      <Badge key={a} color="indigo">
+                        {t(a as TKey)}
+                      </Badge>
+                    ))}
+                  </div>
+                  <div className="mt-4 flex items-end justify-between border-t border-border dark:border-border pt-4">
+                    <div>
+                      <span className="text-xl font-extrabold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                        {formatTsh(p.price)}
+                      </span>
+                      <span className="text-xs text-text-muted ml-1">{t("perMonth")}</span>
+                    </div>
+                    <span className="text-xs font-semibold text-primary dark:text-secondary-sky group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                      View <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </div>
+              </Card>
+            </Reveal>
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+          <div className="w-20 h-20 mx-auto rounded-full bg-bg-section dark:bg-card flex items-center justify-center">
+            <Search className="w-8 h-8 text-text-muted" />
+          </div>
+          <h3 className="mt-4 text-lg font-semibold text-text-primary">No {config.label.toLowerCase()} available</h3>
+          <p className="mt-1 text-text-muted text-sm max-w-md mx-auto">
+            We don't have any {config.label.toLowerCase()} listings at the moment. Check back soon or browse other categories.
+          </p>
+          <button
+            onClick={() => setView("home")}
+            className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition"
+          >
+            <ChevronLeft className="w-4 h-4" /> Browse All Properties
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Main App Shell ---------- */
+function ShellInner() {
+  const { view, setView } = useApp();
+  return (
+    <div className="min-h-screen bg-background flex flex-col">
+      <Navbar />
+      <main className="flex-1">
+        {view === "home" && <Landing />}
+        {view === "properties" && <PropertiesPage />}
+        {view === "property" && <PropertyDetails />}
+        {view === "agents" && <AgentsPage />}
+        {view === "resources" && <ResourcesPage />}
+        {view === "contact" && <ContactPage />}
+        {view === "category" && <CategoryPage />}
+        {view === "dashboard" && <Dashboard />}
+        {view === "login" && <LoginPage onSwitch={() => setView("register")} />}
+        {view === "register" && <RegisterPage onSwitch={() => setView("login")} />}
+      </main>
+      <Footer />
+      <Toaster position="top-center" richColors />
+    </div>
+  );
+}
+
+export default function DalaliApp() {
+  return (
+    <AppProvider>
+      <Shell />
+    </AppProvider>
+  );
+}

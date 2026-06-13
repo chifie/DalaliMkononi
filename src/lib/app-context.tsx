@@ -204,6 +204,7 @@ const seedProperties: Property[] = [
     location: "Kinondoni",
     price: 120000,
     type: "room",
+    category: "apartments",
     image: "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=800",
     images: [
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200",
