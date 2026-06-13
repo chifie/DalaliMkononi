@@ -69,6 +69,7 @@ type AppState = {
   toggleTheme: () => void;
   setRole: (r: Role) => void;
   setView: (v: View) => void;
+  goBack: () => void;
   openProperty: (id: string) => void;
   browseCategory: (category: string) => void;
   addProperty: (
@@ -638,6 +639,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [role, setRole] = useState<Role>("tenant");
   const [view, setView] = useState<View>("home");
+  const [navHistory, setNavHistory] = useState<View[]>([]);
   const [selectedPropertyId, setSelectedPropertyId] = useState<string | null>(null);
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null);
   const [properties, setProperties] = useState<Property[]>(seedProperties);
@@ -696,7 +698,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLang,
       toggleTheme: () => setTheme((t) => (t === "light" ? "dark" : "light")),
       setRole,
-      setView,
+      setView: (v) => {
+        setNavHistory((prev) => [...prev, view]);
+        setView(v);
+      },
+      goBack: () => {
+        setNavHistory((prev) => {
+          if (prev.length === 0) {
+            setView("home");
+            return prev;
+          }
+          const last = prev[prev.length - 1];
+          setView(last);
+          return prev.slice(0, -1);
+        });
+      },
       openProperty: (id) => {
         setSelectedPropertyId(id);
         setView("property");
