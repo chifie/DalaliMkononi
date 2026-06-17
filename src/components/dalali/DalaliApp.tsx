@@ -7,6 +7,7 @@ import {
   Sun,
   Moon,
   Globe,
+  Contact,
   Menu,
   X,
   MapPin,
@@ -198,7 +199,7 @@ function Navbar() {
     { key: "properties" as View, label: t("properties"), icon: Building2 },
     { key: "agents" as View, label: "Agents", icon: Users },
     { key: "resources" as View, label: "Resources", icon: BookOpen },
-    { key: "contact" as View, label: "Contact", icon: Headphones },
+    { key: "contact" as View, label: "Contact", icon: Contact },
     ...(currentUser
       ? [{ key: "dashboard" as View, label: t("dashboard"), icon: LayoutDashboard }]
       : []),
