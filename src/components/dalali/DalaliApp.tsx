@@ -1358,7 +1358,7 @@ function PropertyDetails() {
   const [contactOpen, setContactOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
   if (!property) return null;
-  const images = property.images ?? [property.image];
+  const images = property.images?.length ? property.images : [property.image];
   const amenityIcons: Record<string, React.ComponentType<{ className?: string }>> = {
     waterAvailable: Droplet,
     subMeter: Zap,
@@ -1373,7 +1373,7 @@ function PropertyDetails() {
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
         <ChevronLeft className="w-4 h-4" />
-        {t("properties")}
+        Back
       </button>
       <Card className="overflow-hidden">
         <div className="relative aspect-[16/9] bg-bg-section dark:bg-card">
@@ -3089,7 +3089,7 @@ function CategoryPage() {
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
         <ChevronLeft className="w-4 h-4" />
-        Back to Home
+        Back
       </button>
 
       {/* Hero banner */}
