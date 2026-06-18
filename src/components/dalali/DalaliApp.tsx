@@ -148,7 +148,7 @@ function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 animate-[fadeIn_0.2s_ease-out]"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-[fadeIn_0.2s_ease-out]"
       onClick={onClose}
     >
       <div
@@ -586,17 +586,17 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         e.preventDefault();
         onSearch();
       }}
-      className="grid md:grid-cols-12 gap-3 items-end"
+      className="grid md:grid-cols-12 gap-3 items-end p-4 sm:p-6"
     >
       <div className="md:col-span-5">
-        <label className="text-xs font-semibold text-text-muted flex items-center gap-1 mb-1.5">
+        <label className="text-xs font-bold text-white/90 flex items-center gap-1 mb-1.5">
           <MapPin className="w-3 h-3 text-primary" />
           {t("searchLocation")}
         </label>
         <Input placeholder="Sinza, Masaki, Dodoma..." />
       </div>
       <div className="md:col-span-3">
-        <label className="text-xs font-semibold text-text-muted mb-1.5 block">
+        <label className="text-xs font-bold text-white/90 mb-1.5 block">
           {t("propertyType")}
         </label>
         <Select>
@@ -607,7 +607,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         </Select>
       </div>
       <div className="md:col-span-2">
-        <label className="text-xs font-semibold text-text-muted mb-1.5 block">Max Price</label>
+        <label className="text-xs font-bold text-white/90 mb-1.5 block">Max Price</label>
         <Select>
           <option value="">Any</option>
           <option>500,000 Tsh</option>
@@ -618,7 +618,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
       <div className="md:col-span-2">
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-primary to-accent hover:from-primary-deep hover:to-primary-deep text-white font-semibold shadow-lg shadow-primary/30 transition-all hover:shadow-xl hover:-translate-y-0.5"
+          className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-accent-gold hover:bg-amber-500 text-teal-950 font-bold shadow-lg shadow-black/20 transition-all hover:shadow-xl hover:-translate-y-0.5"
         >
           <Search className="w-4 h-4" />
           {t("search")}
@@ -2738,6 +2738,7 @@ function PasswordInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
+        autoComplete={autoComplete}
         className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500 transition"
       />
       <button
@@ -2830,7 +2831,12 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
             <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
               {t("password")}
             </label>
-            <PasswordInput value={password} onChange={setPassword} placeholder="••••••••" />
+            <PasswordInput 
+              value={password} 
+              onChange={setPassword} 
+              placeholder="••••••••" 
+              autoComplete="current-password"
+            />
           </div>
           <div className="flex items-center justify-between text-sm">
             <label className="flex items-center gap-2 cursor-pointer text-text-secondary dark:text-text-muted">
@@ -2997,6 +3003,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
                 setTouched({ ...touched, password: true });
               }}
               placeholder="••••••••"
+              autoComplete="new-password"
             />
             <FieldError msg={show("password") ? errors.password : undefined} />
           </div>
@@ -3011,6 +3018,7 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
                 setTouched({ ...touched, confirm: true });
               }}
               placeholder="••••••••"
+              autoComplete="new-password"
             />
             <FieldError msg={show("confirm") ? errors.confirm : undefined} />
           </div>
@@ -3230,7 +3238,7 @@ function CategoryPage() {
         <button
           onClick={goBack}
           className="mt-4 text-primary hover:underline inline-flex items-center gap-1"
-            type="button"
+          type="button"
         >
           <ChevronLeft className="w-4 h-4" /> Back
         </button>
@@ -3306,7 +3314,7 @@ function CategoryPage() {
                     className="absolute top-3 right-3 p-2 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur hover:scale-110 transition-transform shadow-lg"
                   >
                     <Heart
-                      className={`w-4 h-4 ${liked[p.id] ? "fill-rose-500 text-rose-500" : "text-text-secondary dark:text-text-muted"}`}
+                      className={`w-4 h-4 ${liked[p.id] ? "fill-amber-500 text-amber-500" : "text-text-secondary dark:text-text-muted"}`}
                     />
                   </button>
                   {p.images && p.images.length > 1 && (
@@ -3383,6 +3391,7 @@ function CategoryPage() {
           <button
             onClick={goBack}
             className="mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-white font-medium hover:bg-primary/90 transition"
+            type="button"
           >
             <ChevronLeft className="w-4 h-4" /> Browse All Properties
           </button>
@@ -3419,7 +3428,7 @@ function ShellInner() {
 export default function DalaliApp() {
   return (
     <AppProvider>
-      <Shell />
+      <ShellInner />
     </AppProvider>
   );
 }
