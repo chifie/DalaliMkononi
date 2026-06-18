@@ -1916,8 +1916,13 @@ function AddPropertyModal({
 /* ---------- Tenant Dashboard ---------- */
 function TenantDashboard() {
   const { t, invoices, properties, currentUser } = useApp();
-  const myInvoices = useMemo(() => invoices.filter((i) => i.tenantId === currentUser?.id), [invoices, currentUser]);
-  const activeProp = useMemo(() => properties.find((p) => p.id === myInvoices[0]?.propertyId), [properties, myInvoices]);
+  const myInvoices = useMemo(() => invoices.filter(i => i.tenantId === currentUser?.id), [invoices, currentUser]);
+  
+  const activeProps = useMemo(() => {
+    const propertyIds = new Set(myInvoices.map(i => i.propertyId));
+    return properties.filter(p => propertyIds.has(p.id));
+  }, [properties, myInvoices]);
+
   const [payInvoice, setPayInvoice] = useState<Invoice | null>(null);
 
   return (
@@ -1929,39 +1934,41 @@ function TenantDashboard() {
         <p className="text-text-muted text-sm">Karibu Asha Mwinyi</p>
       </div>
 
-      {activeProp && (
-        <Card className="overflow-hidden">
-          <div className="md:flex">
-            <img
-              src={activeProp.image}
-              alt={activeProp.title}
-              className="md:w-64 h-48 md:h-auto w-full object-cover"
-            />
-            <div className="p-5 flex-1">
-              <p className="text-xs uppercase tracking-wide text-primary font-semibold">
-                {t("activeTenancy")}
-              </p>
-              <h2 className="mt-1 text-xl font-bold text-text-primary">{activeProp.title}</h2>
-              <p className="text-sm text-text-muted flex items-center gap-1 mt-1">
-                <MapPin className="w-3 h-3" />
-                {activeProp.location}
-              </p>
-              <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <p className="text-xs text-text-muted">{t("landlordContact")}</p>
-                  <p className="font-medium text-text-primary">{activeProp.landlordName}</p>
-                  <p className="text-text-secondary">{activeProp.landlordPhone}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-text-muted">{t("contractDuration")}</p>
-                  <p className="font-medium text-text-primary">12 months</p>
-                  <p className="text-text-secondary">Jan 2026 – Dec 2026</p>
+      <div className="space-y-4">
+        {activeProps.map(prop => (
+          <Card key={prop.id} className="overflow-hidden">
+            <div className="md:flex">
+              <img
+                src={prop.image}
+                alt={prop.title}
+                className="md:w-64 h-48 md:h-auto w-full object-cover"
+              />
+              <div className="p-5 flex-1">
+                <p className="text-xs uppercase tracking-wide text-primary font-semibold">
+                  {t("activeTenancy")}
+                </p>
+                <h2 className="mt-1 text-xl font-bold text-text-primary">{prop.title}</h2>
+                <p className="text-sm text-text-muted flex items-center gap-1 mt-1">
+                  <MapPin className="w-3 h-3" />
+                  {prop.location}
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <p className="text-xs text-text-muted">{t("landlordContact")}</p>
+                    <p className="font-medium text-text-primary">{prop.landlordName}</p>
+                    <p className="text-text-secondary">{prop.landlordPhone}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-text-muted">{t("contractDuration")}</p>
+                    <p className="font-medium text-text-primary">12 months</p>
+                    <p className="text-text-secondary">Jan 2026 – Dec 2026</p>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </Card>
-      )}
+          </Card>
+        ))}
+      </div>
 
       <Card className="p-5">
         <h2 className="font-semibold text-text-primary mb-4">{t("invoices")}</h2>
