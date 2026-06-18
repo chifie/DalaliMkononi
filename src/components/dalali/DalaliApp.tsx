@@ -1363,8 +1363,13 @@ function PropertyDetails() {
 
   const handleWhatsApp = () => {
     const message = encodeURIComponent(`Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`);
-    const phone = property?.landlordPhone?.replace(/\s+/g, '') || "";
-    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+    let cleanPhone = property?.landlordPhone?.replace(/\D/g, '') || "";
+    
+    // Convert local TZ format 07... to international 2557...
+    if (cleanPhone.startsWith('0')) {
+      cleanPhone = '255' + cleanPhone.substring(1);
+    }
+    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
   };
 
   if (!property) return null;
@@ -1626,11 +1631,14 @@ function MetricCard({
 }
 
 function LandlordDashboard() {
-  const { t, properties, invoices, addProperty, addInvoice, deleteProperty } = useApp();
+  const { t, properties, invoices, addProperty, addInvoice, deleteProperty, currentUser } = useApp();
   const [addOpen, setAddOpen] = useState(false);
-  const myProps = properties;
-  const revenue = invoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
-  const overdue = invoices.filter((i) => i.status === "overdue").length;
+  
+  const myProps = useMemo(() => properties.filter(p => p.landlordId === currentUser?.id), [properties, currentUser]);
+  const myInvoices = useMemo(() => invoices.filter(i => myProps.some(p => p.id === i.propertyId)), [invoices, myProps]);
+  
+  const revenue = myInvoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
+  const overdue = myInvoices.filter((i) => i.status === "overdue").length;
   const vacant = myProps.filter((p) => p.vacant).length;
   const active = myProps.filter((p) => !p.vacant).length;
 
@@ -1736,7 +1744,7 @@ function LandlordDashboard() {
               </tr>
             </thead>
             <tbody>
-              {invoices.map((i) => (
+              {myInvoices.map((i) => (
                 <tr key={i.id} className="border-b border-border dark:border-border">
                   <td className="py-3 pr-3 text-text-primary">{i.tenantName}</td>
                   <td className="py-3 pr-3 text-text-secondary">{i.unit}</td>
@@ -1907,9 +1915,9 @@ function AddPropertyModal({
 
 /* ---------- Tenant Dashboard ---------- */
 function TenantDashboard() {
-  const { t, invoices, properties } = useApp();
-  const myInvoices = invoices.filter((i) => i.tenantId === "t1");
-  const activeProp = properties.find((p) => p.title === myInvoices[0]?.propertyTitle);
+  const { t, invoices, properties, currentUser } = useApp();
+  const myInvoices = useMemo(() => invoices.filter((i) => i.tenantId === currentUser?.id), [invoices, currentUser]);
+  const activeProp = useMemo(() => properties.find((p) => p.id === myInvoices[0]?.propertyId), [properties, myInvoices]);
   const [payInvoice, setPayInvoice] = useState<Invoice | null>(null);
 
   return (
