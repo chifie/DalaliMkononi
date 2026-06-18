@@ -212,6 +212,7 @@ function Navbar() {
         <button
           onClick={() => setView("home")}
           className="flex items-center gap-2 font-bold text-lg text-text-primary"
+          type="button"
         >
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary-deep to-secondary-sky flex items-center justify-center text-white">
             <Home className="w-4 h-4" />
@@ -223,6 +224,7 @@ function Navbar() {
             <button
               key={n.key}
               onClick={() => setView(n.key)}
+              type="button"
               className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition whitespace-nowrap ${view === n.key ? "bg-bg-section text-primary-deep" : "text-text-secondary hover:bg-bg-hover"}`}
             >
               <n.icon className="w-4 h-4" />
@@ -233,12 +235,14 @@ function Navbar() {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setLang(lang === "en" ? "sw" : "en")}
+            type="button"
             className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary flex items-center gap-1 text-xs font-semibold"
           >
             <Globe className="w-4 h-4" />
             {lang.toUpperCase()}
           </button>
           <button
+            type="button"
             onClick={toggleTheme}
             className="p-2 rounded-lg hover:bg-bg-hover text-text-secondary"
           >
@@ -259,6 +263,7 @@ function Navbar() {
                   logout();
                   toast.success(t("loggedOut"));
                 }}
+                type="button"
                 className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 text-red-600"
                 title={t("logout")}
               >
@@ -279,6 +284,7 @@ function Navbar() {
           )}
           <button
             className="lg:hidden p-2 rounded-lg hover:bg-bg-hover"
+            type="button"
             onClick={() => setOpen(!open)}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -294,6 +300,7 @@ function Navbar() {
                 setView(n.key);
                 setOpen(false);
               }}
+              type="button"
               className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-text-secondary hover:bg-bg-hover"
             >
               <n.icon className="w-4 h-4" />
@@ -307,6 +314,7 @@ function Navbar() {
                 setOpen(false);
                 toast.success(t("loggedOut"));
               }}
+              type="button"
               className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
             >
               <LogOut className="w-4 h-4" />
@@ -354,8 +362,11 @@ function Counter({
   const [val, setVal] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
+
   useEffect(() => {
     if (!ref.current) return;
+    let frameId: number;
+
     const obs = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting && !started.current) {
@@ -365,15 +376,18 @@ function Counter({
             const p = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - p, 3);
             setVal(Math.floor(eased * to));
-            if (p < 1) requestAnimationFrame(tick);
+            if (p < 1) frameId = requestAnimationFrame(tick);
           };
-          requestAnimationFrame(tick);
+          frameId = requestAnimationFrame(tick);
         }
       },
       { threshold: 0.3 },
     );
     obs.observe(ref.current);
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      if (frameId) cancelAnimationFrame(frameId);
+    };
   }, [to, duration]);
   return (
     <span ref={ref}>
@@ -396,13 +410,20 @@ function Reveal({
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    if (!ref.current) return;
-    const obs = new IntersectionObserver(([e]) => e.isIntersecting && setShown(true), {
-      threshold: 0.15,
-    });
+    if (!ref.current || shown) return;
+
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setShown(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
     obs.observe(ref.current);
     return () => obs.disconnect();
-  }, []);
+  }, [shown]);
   return (
     <div
       ref={ref}
@@ -1369,7 +1390,8 @@ function PropertyDetails() {
     if (cleanPhone.startsWith('0')) {
       cleanPhone = '255' + cleanPhone.substring(1);
     }
-    window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+    const url = `https://wa.me/${cleanPhone}?text=${message}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
   if (!property) return null;
@@ -1398,12 +1420,14 @@ function PropertyDetails() {
               <button
                 onClick={() => setImgIdx((i) => (i - 1 + images.length) % images.length)}
                 className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"
+                type="button"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => setImgIdx((i) => (i + 1) % images.length)}
                 className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/90 hover:bg-white shadow"
+                type="button"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -1412,6 +1436,7 @@ function PropertyDetails() {
                   <button
                     key={i}
                     onClick={() => setImgIdx(i)}
+                    type="button"
                     className={`w-2 h-2 rounded-full ${i === imgIdx ? "bg-white" : "bg-white/50"}`}
                   />
                 ))}
@@ -1598,7 +1623,8 @@ function BookViewingModal({ open, onClose }: { open: boolean; onClose: () => voi
 
 /* ---------- Dashboards ---------- */
 function Dashboard() {
-  const { role } = useApp();
+  const { role, currentUser } = useApp();
+  if (!currentUser) return <div className="p-20 text-center">Please log in to view the dashboard.</div>;
   if (role === "landlord") return <LandlordDashboard />;
   if (role === "admin") return <AdminDashboard />;
   return <TenantDashboard />;
@@ -1706,6 +1732,7 @@ function LandlordDashboard() {
                 <div className="mt-3 flex gap-2 border-t border-border pt-3">
                   <button 
                     onClick={() => toast.info("Edit feature coming soon")}
+                    type="button"
                     className="flex-1 flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md bg-bg-section hover:bg-bg-hover text-text-secondary transition"
                   >
                     <Edit3 className="w-3 h-3" /> Edit
@@ -1717,6 +1744,7 @@ function LandlordDashboard() {
                         toast.error("Property deleted");
                       }
                     }}
+                    type="button"
                     className="flex-1 flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md bg-red-50 dark:bg-red-900/20 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/40 transition"
                   >
                     <Trash2 className="w-3 h-3" /> Delete
@@ -2138,12 +2166,14 @@ function AdminDashboard() {
       <div className="flex gap-1 p-1 rounded-xl bg-bg-section w-fit">
         <button 
           onClick={() => setActiveTab('stats')}
+          type="button"
           className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'stats' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
         >
           General Stats
         </button>
         <button 
           onClick={() => setActiveTab('properties')}
+          type="button"
           className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'properties' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
         >
           Manage Properties
@@ -2225,12 +2255,14 @@ function AdminDashboard() {
                     <td className="py-4 text-right flex justify-end gap-2">
                       <button 
                         onClick={() => updateProperty?.(p.id, { verified: !p.verified })}
+                        type="button"
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-emerald-200 text-emerald-700 bg-emerald-50'}`}
                       >
                         {p.verified ? "Revoke" : "Verify"}
                       </button>
                       <button 
                         onClick={() => deleteProperty?.(p.id)}
+                        type="button"
                         className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -2352,6 +2384,7 @@ function Footer() {
                 {s.links.map((l) => (
                   <li key={l.label}>
                     <button
+                      type="button"
                       onClick={() => setView(l.view)}
                       className="text-left hover:text-white transition-colors"
                     >
@@ -2367,6 +2400,7 @@ function Footer() {
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <button
+                  type="button"
                   onClick={() => setView("login")}
                   className="hover:text-white transition-colors"
                 >
@@ -2375,6 +2409,7 @@ function Footer() {
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => setView("register")}
                   className="hover:text-white transition-colors"
                 >
@@ -2383,6 +2418,7 @@ function Footer() {
               </li>
               <li>
                 <button
+                  type="button"
                   onClick={() => setView("dashboard")}
                   className="hover:text-white transition-colors"
                 >
@@ -3187,6 +3223,7 @@ function CategoryPage() {
         <button
           onClick={goBack}
           className="mt-4 text-primary hover:underline inline-flex items-center gap-1"
+            type="button"
         >
           <ChevronLeft className="w-4 h-4" /> Back
         </button>
