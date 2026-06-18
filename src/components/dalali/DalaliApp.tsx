@@ -39,7 +39,6 @@ import {
   Mail,
   Lock,
   User as UserIcon,
-  KeyRound,
   Star,
   Heart,
   Bed,
@@ -81,6 +80,7 @@ function Button({
   children,
   variant = "primary",
   className = "",
+  type = "button",
   ...rest
 }: {
   children: ReactNode;
@@ -97,15 +97,15 @@ function Button({
     success: "bg-emerald-600 hover:bg-emerald-700 text-white",
   };
   return (
-    <button className={`${base} ${variants[variant]} ${className}`} {...rest}>
+    <button type={type} className={`${base} ${variants[variant]} ${className}`} {...rest}>
       {children}
     </button>
   );
 }
 
-function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+function Card({ children, className = "", ...rest }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`}>
+    <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`} {...rest}>
       {children}
     </div>
   );
@@ -158,7 +158,7 @@ function Modal({
         {title && (
           <div className="flex items-center justify-between px-6 py-4 border-b border-border">
             <h3 className="text-lg font-semibold text-text-primary">{title}</h3>
-            <button onClick={onClose} className="p-1 rounded-lg hover:bg-bg-hover">
+            <button type="button" onClick={onClose} className="p-1 rounded-lg hover:bg-bg-hover">
               <X className="w-5 h-5 text-text-muted" />
             </button>
           </div>
@@ -563,6 +563,7 @@ function HeroSection() {
         <div className="mt-10 flex items-center gap-2">
           {houses.map((_, i) => (
             <button
+              type="button"
               key={i}
               onClick={() => setActive(i)}
               aria-label={`Slide ${i + 1}`}
@@ -828,6 +829,7 @@ function FeaturedProperties({
                     </div>
                   )}
                   <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setLiked((l) => ({ ...l, [p.id]: !l[p.id] }));
@@ -920,6 +922,7 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
             </svg>
             {cities.map((c, i) => (
               <button
+                type="button"
                 key={c.name}
                 onClick={() => setView("properties")}
                 className="absolute group"
@@ -944,7 +947,7 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
         <div className="grid grid-cols-2 gap-3">
           {cities.map((c, i) => (
             <Reveal key={c.name} delay={i * 60}>
-              <button onClick={() => setView("properties")} className="w-full text-left">
+              <button type="button" onClick={() => setView("properties")} className="w-full text-left">
                 <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800">
                   <div>
                     <div className="font-semibold text-text-primary flex items-center gap-1.5">
@@ -1198,6 +1201,7 @@ function TestimonialsSection() {
         <div className="mt-6 flex justify-center gap-2">
           {reviews.map((_, i) => (
             <button
+              type="button"
               key={i}
               onClick={() => setIdx(i)}
               className={`h-2 rounded-full transition-all ${i === idx ? "w-8 bg-teal-700" : "w-2 bg-slate-300 dark:bg-slate-700"}`}
@@ -1406,6 +1410,7 @@ function PropertyDetails() {
   return (
     <div className="max-w-5xl mx-auto px-4 py-8">
       <button
+        type="button"
         onClick={goBack}
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
@@ -2586,6 +2591,7 @@ function AgentsPage() {
           Join DalaliMkononi and reach thousands of verified buyers and tenants across Tanzania.
         </p>
         <button
+          type="button"
           onClick={() => setView("register")}
           className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-primary-deep shadow-soft transition hover:bg-white/90 active:scale-95"
         >
@@ -3070,6 +3076,7 @@ function AuthLayout({
     <div className="min-h-[90vh] flex items-center justify-center px-4 py-12 bg-gradient-to-br from-bg-section via-background to-bg-section dark:from-slate-950 dark:via-slate-900 dark:to-slate-950">
       <div className="w-full max-w-md">
         <button
+          type="button"
           onClick={() => setView("home")}
           className="flex items-center gap-2 mx-auto mb-8 text-text-primary font-bold text-lg"
         >
@@ -3235,6 +3242,7 @@ function CategoryPage() {
     <div className="max-w-7xl mx-auto px-4 py-6">
       {/* Back button */}
       <button
+        type="button"
         onClick={goBack}
         className="text-sm text-primary hover:underline flex items-center gap-1 mb-4"
       >
@@ -3290,6 +3298,7 @@ function CategoryPage() {
                     </div>
                   )}
                   <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setLiked((l) => ({ ...l, [p.id]: !l[p.id] }));
