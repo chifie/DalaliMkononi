@@ -62,6 +62,8 @@ import {
   Building,
   BookOpen,
   FileText,
+  Trash2,
+  Edit3,
 } from "lucide-react";
 import {
   AppProvider,
@@ -1358,6 +1360,13 @@ function PropertyDetails() {
   const [imgIdx, setImgIdx] = useState(0);
   const [contactOpen, setContactOpen] = useState(false);
   const [bookOpen, setBookOpen] = useState(false);
+
+  const handleWhatsApp = () => {
+    const message = encodeURIComponent(`Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`);
+    const phone = property?.landlordPhone?.replace(/\s+/g, '') || "";
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+  };
+
   if (!property) return null;
   const images = property.images?.length ? property.images : [property.image];
   const amenityIcons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -1454,6 +1463,10 @@ function PropertyDetails() {
             <Button onClick={() => setBookOpen(true)}>
               <Calendar className="w-4 h-4" />
               {t("bookViewing")}
+            </Button>
+            <Button variant="success" onClick={handleWhatsApp}>
+              <MessageCircle className="w-4 h-4" />
+              WhatsApp
             </Button>
             <Button variant="outline" onClick={() => setContactOpen(true)}>
               <Phone className="w-4 h-4" />
@@ -1613,7 +1626,7 @@ function MetricCard({
 }
 
 function LandlordDashboard() {
-  const { t, properties, invoices, addProperty, addInvoice } = useApp();
+  const { t, properties, invoices, addProperty, addInvoice, deleteProperty } = useApp();
   const [addOpen, setAddOpen] = useState(false);
   const myProps = properties;
   const revenue = invoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
@@ -1681,6 +1694,25 @@ function LandlordDashboard() {
                   ) : (
                     <Badge color="green">Occupied</Badge>
                   )}
+                </div>
+                <div className="mt-3 flex gap-2 border-t border-border pt-3">
+                  <button 
+                    onClick={() => toast.info("Edit feature coming soon")}
+                    className="flex-1 flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md bg-bg-section hover:bg-bg-hover text-text-secondary transition"
+                  >
+                    <Edit3 className="w-3 h-3" /> Edit
+                  </button>
+                  <button 
+                    onClick={() => {
+                      if(confirm("Are you sure you want to delete this listing?")) {
+                        deleteProperty?.(p.id);
+                        toast.error("Property deleted");
+                      }
+                    }}
+                    className="flex-1 flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md bg-red-50 dark:bg-red-900/20 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/40 transition"
+                  >
+                    <Trash2 className="w-3 h-3" /> Delete
+                  </button>
                 </div>
               </div>
             </div>
@@ -2076,7 +2108,8 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
 
 /* ---------- Admin ---------- */
 function AdminDashboard() {
-  const { t, properties, invoices } = useApp();
+  const { t, properties, invoices, updateProperty, deleteProperty } = useApp();
+  const [activeTab, setActiveTab] = useState<'stats' | 'properties'>('stats');
   const totalPayments = invoices
     .filter((i) => i.status === "paid")
     .reduce((s, i) => s + i.amount, 0);
@@ -2086,6 +2119,24 @@ function AdminDashboard() {
         <h1 className="text-2xl md:text-3xl font-bold text-text-primary">{t("systemOverview")}</h1>
         <p className="text-text-muted text-sm">{t("admin")}</p>
       </div>
+
+      <div className="flex gap-1 p-1 rounded-xl bg-bg-section w-fit">
+        <button 
+          onClick={() => setActiveTab('stats')}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'stats' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
+        >
+          General Stats
+        </button>
+        <button 
+          onClick={() => setActiveTab('properties')}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'properties' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
+        >
+          Manage Properties
+        </button>
+      </div>
+
+      {activeTab === 'stats' ? (
+        <>
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           icon={Users}
@@ -2131,6 +2182,52 @@ function AdminDashboard() {
           ))}
         </ul>
       </Card>
+        </>
+      ) : (
+        <Card className="p-5">
+          <h2 className="font-semibold text-text-primary mb-4">Verification Queue</h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-xs uppercase text-text-muted border-b border-border">
+                  <th className="py-2 pr-3">Property</th>
+                  <th className="py-2 pr-3">Landlord</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {properties.map(p => (
+                  <tr key={p.id}>
+                    <td className="py-4 pr-3">
+                      <p className="font-medium text-text-primary">{p.title}</p>
+                      <p className="text-xs text-text-muted">{p.location}</p>
+                    </td>
+                    <td className="py-4 pr-3 text-text-secondary">{p.landlordName}</td>
+                    <td className="py-4 pr-3">
+                      {p.verified ? <Badge color="green">Verified</Badge> : <Badge color="amber">Pending</Badge>}
+                    </td>
+                    <td className="py-4 text-right flex justify-end gap-2">
+                      <button 
+                        onClick={() => updateProperty?.(p.id, { verified: !p.verified })}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-emerald-200 text-emerald-700 bg-emerald-50'}`}
+                      >
+                        {p.verified ? "Revoke" : "Verify"}
+                      </button>
+                      <button 
+                        onClick={() => deleteProperty?.(p.id)}
+                        className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
     </div>
   );
 }
