@@ -103,7 +103,11 @@ function Button({
   );
 }
 
-function Card({ children, className = "", ...rest }: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
+function Card({
+  children,
+  className = "",
+  ...rest
+}: { children: ReactNode; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={`bg-card rounded-xl border border-border shadow-soft ${className}`} {...rest}>
       {children}
@@ -596,9 +600,7 @@ function SearchBar({ onSearch }: { onSearch: () => void }) {
         <Input placeholder="Sinza, Masaki, Dodoma..." />
       </div>
       <div className="md:col-span-3">
-        <label className="text-xs font-bold text-white/90 mb-1.5 block">
-          {t("propertyType")}
-        </label>
+        <label className="text-xs font-bold text-white/90 mb-1.5 block">{t("propertyType")}</label>
         <Select>
           <option value="">{t("allTypes")}</option>
           <option value="apartment">{t("apartment")}</option>
@@ -947,7 +949,11 @@ function CitiesSection({ setView }: { setView: (v: View) => void }) {
         <div className="grid grid-cols-2 gap-3">
           {cities.map((c, i) => (
             <Reveal key={c.name} delay={i * 60}>
-              <button type="button" onClick={() => setView("properties")} className="w-full text-left">
+              <button
+                type="button"
+                onClick={() => setView("properties")}
+                className="w-full text-left"
+              >
                 <Card className="p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800">
                   <div>
                     <div className="font-semibold text-text-primary flex items-center gap-1.5">
@@ -1387,15 +1393,17 @@ function PropertyDetails() {
   const [bookOpen, setBookOpen] = useState(false);
 
   const handleWhatsApp = () => {
-    const message = encodeURIComponent(`Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`);
-    let cleanPhone = property?.landlordPhone?.replace(/\D/g, '') || "";
-    
+    const message = encodeURIComponent(
+      `Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`,
+    );
+    let cleanPhone = property?.landlordPhone?.replace(/\D/g, "") || "";
+
     // Convert local TZ format 07... to international 2557...
-    if (cleanPhone.startsWith('0')) {
-      cleanPhone = '255' + cleanPhone.substring(1);
+    if (cleanPhone.startsWith("0")) {
+      cleanPhone = "255" + cleanPhone.substring(1);
     }
     const url = `https://wa.me/${cleanPhone}?text=${message}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   if (!property) return null;
@@ -1629,7 +1637,8 @@ function BookViewingModal({ open, onClose }: { open: boolean; onClose: () => voi
 /* ---------- Dashboards ---------- */
 function Dashboard() {
   const { role, currentUser } = useApp();
-  if (!currentUser) return <div className="p-20 text-center">Please log in to view the dashboard.</div>;
+  if (!currentUser)
+    return <div className="p-20 text-center">Please log in to view the dashboard.</div>;
   if (role === "landlord") return <LandlordDashboard />;
   if (role === "admin") return <AdminDashboard />;
   return <TenantDashboard />;
@@ -1662,12 +1671,19 @@ function MetricCard({
 }
 
 function LandlordDashboard() {
-  const { t, properties, invoices, addProperty, addInvoice, deleteProperty, currentUser } = useApp();
+  const { t, properties, invoices, addProperty, addInvoice, deleteProperty, currentUser } =
+    useApp();
   const [addOpen, setAddOpen] = useState(false);
-  
-  const myProps = useMemo(() => properties.filter(p => p.landlordId === currentUser?.id), [properties, currentUser]);
-  const myInvoices = useMemo(() => invoices.filter(i => myProps.some(p => p.id === i.propertyId)), [invoices, myProps]);
-  
+
+  const myProps = useMemo(
+    () => properties.filter((p) => p.landlordId === currentUser?.id),
+    [properties, currentUser],
+  );
+  const myInvoices = useMemo(
+    () => invoices.filter((i) => myProps.some((p) => p.id === i.propertyId)),
+    [invoices, myProps],
+  );
+
   const revenue = myInvoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
   const overdue = myInvoices.filter((i) => i.status === "overdue").length;
   const vacant = myProps.filter((p) => p.vacant).length;
@@ -1735,16 +1751,16 @@ function LandlordDashboard() {
                   )}
                 </div>
                 <div className="mt-3 flex gap-2 border-t border-border pt-3">
-                  <button 
+                  <button
                     onClick={() => toast.info("Edit feature coming soon")}
                     type="button"
                     className="flex-1 flex items-center justify-center gap-1 py-1.5 text-xs font-medium rounded-md bg-bg-section hover:bg-bg-hover text-text-secondary transition"
                   >
                     <Edit3 className="w-3 h-3" /> Edit
                   </button>
-                  <button 
+                  <button
                     onClick={() => {
-                      if(confirm("Are you sure you want to delete this listing?")) {
+                      if (confirm("Are you sure you want to delete this listing?")) {
                         deleteProperty?.(p.id);
                         toast.error("Property deleted");
                       }
@@ -1949,11 +1965,14 @@ function AddPropertyModal({
 /* ---------- Tenant Dashboard ---------- */
 function TenantDashboard() {
   const { t, invoices, properties, currentUser } = useApp();
-  const myInvoices = useMemo(() => invoices.filter(i => i.tenantId === currentUser?.id), [invoices, currentUser]);
-  
+  const myInvoices = useMemo(
+    () => invoices.filter((i) => i.tenantId === currentUser?.id),
+    [invoices, currentUser],
+  );
+
   const activeProps = useMemo(() => {
-    const propertyIds = new Set(myInvoices.map(i => i.propertyId));
-    return properties.filter(p => propertyIds.has(p.id));
+    const propertyIds = new Set(myInvoices.map((i) => i.propertyId));
+    return properties.filter((p) => propertyIds.has(p.id));
   }, [properties, myInvoices]);
 
   const [payInvoice, setPayInvoice] = useState<Invoice | null>(null);
@@ -1968,7 +1987,7 @@ function TenantDashboard() {
       </div>
 
       <div className="space-y-4">
-        {activeProps.map(prop => (
+        {activeProps.map((prop) => (
           <Card key={prop.id} className="overflow-hidden">
             <div className="md:flex">
               <img
@@ -2157,7 +2176,7 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
 /* ---------- Admin ---------- */
 function AdminDashboard() {
   const { t, properties, invoices, updateProperty, deleteProperty } = useApp();
-  const [activeTab, setActiveTab] = useState<'stats' | 'properties'>('stats');
+  const [activeTab, setActiveTab] = useState<"stats" | "properties">("stats");
   const totalPayments = invoices
     .filter((i) => i.status === "paid")
     .reduce((s, i) => s + i.amount, 0);
@@ -2169,69 +2188,69 @@ function AdminDashboard() {
       </div>
 
       <div className="flex gap-1 p-1 rounded-xl bg-bg-section w-fit">
-        <button 
-          onClick={() => setActiveTab('stats')}
+        <button
+          onClick={() => setActiveTab("stats")}
           type="button"
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'stats' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "stats" ? "bg-card shadow-sm text-primary" : "text-text-muted hover:text-text-secondary"}`}
         >
           General Stats
         </button>
-        <button 
-          onClick={() => setActiveTab('properties')}
+        <button
+          onClick={() => setActiveTab("properties")}
           type="button"
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === 'properties' ? 'bg-card shadow-sm text-primary' : 'text-text-muted hover:text-text-secondary'}`}
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition ${activeTab === "properties" ? "bg-card shadow-sm text-primary" : "text-text-muted hover:text-text-secondary"}`}
         >
           Manage Properties
         </button>
       </div>
 
-      {activeTab === 'stats' ? (
+      {activeTab === "stats" ? (
         <>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <MetricCard
-          icon={Users}
-          label={t("totalUsers")}
-          value="248"
-          color="bg-teal-100 text-primary dark:bg-teal-950/30"
-        />
-        <MetricCard
-          icon={Building2}
-          label={t("totalProperties")}
-          value={String(properties.length)}
-          color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30"
-        />
-        <MetricCard
-          icon={Wallet}
-          label={t("totalPayments")}
-          value={formatTsh(totalPayments)}
-          color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
-        />
-        <MetricCard
-          icon={BadgeCheck}
-          label={t("verified")}
-          value={String(properties.filter((p) => p.verified).length)}
-          color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
-        />
-      </div>
-      <Card className="p-5">
-        <h2 className="font-semibold text-text-primary mb-4">{t("recentActivity")}</h2>
-        <ul className="divide-y divide-slate-200 dark:divide-slate-700">
-          {invoices.map((i) => (
-            <li key={i.id} className="py-3 flex items-center justify-between text-sm">
-              <div>
-                <p className="font-medium text-text-primary">{i.tenantName}</p>
-                <p className="text-xs text-text-muted">
-                  {i.propertyTitle} · {i.unit}
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-text-secondary">{formatTsh(i.amount)}</span>
-                <StatusBadge status={i.status} />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Card>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <MetricCard
+              icon={Users}
+              label={t("totalUsers")}
+              value="248"
+              color="bg-teal-100 text-primary dark:bg-teal-950/30"
+            />
+            <MetricCard
+              icon={Building2}
+              label={t("totalProperties")}
+              value={String(properties.length)}
+              color="bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30"
+            />
+            <MetricCard
+              icon={Wallet}
+              label={t("totalPayments")}
+              value={formatTsh(totalPayments)}
+              color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
+            />
+            <MetricCard
+              icon={BadgeCheck}
+              label={t("verified")}
+              value={String(properties.filter((p) => p.verified).length)}
+              color="bg-amber-100 text-amber-600 dark:bg-amber-900/30"
+            />
+          </div>
+          <Card className="p-5">
+            <h2 className="font-semibold text-text-primary mb-4">{t("recentActivity")}</h2>
+            <ul className="divide-y divide-slate-200 dark:divide-slate-700">
+              {invoices.map((i) => (
+                <li key={i.id} className="py-3 flex items-center justify-between text-sm">
+                  <div>
+                    <p className="font-medium text-text-primary">{i.tenantName}</p>
+                    <p className="text-xs text-text-muted">
+                      {i.propertyTitle} · {i.unit}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-text-secondary">{formatTsh(i.amount)}</span>
+                    <StatusBadge status={i.status} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </Card>
         </>
       ) : (
         <Card className="p-5">
@@ -2247,7 +2266,7 @@ function AdminDashboard() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                {properties.map(p => (
+                {properties.map((p) => (
                   <tr key={p.id}>
                     <td className="py-4 pr-3">
                       <p className="font-medium text-text-primary">{p.title}</p>
@@ -2255,17 +2274,21 @@ function AdminDashboard() {
                     </td>
                     <td className="py-4 pr-3 text-text-secondary">{p.landlordName}</td>
                     <td className="py-4 pr-3">
-                      {p.verified ? <Badge color="green">Verified</Badge> : <Badge color="amber">Pending</Badge>}
+                      {p.verified ? (
+                        <Badge color="green">Verified</Badge>
+                      ) : (
+                        <Badge color="amber">Pending</Badge>
+                      )}
                     </td>
                     <td className="py-4 text-right flex justify-end gap-2">
-                      <button 
+                      <button
                         onClick={() => updateProperty?.(p.id, { verified: !p.verified })}
                         type="button"
-                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? 'border-amber-200 text-amber-700 bg-amber-50' : 'border-emerald-200 text-emerald-700 bg-emerald-50'}`}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? "border-amber-200 text-amber-700 bg-amber-50" : "border-emerald-200 text-emerald-700 bg-emerald-50"}`}
                       >
                         {p.verified ? "Revoke" : "Verify"}
                       </button>
-                      <button 
+                      <button
                         onClick={() => deleteProperty?.(p.id)}
                         type="button"
                         className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
@@ -2831,10 +2854,10 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
             <label className="text-sm font-medium text-text-secondary dark:text-text-muted mb-1.5 block">
               {t("password")}
             </label>
-            <PasswordInput 
-              value={password} 
-              onChange={setPassword} 
-              placeholder="••••••••" 
+            <PasswordInput
+              value={password}
+              onChange={setPassword}
+              placeholder="••••••••"
               autoComplete="current-password"
             />
           </div>

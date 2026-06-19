@@ -328,7 +328,9 @@ function RegisterPage() {
                   <button
                     type="button"
                     onClick={() => setShowConfirm((s) => !s)}
-                    aria-label={showConfirm ? "Hide password confirmation" : "Show password confirmation"}
+                    aria-label={
+                      showConfirm ? "Hide password confirmation" : "Show password confirmation"
+                    }
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
