@@ -12,6 +12,27 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  vite: {
+    logLevel: "error",
+    build: {
+      rollupOptions: {
+        onwarn(warning, defaultHandler) {
+          const id = warning.id ?? "";
+          const message = warning.message ?? "";
+          const isDependencyWarning =
+            id.includes("/node_modules/") || message.includes("node_modules/");
+          if (
+            isDependencyWarning &&
+            (warning.code === "MODULE_LEVEL_DIRECTIVE" || warning.code === "UNUSED_EXTERNAL_IMPORT")
+          ) {
+            return;
+          }
+
+          defaultHandler(warning);
+        },
+      },
+    },
+  },
   // Force the Vercel preset when building outside a Lovable context (e.g. on Vercel CI).
   // Inside a Lovable build this is ignored and Cloudflare is used.
   nitro: {

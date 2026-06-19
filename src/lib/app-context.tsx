@@ -46,6 +46,7 @@ export type Invoice = {
   tenantId: string;
   tenantName: string;
   landlordId: string;
+  propertyId: string;
   propertyTitle: string;
   unit: string;
   cycle: string;
@@ -78,6 +79,8 @@ type AppState = {
       "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant"
     >,
   ) => void;
+  updateProperty: (id: string, changes: Partial<Property>) => void;
+  deleteProperty: (id: string) => void;
   payInvoice: (id: string) => void;
   addInvoice: (tenantName: string, unit: string, amount: number) => void;
   login: (
@@ -562,6 +565,7 @@ const seedInvoices: Invoice[] = [
     tenantId: "t1",
     tenantName: "Asha Mwinyi",
     landlordId: "l1",
+    propertyId: "p1",
     propertyTitle: "Modern 2BR Apartment",
     unit: "A-101",
     cycle: "Monthly",
@@ -574,6 +578,7 @@ const seedInvoices: Invoice[] = [
     tenantId: "t1",
     tenantName: "Asha Mwinyi",
     landlordId: "l1",
+    propertyId: "p1",
     propertyTitle: "Modern 2BR Apartment",
     unit: "A-101",
     cycle: "Monthly",
@@ -586,6 +591,7 @@ const seedInvoices: Invoice[] = [
     tenantId: "t2",
     tenantName: "Baraka John",
     landlordId: "l1",
+    propertyId: "p4",
     propertyTitle: "Cozy 1BR Apartment",
     unit: "B-204",
     cycle: "Monthly",
@@ -598,6 +604,7 @@ const seedInvoices: Invoice[] = [
     tenantId: "t2",
     tenantName: "Baraka John",
     landlordId: "l1",
+    propertyId: "p4",
     propertyTitle: "Cozy 1BR Apartment",
     unit: "B-204",
     cycle: "Monthly",
@@ -735,18 +742,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
           },
         ]);
       },
+      updateProperty: (id, changes) => {
+        setProperties((prev) => prev.map((p) => (p.id === id ? { ...p, ...changes } : p)));
+      },
+      deleteProperty: (id) => {
+        setProperties((prev) => prev.filter((p) => p.id !== id));
+        setInvoices((prev) => prev.filter((i) => i.propertyId !== id));
+      },
       payInvoice: (id) => {
         setInvoices((prev) => prev.map((i) => (i.id === id ? { ...i, status: "paid" } : i)));
       },
       addInvoice: (tenantName, unit, amount) => {
+        const property = properties.find((p) => p.landlordId === currentUser?.id) ?? properties[0];
         setInvoices((prev) => [
           ...prev,
           {
             id: `i${Date.now()}`,
             tenantId: "t-new",
             tenantName,
-            landlordId: "l1",
-            propertyTitle: "—",
+            landlordId: property?.landlordId ?? currentUser?.id ?? "l1",
+            propertyId: property?.id ?? "p1",
+            propertyTitle: property?.title ?? "—",
             unit,
             cycle: "Monthly",
             dueDate: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10),
@@ -817,14 +833,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useApp() {
   const ctx = useContext(AppCtx);
   if (!ctx) throw new Error("useApp must be used within AppProvider");
   return ctx;
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function formatTsh(n: number) {
   return n.toLocaleString("en-US") + " Tsh";
 }

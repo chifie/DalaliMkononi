@@ -2747,10 +2747,12 @@ function PasswordInput({
   value,
   onChange,
   placeholder,
+  autoComplete,
 }: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
+  autoComplete?: React.HTMLInputAutoCompleteAttribute;
 }) {
   const [show, setShow] = useState(false);
   return (
