@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useMemo, useState, type FormEvent } from "react";
 import { toast, Toaster } from "sonner";
 import {
@@ -42,6 +42,7 @@ function RegisterRoute() {
 
 function RegisterPage() {
   const { t, register } = useApp();
+  const navigate = useNavigate();
   const [form, setForm] = useState({
     fullName: "",
     email: "",
@@ -93,6 +94,7 @@ function RegisterPage() {
         return;
       }
       toast.success(`${t("welcome")}, ${form.fullName}!`);
+      void navigate({ to: "/" });
     }, 700);
   };
 
@@ -210,6 +212,7 @@ function RegisterPage() {
                     onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                     onBlur={() => setTouched({ ...touched, fullName: true })}
                     placeholder="Juma Hassan"
+                    autoComplete="name"
                     className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
@@ -234,6 +237,7 @@ function RegisterPage() {
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                     onBlur={() => setTouched({ ...touched, email: true })}
                     placeholder="you@email.com"
+                    autoComplete="email"
                     className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
@@ -260,6 +264,7 @@ function RegisterPage() {
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     onBlur={() => setTouched({ ...touched, phone: true })}
                     placeholder="0712345678"
+                    autoComplete="tel"
                     className="w-full pl-10 pr-3 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                 </div>
@@ -284,11 +289,13 @@ function RegisterPage() {
                     onChange={(e) => setForm({ ...form, password: e.target.value })}
                     onBlur={() => setTouched({ ...touched, password: true })}
                     placeholder="••••••••"
+                    autoComplete="new-password"
                     className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((s) => !s)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -315,11 +322,13 @@ function RegisterPage() {
                     onChange={(e) => setForm({ ...form, confirm: e.target.value })}
                     onBlur={() => setTouched({ ...touched, confirm: true })}
                     placeholder="••••••••"
+                    autoComplete="new-password"
                     className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-card dark:bg-card border border-border dark:border-border text-text-primary dark:text-text-primary focus:outline-none focus:ring-2 focus:ring-primary transition"
                   />
                   <button
                     type="button"
                     onClick={() => setShowConfirm((s) => !s)}
+                    aria-label={showConfirm ? "Hide password confirmation" : "Show password confirmation"}
                     className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary dark:hover:text-text-muted"
                   >
                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

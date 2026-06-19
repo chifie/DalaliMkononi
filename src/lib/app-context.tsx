@@ -779,11 +779,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
           return { ok: false, error: "emailTaken" };
         }
         const newUser: User = { ...data, id: `u${Date.now()}` };
-        setUsers((prev) => [...prev, newUser]);
+        const nextUsers = [...users, newUser];
+        setUsers(nextUsers);
         setCurrentUser(newUser);
         setRole(newUser.role);
         setView("dashboard");
         if (typeof window !== "undefined") {
+          localStorage.setItem("dm_users", JSON.stringify(nextUsers));
           localStorage.setItem("dm_session", JSON.stringify(newUser));
         }
         return { ok: true, role: newUser.role };
