@@ -24,7 +24,11 @@ function Button({
   };
   return /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type, className: `${base} ${variants[variant]} ${className}`, ...rest, children });
 }
-function Card({ children, className = "", ...rest }) {
+function Card({
+  children,
+  className = "",
+  ...rest
+}) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: `bg-card rounded-xl border border-border shadow-soft ${className}`, ...rest, children });
 }
 function Input(props) {
@@ -771,19 +775,27 @@ function CitiesSection({ setView }) {
           c.name
         ))
       ] }) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 gap-3", children: cities.map((c, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Reveal, { delay: i * 60, children: /* @__PURE__ */ jsxRuntimeExports.jsx("button", { type: "button", onClick: () => setView("properties"), className: "w-full text-left", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "font-semibold text-text-primary flex items-center gap-1.5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(MapPin, { className: "w-3.5 h-3.5 text-amber-500" }),
-            c.name
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-xs text-text-muted mt-0.5", children: [
-            c.count.toLocaleString(),
-            " listings"
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-2 gap-3", children: cities.map((c, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Reveal, { delay: i * 60, children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          type: "button",
+          onClick: () => setView("properties"),
+          className: "w-full text-left",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "p-4 flex items-center justify-between hover:-translate-y-1 hover:shadow-lg transition-all hover:border-teal-300 dark:hover:border-teal-800", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "font-semibold text-text-primary flex items-center gap-1.5", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(MapPin, { className: "w-3.5 h-3.5 text-amber-500" }),
+                c.name
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-xs text-text-muted mt-0.5", children: [
+                c.count.toLocaleString(),
+                " listings"
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "w-4 h-4 text-teal-500" })
           ] })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "w-4 h-4 text-teal-500" })
-      ] }) }) }, c.name)) })
+        }
+      ) }, c.name)) })
     ] })
   ] });
 }
@@ -1157,7 +1169,9 @@ function PropertyDetails() {
   const [contactOpen, setContactOpen] = reactExports.useState(false);
   const [bookOpen, setBookOpen] = reactExports.useState(false);
   const handleWhatsApp = () => {
-    const message = encodeURIComponent(`Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`);
+    const message = encodeURIComponent(
+      `Hello, I'm interested in your property: ${property?.title} listed on DalaliMkononi.`
+    );
     let cleanPhone = property?.landlordPhone?.replace(/\D/g, "") || "";
     if (cleanPhone.startsWith("0")) {
       cleanPhone = "255" + cleanPhone.substring(1);
@@ -1393,7 +1407,8 @@ function BookViewingModal({ open, onClose }) {
 }
 function Dashboard() {
   const { role, currentUser } = useApp();
-  if (!currentUser) return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-20 text-center", children: "Please log in to view the dashboard." });
+  if (!currentUser)
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-20 text-center", children: "Please log in to view the dashboard." });
   if (role === "landlord") return /* @__PURE__ */ jsxRuntimeExports.jsx(LandlordDashboard, {});
   if (role === "admin") return /* @__PURE__ */ jsxRuntimeExports.jsx(AdminDashboard, {});
   return /* @__PURE__ */ jsxRuntimeExports.jsx(TenantDashboard, {});
@@ -1415,8 +1430,14 @@ function MetricCard({
 function LandlordDashboard() {
   const { t, properties, invoices, addProperty, addInvoice, deleteProperty, currentUser } = useApp();
   const [addOpen, setAddOpen] = reactExports.useState(false);
-  const myProps = reactExports.useMemo(() => properties.filter((p) => p.landlordId === currentUser?.id), [properties, currentUser]);
-  const myInvoices = reactExports.useMemo(() => invoices.filter((i) => myProps.some((p) => p.id === i.propertyId)), [invoices, myProps]);
+  const myProps = reactExports.useMemo(
+    () => properties.filter((p) => p.landlordId === currentUser?.id),
+    [properties, currentUser]
+  );
+  const myInvoices = reactExports.useMemo(
+    () => invoices.filter((i) => myProps.some((p) => p.id === i.propertyId)),
+    [invoices, myProps]
+  );
   const revenue = myInvoices.filter((i) => i.status === "paid").reduce((s, i) => s + i.amount, 0);
   const overdue = myInvoices.filter((i) => i.status === "overdue").length;
   const vacant = myProps.filter((p) => p.vacant).length;
@@ -1699,7 +1720,10 @@ function AddPropertyModal({
 }
 function TenantDashboard() {
   const { t, invoices, properties, currentUser } = useApp();
-  const myInvoices = reactExports.useMemo(() => invoices.filter((i) => i.tenantId === currentUser?.id), [invoices, currentUser]);
+  const myInvoices = reactExports.useMemo(
+    () => invoices.filter((i) => i.tenantId === currentUser?.id),
+    [invoices, currentUser]
+  );
   const activeProps = reactExports.useMemo(() => {
     const propertyIds = new Set(myInvoices.map((i) => i.propertyId));
     return properties.filter((p) => propertyIds.has(p.id));

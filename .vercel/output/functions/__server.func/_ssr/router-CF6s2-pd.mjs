@@ -160,7 +160,7 @@ const Route$3 = createFileRoute("/about")({
   }),
   component: lazyRouteComponent($$splitComponentImporter$3, "component")
 });
-const $$splitComponentImporter$2 = () => import("./index-D2KGv7s_.mjs");
+const $$splitComponentImporter$2 = () => import("./index-CEHyx0DD.mjs");
 const Route$2 = createFileRoute("/")({
   head: () => ({
     meta: [{
