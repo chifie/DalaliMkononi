@@ -13,7 +13,7 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
-    logLevel: "error",
+    logLevel: "info",
     build: {
       rollupOptions: {
         onwarn(warning, defaultHandler) {
