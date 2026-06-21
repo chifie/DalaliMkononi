@@ -27,7 +27,10 @@ export async function getLandlords() {
 export async function getAllUsers(page = 1, limit = 20, role?: string) {
   let url = `/users?page=${page}&limit=${limit}`;
   if (role) url += `&role=${role}`;
-  return get<{ users: UserRecord[]; pagination: { page: number; limit: number; total: number; totalPages: number } }>(url);
+  return get<{
+    users: UserRecord[];
+    pagination: { page: number; limit: number; total: number; totalPages: number };
+  }>(url);
 }
 
 export async function getUser(id: string) {

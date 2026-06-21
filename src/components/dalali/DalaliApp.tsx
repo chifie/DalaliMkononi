@@ -2282,7 +2282,9 @@ function AdminDashboard() {
                     </td>
                     <td className="py-4 text-right flex justify-end gap-2">
                       <button
-                        onClick={async () => await updateProperty?.(p.id, { verified: !p.verified })}
+                        onClick={async () =>
+                          await updateProperty?.(p.id, { verified: !p.verified })
+                        }
                         type="button"
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? "border-amber-200 text-amber-700 bg-amber-50" : "border-emerald-200 text-emerald-700 bg-emerald-50"}`}
                       >

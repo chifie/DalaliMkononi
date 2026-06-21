@@ -30,10 +30,7 @@ export function clearToken() {
   sessionStorage.removeItem(AUTH_TOKEN_KEY);
 }
 
-export async function api<T = unknown>(
-  endpoint: string,
-  options: RequestInit = {}
-): Promise<T> {
+export async function api<T = unknown>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`;
   const token = getToken();
 

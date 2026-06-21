@@ -18,14 +18,21 @@ export interface Booking {
   updated_at: string;
 }
 
-export async function createBooking(data: { property_id: string; scheduled_at: string; notes?: string }) {
+export async function createBooking(data: {
+  property_id: string;
+  scheduled_at: string;
+  notes?: string;
+}) {
   return post<{ message: string; booking: Booking }>("/bookings", data);
 }
 
 export async function getMyBookings(page = 1, limit = 20, status?: string) {
   let url = `/bookings?page=${page}&limit=${limit}`;
   if (status) url += `&status=${status}`;
-  return get<{ bookings: Booking[]; pagination: { page: number; limit: number; total: number; totalPages: number } }>(url);
+  return get<{
+    bookings: Booking[];
+    pagination: { page: number; limit: number; total: number; totalPages: number };
+  }>(url);
 }
 
 export async function getBooking(id: string) {

@@ -7,28 +7,30 @@ A modern, broker-free real estate platform connecting tenants, landlords, and ag
 ## 🚀 Tech Stack
 
 ### Frontend (Current)
-| Technology | Purpose |
-|---|---|
-| **React 19** | UI framework |
-| **TypeScript** | Type safety |
-| **TanStack Start** | File-based routing, SSR, server functions |
-| **TanStack Router** | Type-safe routing |
-| **TanStack Query** | Server state & caching |
-| **Vite** | Build tool & dev server |
-| **Tailwind CSS v4** | Utility-first CSS |
-| **Radix UI** | Accessible headless UI primitives |
-| **Lucide React** | Icon library |
-| **Sonner** | Toast notifications |
+
+| Technology          | Purpose                                   |
+| ------------------- | ----------------------------------------- |
+| **React 19**        | UI framework                              |
+| **TypeScript**      | Type safety                               |
+| **TanStack Start**  | File-based routing, SSR, server functions |
+| **TanStack Router** | Type-safe routing                         |
+| **TanStack Query**  | Server state & caching                    |
+| **Vite**            | Build tool & dev server                   |
+| **Tailwind CSS v4** | Utility-first CSS                         |
+| **Radix UI**        | Accessible headless UI primitives         |
+| **Lucide React**    | Icon library                              |
+| **Sonner**          | Toast notifications                       |
 
 ### Backend (Planned)
-| Technology | Purpose |
-|---|---|
-| **Node.js** | Runtime |
-| **Express.js** | REST API framework |
-| **PostgreSQL** | Relational database |
+
+| Technology     | Purpose                   |
+| -------------- | ------------------------- |
+| **Node.js**    | Runtime                   |
+| **Express.js** | REST API framework        |
+| **PostgreSQL** | Relational database       |
 | **Prisma ORM** | Type-safe database client |
-| **JWT** | Authentication tokens |
-| **bcrypt** | Password hashing |
+| **JWT**        | Authentication tokens     |
+| **bcrypt**     | Password hashing          |
 
 ---
 
@@ -77,6 +79,7 @@ DalaliMkononi/
 ## 🛠 Getting Started
 
 ### Prerequisites
+
 - **Node.js** >= 18
 - **pnpm** (recommended) or npm
 
@@ -108,19 +111,22 @@ pnpm preview
 ## ✨ Features
 
 ### 🏡 Property Browsing
+
 - Browse by category: **Houses**, **Apartments**, **Villas**, **Land**, **Commercial**, **Offices**, **Shops**
 - Filter by location, price range, and property type
 - High-quality image galleries with carousel
 - Verified badge on approved listings
 
 ### 👤 User Roles
-| Role | Capabilities |
-|---|---|
-| **Tenant** | Browse properties, book viewings, pay rent via mobile money, view invoices |
-| **Landlord** | List properties, manage tenants, generate invoices, track revenue |
-| **Admin** | System overview, manage users, view all activity |
+
+| Role         | Capabilities                                                               |
+| ------------ | -------------------------------------------------------------------------- |
+| **Tenant**   | Browse properties, book viewings, pay rent via mobile money, view invoices |
+| **Landlord** | List properties, manage tenants, generate invoices, track revenue          |
+| **Admin**    | System overview, manage users, view all activity                           |
 
 ### 🔐 Authentication
+
 - Sign in with email or phone number
 - Registration with validation (name, email, phone, password)
 - Role selection (tenant / landlord)
@@ -128,16 +134,19 @@ pnpm preview
 - "Remember me" support
 
 ### 💳 Payments
+
 - Mobile money integration (M-Pesa, Airtel Money, Tigo Pesa, HaloPesa)
 - Invoice generation and tracking
 - Payment status: paid / overdue / pending
 
 ### 🌍 Internationalization
+
 - **English** (default)
 - **Swahili** (Tanzania's national language)
 - Toggle via language switcher in navbar
 
 ### 🎨 UI/UX
+
 - Light / dark mode toggle
 - Responsive design (mobile-first)
 - Scroll-triggered animations
@@ -146,6 +155,7 @@ pnpm preview
 - Toast notifications for actions
 
 ### 📱 Mobile-First
+
 - Hamburger menu for mobile navigation
 - Touch-friendly property cards
 - Mobile money payment flow optimized for phones
@@ -258,41 +268,46 @@ enum InvoiceStatus { PAID OVERDUE PENDING }
 ### API Endpoints
 
 #### Authentication
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `POST` | `/api/auth/register` | Register new user | No |
-| `POST` | `/api/auth/login` | Login user | No |
-| `POST` | `/api/auth/logout` | Logout user | Yes |
+
+| Method | Endpoint             | Description       | Auth |
+| ------ | -------------------- | ----------------- | ---- |
+| `POST` | `/api/auth/register` | Register new user | No   |
+| `POST` | `/api/auth/login`    | Login user        | No   |
+| `POST` | `/api/auth/logout`   | Logout user       | Yes  |
 
 #### Users
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/users/me` | Get current user | Yes |
-| `PUT` | `/api/users/me` | Update profile | Yes |
-| `GET` | `/api/users` | List all users | Admin |
+
+| Method | Endpoint        | Description      | Auth  |
+| ------ | --------------- | ---------------- | ----- |
+| `GET`  | `/api/users/me` | Get current user | Yes   |
+| `PUT`  | `/api/users/me` | Update profile   | Yes   |
+| `GET`  | `/api/users`    | List all users   | Admin |
 
 #### Properties
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/properties` | List all properties | No |
-| `GET` | `/api/properties?category=houses` | Filter by category | No |
-| `GET` | `/api/properties/:id` | Get property details | No |
-| `POST` | `/api/properties` | Create property | Landlord |
-| `PUT` | `/api/properties/:id` | Update property | Landlord |
-| `DELETE` | `/api/properties/:id` | Delete property | Landlord |
+
+| Method   | Endpoint                          | Description          | Auth     |
+| -------- | --------------------------------- | -------------------- | -------- |
+| `GET`    | `/api/properties`                 | List all properties  | No       |
+| `GET`    | `/api/properties?category=houses` | Filter by category   | No       |
+| `GET`    | `/api/properties/:id`             | Get property details | No       |
+| `POST`   | `/api/properties`                 | Create property      | Landlord |
+| `PUT`    | `/api/properties/:id`             | Update property      | Landlord |
+| `DELETE` | `/api/properties/:id`             | Delete property      | Landlord |
 
 #### Invoices
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/invoices` | List user invoices | Yes |
-| `POST` | `/api/invoices` | Create invoice | Landlord |
-| `PUT` | `/api/invoices/:id/pay` | Pay invoice | Tenant |
-| `DELETE` | `/api/invoices/:id` | Delete invoice | Landlord |
+
+| Method   | Endpoint                | Description        | Auth     |
+| -------- | ----------------------- | ------------------ | -------- |
+| `GET`    | `/api/invoices`         | List user invoices | Yes      |
+| `POST`   | `/api/invoices`         | Create invoice     | Landlord |
+| `PUT`    | `/api/invoices/:id/pay` | Pay invoice        | Tenant   |
+| `DELETE` | `/api/invoices/:id`     | Delete invoice     | Landlord |
 
 #### Categories
-| Method | Endpoint | Description | Auth |
-|---|---|---|---|
-| `GET` | `/api/categories` | List all categories | No |
+
+| Method | Endpoint          | Description         | Auth |
+| ------ | ----------------- | ------------------- | ---- |
+| `GET`  | `/api/categories` | List all categories | No   |
 
 ### Environment Variables
 
@@ -320,11 +335,11 @@ NODE_ENV="development"
 
 ## 🧪 Demo Accounts
 
-| Role | Email | Password |
-|---|---|---|
-| Tenant | `asha@dalali.tz` | `tenant123` |
-| Landlord | `juma@dalali.tz` | `landlord123` |
-| Admin | `admin@dalali.tz` | `admin123` |
+| Role     | Email             | Password      |
+| -------- | ----------------- | ------------- |
+| Tenant   | `asha@dalali.tz`  | `tenant123`   |
+| Landlord | `juma@dalali.tz`  | `landlord123` |
+| Admin    | `admin@dalali.tz` | `admin123`    |
 
 ---
 

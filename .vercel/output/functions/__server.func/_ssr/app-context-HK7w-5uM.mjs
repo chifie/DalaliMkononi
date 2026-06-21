@@ -110,7 +110,7 @@ const translations = {
     invalidCredentials: "Invalid credentials",
     emailTaken: "An account with this email already exists",
     loggedOut: "You have been logged out",
-    welcome: "Welcome"
+    welcome: "Welcome",
   },
   sw: {
     appName: "DalaliMkononi",
@@ -125,7 +125,8 @@ const translations = {
     landlord: "Mwenye Nyumba",
     admin: "Msimamizi",
     heroTitle: "Tafuta Nyumba au Fremu Bila Usumbufu wa Madalali",
-    heroSubtitle: "Matangazo yaliyothibitishwa, malipo ya moja kwa moja kwa simu, hakuna ada za siri.",
+    heroSubtitle:
+      "Matangazo yaliyothibitishwa, malipo ya moja kwa moja kwa simu, hakuna ada za siri.",
     searchLocation: "Mahali (Sinza, Masaki, Dodoma...)",
     budget: "Bajeti (Tsh)",
     propertyType: "Aina ya Nyumba",
@@ -221,8 +222,8 @@ const translations = {
     invalidCredentials: "Taarifa si sahihi",
     emailTaken: "Akaunti yenye barua pepe hii ipo tayari",
     loggedOut: "Umetoka kwenye akaunti",
-    welcome: "Karibu"
-  }
+    welcome: "Karibu",
+  },
 };
 const AppCtx = reactExports.createContext(null);
 const seedProperties = [
@@ -237,15 +238,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1200",
       "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200"
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "subMeter", "parking", "security"],
-    description: "Spacious 2-bedroom apartment with sea view, fully furnished, in the heart of Masaki.",
+    description:
+      "Spacious 2-bedroom apartment with sea view, fully furnished, in the heart of Masaki.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: false
+    vacant: false,
   },
   {
     id: "p2",
@@ -258,7 +260,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1200",
       "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1200",
-      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200"
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "subMeter"],
@@ -266,7 +268,7 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p3",
@@ -279,7 +281,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
       "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200"
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
@@ -287,7 +289,7 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p4",
@@ -300,7 +302,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=1200",
       "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200"
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "subMeter", "security"],
@@ -308,7 +310,7 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: false
+    vacant: false,
   },
   {
     id: "p5",
@@ -321,7 +323,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
       "https://images.unsplash.com/photo-1575517111839-3a3843a7f794?w=1200",
-      "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1200"
+      "https://images.unsplash.com/photo-1558036117-15d82a90b9b1?w=1200",
     ],
     verified: false,
     amenities: ["waterAvailable", "parking", "security"],
@@ -329,7 +331,7 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p6",
@@ -342,7 +344,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1505691938895-1758d7feb511?w=1200",
       "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
-      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200"
+      "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable"],
@@ -350,7 +352,7 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   // Houses
   {
@@ -364,15 +366,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
       "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
-      "https://images.unsplash.com/photo-1575517111839-3a3843a7f794?w=1200"
+      "https://images.unsplash.com/photo-1575517111839-3a3843a7f794?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Beautiful 3-bedroom bungalow with spacious garden, modern kitchen, and secure compound in a quiet neighborhood.",
+    description:
+      "Beautiful 3-bedroom bungalow with spacious garden, modern kitchen, and secure compound in a quiet neighborhood.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p8",
@@ -385,15 +388,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
-      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200"
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Luxurious 4-bedroom executive house with swimming pool, fitted kitchen, and 24-hour security.",
+    description:
+      "Luxurious 4-bedroom executive house with swimming pool, fitted kitchen, and 24-hour security.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p9",
@@ -406,15 +410,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200",
       "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
-      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200"
+      "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
     ],
     verified: false,
     amenities: ["waterAvailable", "parking"],
-    description: "Modern 2-bedroom house with tiled floors, built-in wardrobes, and a small backyard.",
+    description:
+      "Modern 2-bedroom house with tiled floors, built-in wardrobes, and a small backyard.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   // Villas
   {
@@ -428,15 +433,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200",
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
-      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200"
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Exquisite beachfront villa with private pool, panoramic ocean views, and premium finishes throughout.",
+    description:
+      "Exquisite beachfront villa with private pool, panoramic ocean views, and premium finishes throughout.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p11",
@@ -449,15 +455,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200",
       "https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?w=1200",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200"
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Stunning hilltop villa in Arusha with panoramic views of Mount Meru, infinity pool, and lush gardens.",
+    description:
+      "Stunning hilltop villa in Arusha with panoramic views of Mount Meru, infinity pool, and lush gardens.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p12",
@@ -470,15 +477,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1200",
       "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200",
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200"
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "parking", "security"],
-    description: "Beautiful beachside villa in Zanzibar with private pool, traditional Swahili architecture, and modern amenities.",
+    description:
+      "Beautiful beachside villa in Zanzibar with private pool, traditional Swahili architecture, and modern amenities.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   // Land
   {
@@ -492,15 +500,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
       "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200"
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable", "security"],
-    description: "Prime residential plot in Mikocheni, 500 sqm, with title deed, ready for construction.",
+    description:
+      "Prime residential plot in Mikocheni, 500 sqm, with title deed, ready for construction.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p14",
@@ -513,15 +522,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1500076656116-558758c991c1?w=1200",
       "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200"
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
     ],
     verified: true,
     amenities: ["waterAvailable"],
-    description: "Fertile agricultural land in Morogoro, 5 acres, with water access and road frontage.",
+    description:
+      "Fertile agricultural land in Morogoro, 5 acres, with water access and road frontage.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p15",
@@ -534,15 +544,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
       "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200",
-      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200"
+      "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Commercial plot in Dodoma CBD, 1,000 sqm, ideal for office building or retail development.",
+    description:
+      "Commercial plot in Dodoma CBD, 1,000 sqm, ideal for office building or retail development.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   // Offices
   {
@@ -556,15 +567,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
       "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200"
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Fully furnished modern office space in Masaki, open-plan layout with meeting rooms and high-speed internet.",
+    description:
+      "Fully furnished modern office space in Masaki, open-plan layout with meeting rooms and high-speed internet.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p17",
@@ -577,15 +589,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
       "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200"
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Executive office suite in Upanga, private offices with reception area and boardroom.",
+    description:
+      "Executive office suite in Upanga, private offices with reception area and boardroom.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p18",
@@ -598,15 +611,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=1200",
       "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200",
-      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200"
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200",
     ],
     verified: false,
     amenities: ["security"],
-    description: "Affordable co-working space with dedicated desks, high-speed WiFi, and meeting room access.",
+    description:
+      "Affordable co-working space with dedicated desks, high-speed WiFi, and meeting room access.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   // Shops
   {
@@ -620,15 +634,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
       "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
-      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200"
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
-    description: "Prime retail shop in Mlimani City, high foot traffic area, perfect for fashion or electronics.",
+    description:
+      "Prime retail shop in Mlimani City, high foot traffic area, perfect for fashion or electronics.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p20",
@@ -641,15 +656,16 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
-      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200"
+      "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
     ],
     verified: true,
     amenities: ["security"],
-    description: "Busy corner shop in Kariakoo market area, high visibility and foot traffic daily.",
+    description:
+      "Busy corner shop in Kariakoo market area, high visibility and foot traffic daily.",
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
+    vacant: true,
   },
   {
     id: "p21",
@@ -662,7 +678,7 @@ const seedProperties = [
     images: [
       "https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?w=1200",
       "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200",
-      "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200"
+      "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=1200",
     ],
     verified: true,
     amenities: ["security", "parking"],
@@ -670,8 +686,8 @@ const seedProperties = [
     landlordId: "l1",
     landlordName: "Juma Hassan",
     landlordPhone: "+255712345678",
-    vacant: true
-  }
+    vacant: true,
+  },
 ];
 const seedInvoices = [
   {
@@ -685,7 +701,7 @@ const seedInvoices = [
     cycle: "Monthly",
     dueDate: "2026-06-30",
     amount: 85e4,
-    status: "pending"
+    status: "pending",
   },
   {
     id: "i2",
@@ -698,7 +714,7 @@ const seedInvoices = [
     cycle: "Monthly",
     dueDate: "2026-05-30",
     amount: 85e4,
-    status: "overdue"
+    status: "overdue",
   },
   {
     id: "i3",
@@ -711,7 +727,7 @@ const seedInvoices = [
     cycle: "Monthly",
     dueDate: "2026-05-15",
     amount: 45e4,
-    status: "paid"
+    status: "paid",
   },
   {
     id: "i4",
@@ -724,8 +740,8 @@ const seedInvoices = [
     cycle: "Monthly",
     dueDate: "2026-06-15",
     amount: 45e4,
-    status: "pending"
-  }
+    status: "pending",
+  },
 ];
 const seedUsers = [
   {
@@ -734,7 +750,7 @@ const seedUsers = [
     email: "admin@dalali.tz",
     phone: "0700000000",
     password: "admin123",
-    role: "admin"
+    role: "admin",
   },
   {
     id: "u-landlord",
@@ -742,7 +758,7 @@ const seedUsers = [
     email: "juma@dalali.tz",
     phone: "0712345678",
     password: "landlord123",
-    role: "landlord"
+    role: "landlord",
   },
   {
     id: "u-tenant",
@@ -750,8 +766,8 @@ const seedUsers = [
     email: "asha@dalali.tz",
     phone: "0765432100",
     password: "tenant123",
-    role: "tenant"
-  }
+    role: "tenant",
+  },
 ];
 function AppProvider({ children }) {
   const [lang, setLang] = reactExports.useState("en");
@@ -774,15 +790,15 @@ function AppProvider({ children }) {
     try {
       const savedUsers = localStorage.getItem("dm_users");
       if (savedUsers) setUsers(JSON.parse(savedUsers));
-      const savedSession = localStorage.getItem("dm_session") || sessionStorage.getItem("dm_session");
+      const savedSession =
+        localStorage.getItem("dm_session") || sessionStorage.getItem("dm_session");
       if (savedSession) {
         const u = JSON.parse(savedSession);
         setCurrentUser(u);
         setRole(u.role);
         setView("dashboard");
       }
-    } catch {
-    }
+    } catch {}
   }, []);
   reactExports.useEffect(() => {
     if (typeof document === "undefined") return;
@@ -808,7 +824,7 @@ function AppProvider({ children }) {
       currentUser,
       users,
       setLang,
-      toggleTheme: () => setTheme((t) => t === "light" ? "dark" : "light"),
+      toggleTheme: () => setTheme((t) => (t === "light" ? "dark" : "light")),
       setRole,
       setView: (v) => {
         setNavHistory((prev) => [...prev, view]);
@@ -843,19 +859,19 @@ function AppProvider({ children }) {
             landlordName: "Juma Hassan",
             landlordPhone: "+255712345678",
             verified: false,
-            vacant: true
-          }
+            vacant: true,
+          },
         ]);
       },
       updateProperty: (id, changes) => {
-        setProperties((prev) => prev.map((p) => p.id === id ? { ...p, ...changes } : p));
+        setProperties((prev) => prev.map((p) => (p.id === id ? { ...p, ...changes } : p)));
       },
       deleteProperty: (id) => {
         setProperties((prev) => prev.filter((p) => p.id !== id));
         setInvoices((prev) => prev.filter((i) => i.propertyId !== id));
       },
       payInvoice: (id) => {
-        setInvoices((prev) => prev.map((i) => i.id === id ? { ...i, status: "paid" } : i));
+        setInvoices((prev) => prev.map((i) => (i.id === id ? { ...i, status: "paid" } : i)));
       },
       addInvoice: (tenantName, unit, amount) => {
         const property = properties.find((p) => p.landlordId === currentUser?.id) ?? properties[0];
@@ -872,14 +888,16 @@ function AppProvider({ children }) {
             cycle: "Monthly",
             dueDate: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
             amount,
-            status: "pending"
-          }
+            status: "pending",
+          },
         ]);
       },
       login: (identifier, password, remember) => {
         const id = identifier.trim().toLowerCase();
         const user = users.find(
-          (u) => (u.email.toLowerCase() === id || u.phone === identifier.trim()) && u.password === password
+          (u) =>
+            (u.email.toLowerCase() === id || u.phone === identifier.trim()) &&
+            u.password === password,
         );
         if (!user) return { ok: false, error: "invalidCredentials" };
         setCurrentUser(user);
@@ -917,7 +935,7 @@ function AppProvider({ children }) {
           sessionStorage.removeItem("dm_session");
         }
       },
-      t: (k) => translations[lang][k] ?? translations.en[k] ?? k
+      t: (k) => translations[lang][k] ?? translations.en[k] ?? k,
     }),
     [
       lang,
@@ -929,8 +947,8 @@ function AppProvider({ children }) {
       properties,
       invoices,
       currentUser,
-      users
-    ]
+      users,
+    ],
   );
   return /* @__PURE__ */ jsxRuntimeExports.jsx(AppCtx.Provider, { value, children });
 }
@@ -942,8 +960,4 @@ function useApp() {
 function formatTsh(n) {
   return n.toLocaleString("en-US") + " Tsh";
 }
-export {
-  AppProvider as A,
-  formatTsh as f,
-  useApp as u
-};
+export { AppProvider as A, formatTsh as f, useApp as u };

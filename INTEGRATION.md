@@ -42,26 +42,26 @@ The frontend reads this from `src/lib/config.ts` which falls back to `http://loc
 
 Backend and frontend use slightly different field names. The mapping happens in `src/lib/app-context.tsx`:
 
-| Backend | Frontend | Notes |
-|---------|----------|-------|
-| `full_name` | `fullName` | camelCase conversion |
-| `landlord_id` | `landlordId` | snake_case → camelCase |
-| `is_verified` | `verified` | boolean |
-| `images[]` | `image` + `images[]` | first image is main thumbnail |
-| `category_slug` | `category` | direct map |
-| `category_slug` | `type` | derived: houses/apartments/villas → apartment, rooms → room, rest → commercial |
+| Backend         | Frontend             | Notes                                                                          |
+| --------------- | -------------------- | ------------------------------------------------------------------------------ |
+| `full_name`     | `fullName`           | camelCase conversion                                                           |
+| `landlord_id`   | `landlordId`         | snake_case → camelCase                                                         |
+| `is_verified`   | `verified`           | boolean                                                                        |
+| `images[]`      | `image` + `images[]` | first image is main thumbnail                                                  |
+| `category_slug` | `category`           | direct map                                                                     |
+| `category_slug` | `type`               | derived: houses/apartments/villas → apartment, rooms → room, rest → commercial |
 
 ## API Client Files
 
-| File | Purpose |
-|------|---------|
-| `src/lib/api/client.ts` | Fetch wrapper with auth headers, error handling |
-| `src/lib/api/auth.ts` | Login, register, logout, getMe |
-| `src/lib/api/properties.ts` | CRUD for properties, featured listings |
-| `src/lib/api/invoices.ts` | Create, pay, list, delete invoices |
-| `src/lib/api/users.ts` | Profile, landlords, user management |
-| `src/lib/api/categories.ts` | List categories, get category properties |
-| `src/lib/api/bookings.ts` | Create, update, cancel bookings |
+| File                        | Purpose                                         |
+| --------------------------- | ----------------------------------------------- |
+| `src/lib/api/client.ts`     | Fetch wrapper with auth headers, error handling |
+| `src/lib/api/auth.ts`       | Login, register, logout, getMe                  |
+| `src/lib/api/properties.ts` | CRUD for properties, featured listings          |
+| `src/lib/api/invoices.ts`   | Create, pay, list, delete invoices              |
+| `src/lib/api/users.ts`      | Profile, landlords, user management             |
+| `src/lib/api/categories.ts` | List categories, get category properties        |
+| `src/lib/api/bookings.ts`   | Create, update, cancel bookings                 |
 
 ## Local Development Setup
 
@@ -86,6 +86,7 @@ npm run dev             # starts on port 3000 (or 8080)
 ### 3. Test the connection
 
 Open browser → `http://localhost:3000` → try logging in with:
+
 - **Tenant**: `asha@dalali.tz` / `tenant123`
 - **Landlord**: `juma@dalali.tz` / `landlord123`
 - **Admin**: `admin@dalali.tz` / `admin123`
@@ -101,6 +102,7 @@ Open browser → `http://localhost:3000` → try logging in with:
 ### CORS errors
 
 Make sure backend `.env` has your frontend origin:
+
 ```env
 FRONTEND_URL=http://localhost:3000
 CORS_ORIGINS=http://localhost:3000,http://localhost:8080

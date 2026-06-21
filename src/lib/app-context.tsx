@@ -83,7 +83,10 @@ type AppState = {
   openProperty: (id: string) => void;
   browseCategory: (category: string) => void;
   addProperty: (
-    p: Omit<Property, "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant">
+    p: Omit<
+      Property,
+      "id" | "landlordId" | "landlordName" | "landlordPhone" | "verified" | "vacant"
+    >,
   ) => void;
   updateProperty: (id: string, changes: Partial<Property>) => void;
   deleteProperty: (id: string) => void;
@@ -92,9 +95,11 @@ type AppState = {
   login: (
     identifier: string,
     password: string,
-    remember: boolean
+    remember: boolean,
   ) => Promise<{ ok: true; role: Role } | { ok: false; error: string }>;
-  register: (data: Omit<User, "id">) => Promise<{ ok: true; role: Role } | { ok: false; error: string }>;
+  register: (
+    data: Omit<User, "id">,
+  ) => Promise<{ ok: true; role: Role } | { ok: false; error: string }>;
   logout: () => void;
   t: (k: TKey) => string;
   refreshData: () => Promise<void>;
@@ -156,7 +161,7 @@ function mapBackendInvoice(i: api.Invoice): Invoice {
     cycle: "Monthly",
     dueDate: i.due_date?.slice(0, 10) || "",
     amount: Number(i.amount),
-    status: (s === "cancelled" || s === "void") ? "pending" : (s as Invoice["status"]),
+    status: s === "cancelled" || s === "void" ? "pending" : (s as Invoice["status"]),
   };
 }
 
@@ -187,7 +192,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (savedLang) setLang(savedLang);
 
     // Try to restore session from stored token
-    api.getMe()
+    api
+      .getMe()
       .then(({ user }) => {
         const u = mapBackendUser(user);
         setCurrentUser(u);
@@ -327,7 +333,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         try {
           const res = await api.updateProperty(id, changes);
           setProperties((prev) =>
-            prev.map((p) => (p.id === id ? mapBackendProperty(res.property) : p))
+            prev.map((p) => (p.id === id ? mapBackendProperty(res.property) : p)),
           );
         } catch (err: any) {
           setApiError(err?.message || "Failed to update property");
@@ -346,7 +352,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         try {
           const res = await api.payInvoice(id);
           setInvoices((prev) =>
-            prev.map((i) => (i.id === id ? mapBackendInvoice(res.invoice) : i))
+            prev.map((i) => (i.id === id ? mapBackendInvoice(res.invoice) : i)),
           );
         } catch (err: any) {
           setApiError(err?.message || "Failed to pay invoice");
@@ -354,7 +360,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       },
       addInvoice: async (tenantName, unit, amount) => {
         try {
-          const property = properties.find((p) => p.landlordId === currentUser?.id) ?? properties[0];
+          const property =
+            properties.find((p) => p.landlordId === currentUser?.id) ?? properties[0];
           const res = await api.createInvoice({
             tenant_id: currentUser?.id || "",
             property_id: property?.id || "",
@@ -443,7 +450,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       users,
       isLoading,
       apiError,
-    ]
+    ],
   );
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
