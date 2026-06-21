@@ -1759,9 +1759,9 @@ function LandlordDashboard() {
                     <Edit3 className="w-3 h-3" /> Edit
                   </button>
                   <button
-                    onClick={() => {
+                    onClick={async () => {
                       if (confirm("Are you sure you want to delete this listing?")) {
-                        deleteProperty?.(p.id);
+                        await deleteProperty?.(p.id);
                         toast.error("Property deleted");
                       }
                     }}
@@ -1807,7 +1807,7 @@ function LandlordDashboard() {
                     <Button
                       variant="outline"
                       className="!py-1 !text-xs"
-                      onClick={() => addInvoice(i.tenantName, i.unit, i.amount)}
+                      onClick={async () => await addInvoice(i.tenantName, i.unit, i.amount)}
                     >
                       {t("generateInvoice")}
                     </Button>
@@ -1822,8 +1822,8 @@ function LandlordDashboard() {
       <AddPropertyModal
         open={addOpen}
         onClose={() => setAddOpen(false)}
-        onAdd={(p) => {
-          addProperty(p);
+        onAdd={async (p) => {
+          await addProperty(p);
           setAddOpen(false);
         }}
       />
@@ -2083,8 +2083,8 @@ function PaymentModal({ invoice, onClose }: { invoice: Invoice | null; onClose: 
     if (!/^0[67]\d{8}$/.test(phone)) return setError(t("invalidPhone"));
     setError("");
     setLoading(true);
-    setTimeout(() => {
-      if (invoice) payInvoice(invoice.id);
+    setTimeout(async () => {
+      if (invoice) await payInvoice(invoice.id);
       setLoading(false);
       setSuccess(true);
       setTimeout(close, 1800);
@@ -2282,14 +2282,14 @@ function AdminDashboard() {
                     </td>
                     <td className="py-4 text-right flex justify-end gap-2">
                       <button
-                        onClick={() => updateProperty?.(p.id, { verified: !p.verified })}
+                        onClick={async () => await updateProperty?.(p.id, { verified: !p.verified })}
                         type="button"
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${p.verified ? "border-amber-200 text-amber-700 bg-amber-50" : "border-emerald-200 text-emerald-700 bg-emerald-50"}`}
                       >
                         {p.verified ? "Revoke" : "Verify"}
                       </button>
                       <button
-                        onClick={() => deleteProperty?.(p.id)}
+                        onClick={async () => await deleteProperty?.(p.id)}
                         type="button"
                         className="p-1.5 rounded-lg text-red-600 hover:bg-red-50"
                       >
@@ -2820,8 +2820,8 @@ function LoginPage({ onSwitch }: { onSwitch: () => void }) {
       return;
     }
     setLoading(true);
-    setTimeout(() => {
-      const res = login(identifier, password, remember);
+    setTimeout(async () => {
+      const res = await login(identifier, password, remember);
       setLoading(false);
       if (!res.ok) {
         setErr(t(res.error as TKey));
@@ -2935,8 +2935,8 @@ function RegisterPage({ onSwitch }: { onSwitch: () => void }) {
     if (Object.keys(errors).length) return;
     setErr("");
     setLoading(true);
-    setTimeout(() => {
-      const res = register({
+    setTimeout(async () => {
+      const res = await register({
         fullName: form.fullName,
         email: form.email,
         phone: form.phone,
