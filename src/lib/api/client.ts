@@ -11,6 +11,19 @@ export class ApiError extends Error {
   }
 }
 
+function getResponseError(data: unknown): string | null {
+  if (
+    typeof data === "object" &&
+    data !== null &&
+    "error" in data &&
+    typeof data.error === "string"
+  ) {
+    return data.error;
+  }
+
+  return null;
+}
+
 function getToken(): string | null {
   if (typeof window === "undefined") return null;
   return localStorage.getItem(AUTH_TOKEN_KEY) || sessionStorage.getItem(AUTH_TOKEN_KEY);
@@ -57,9 +70,7 @@ export async function api<T = unknown>(endpoint: string, options: RequestInit = 
   }
 
   if (!response.ok) {
-    const message =
-      (typeof data === "object" && data && "error" in data && (data as any).error) ||
-      response.statusText;
+    const message = getResponseError(data) || response.statusText;
     throw new ApiError(message, response.status, data as Record<string, unknown>);
   }
 

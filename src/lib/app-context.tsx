@@ -1,4 +1,12 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import { translations, type Lang, type TKey } from "./translations";
 import * as api from "./api";
 
@@ -165,6 +173,10 @@ function mapBackendInvoice(i: api.Invoice): Invoice {
   };
 }
 
+function getErrorMessage(err: unknown, fallback: string) {
+  return err instanceof Error ? err.message : fallback;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Provider                                                           */
 /* ------------------------------------------------------------------ */
@@ -216,11 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   /* ── fetch public data on mount ── */
-  useEffect(() => {
-    refreshData().catch(() => {});
-  }, []);
-
-  async function refreshData() {
+  const refreshData = useCallback(async () => {
     setIsLoading(true);
     setApiError(null);
     try {
@@ -245,12 +253,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setUsers([]);
         }
       }
-    } catch (err: any) {
-      setApiError(err?.message || "Failed to load data");
+    } catch (err: unknown) {
+      setApiError(getErrorMessage(err, "Failed to load data"));
     } finally {
       setIsLoading(false);
     }
-  }
+  }, [currentUser]);
+
+  useEffect(() => {
+    refreshData().catch(() => {});
+  }, [refreshData]);
 
   const value = useMemo<AppState>(
     () => ({
@@ -325,8 +337,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           });
 
           setProperties((prev) => [...prev, mapBackendProperty(res.property)]);
-        } catch (err: any) {
-          setApiError(err?.message || "Failed to add property");
+        } catch (err: unknown) {
+          setApiError(getErrorMessage(err, "Failed to add property"));
         }
       },
       updateProperty: async (id, changes) => {
@@ -335,8 +347,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setProperties((prev) =>
             prev.map((p) => (p.id === id ? mapBackendProperty(res.property) : p)),
           );
-        } catch (err: any) {
-          setApiError(err?.message || "Failed to update property");
+        } catch (err: unknown) {
+          setApiError(getErrorMessage(err, "Failed to update property"));
         }
       },
       deleteProperty: async (id) => {
@@ -344,8 +356,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           await api.deleteProperty(id);
           setProperties((prev) => prev.filter((p) => p.id !== id));
           setInvoices((prev) => prev.filter((i) => i.propertyId !== id));
-        } catch (err: any) {
-          setApiError(err?.message || "Failed to delete property");
+        } catch (err: unknown) {
+          setApiError(getErrorMessage(err, "Failed to delete property"));
         }
       },
       payInvoice: async (id) => {
@@ -354,8 +366,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setInvoices((prev) =>
             prev.map((i) => (i.id === id ? mapBackendInvoice(res.invoice) : i)),
           );
-        } catch (err: any) {
-          setApiError(err?.message || "Failed to pay invoice");
+        } catch (err: unknown) {
+          setApiError(getErrorMessage(err, "Failed to pay invoice"));
         }
       },
       addInvoice: async (tenantName, unit, amount) => {
@@ -370,8 +382,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             description: `Invoice for ${tenantName}`,
           });
           setInvoices((prev) => [...prev, mapBackendInvoice(res.invoice)]);
-        } catch (err: any) {
-          setApiError(err?.message || "Failed to add invoice");
+        } catch (err: unknown) {
+          setApiError(getErrorMessage(err, "Failed to add invoice"));
         }
       },
       login: async (identifier, password, remember) => {
@@ -395,8 +407,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           }
 
           return { ok: true, role: u.role };
-        } catch (err: any) {
-          const msg = err?.message || "invalidCredentials";
+        } catch (err: unknown) {
+          const msg = getErrorMessage(err, "invalidCredentials");
           setApiError(msg);
           return { ok: false, error: msg };
         }
@@ -420,8 +432,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           setProperties(propsRes.properties.map(mapBackendProperty));
 
           return { ok: true, role: u.role };
-        } catch (err: any) {
-          const msg = err?.message || "emailTaken";
+        } catch (err: unknown) {
+          const msg = getErrorMessage(err, "emailTaken");
           setApiError(msg);
           return { ok: false, error: msg };
         }
