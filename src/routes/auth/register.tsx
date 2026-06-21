@@ -79,8 +79,8 @@ function RegisterPage() {
     if (Object.keys(errors).length) return;
     setErr("");
     setLoading(true);
-    setTimeout(() => {
-      const res = register({
+    setTimeout(async () => {
+      const res = await register({
         fullName: form.fullName,
         email: form.email,
         phone: form.phone,

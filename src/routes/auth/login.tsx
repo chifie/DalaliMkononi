@@ -56,8 +56,8 @@ function LoginPage() {
       return;
     }
     setLoading(true);
-    setTimeout(() => {
-      const res = login(identifier, password, remember);
+    setTimeout(async () => {
+      const res = await login(identifier, password, remember);
       setLoading(false);
       if (!res.ok) {
         setErr(t(res.error as TKey));

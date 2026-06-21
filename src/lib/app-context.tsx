@@ -144,7 +144,7 @@ function mapBackendProperty(p: api.Property): Property {
 }
 
 function mapBackendInvoice(i: api.Invoice): Invoice {
-  const s = i.status as Invoice["status"];
+  const s = i.status as string;
   return {
     id: i.id,
     tenantId: i.tenant_id,
@@ -156,7 +156,7 @@ function mapBackendInvoice(i: api.Invoice): Invoice {
     cycle: "Monthly",
     dueDate: i.due_date?.slice(0, 10) || "",
     amount: Number(i.amount),
-    status: s === "cancelled" ? "pending" : s,
+    status: (s === "cancelled" || s === "void") ? "pending" : (s as Invoice["status"]),
   };
 }
 

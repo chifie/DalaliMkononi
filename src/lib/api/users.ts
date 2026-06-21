@@ -1,6 +1,6 @@
 import { get, put, del } from "./client";
 
-export interface User {
+export interface UserRecord {
   id: string;
   email: string;
   full_name: string;
@@ -13,25 +13,25 @@ export interface User {
 }
 
 export async function getProfile() {
-  return get<{ user: User }>("/users/me");
+  return get<{ user: UserRecord }>("/users/me");
 }
 
 export async function updateProfile(data: Record<string, unknown>) {
-  return put<{ message: string; user: User }>("/users/me", data);
+  return put<{ message: string; user: UserRecord }>("/users/me", data);
 }
 
 export async function getLandlords() {
-  return get<{ landlords: User[] }>("/users/landlords");
+  return get<{ landlords: UserRecord[] }>("/users/landlords");
 }
 
 export async function getAllUsers(page = 1, limit = 20, role?: string) {
   let url = `/users?page=${page}&limit=${limit}`;
   if (role) url += `&role=${role}`;
-  return get<{ users: User[]; pagination: { page: number; limit: number; total: number; totalPages: number } }>(url);
+  return get<{ users: UserRecord[]; pagination: { page: number; limit: number; total: number; totalPages: number } }>(url);
 }
 
 export async function getUser(id: string) {
-  return get<{ user: User }>(`/users/${id}`);
+  return get<{ user: UserRecord }>(`/users/${id}`);
 }
 
 export async function deleteUser(id: string) {
